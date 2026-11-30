@@ -36,6 +36,8 @@ def attempt(name, fn):
 
 每一個抓取動作都包在 `attempt()` 裡。**任何單一來源失敗只會被記進 `meta.lastAutoRun.fail`，該指標沿用上一次的值與 `asof`，其餘照常更新。** 這條規則凌駕一切：寧可讓一個指標停在上週，也不要讓它出現一個猜出來的數字。
 
+**唯一例外：`cape` 的價格推估（v2.3.3）。** multpl 失敗時，`f_cape()` 以 `cape.base`（最後一筆 multpl 實測值）依 SPY 收盤等比例滾動，最多 `CAPE_ROLL_MAXDAYS`＝45 天；推出值時 attempt 算成功、`asof` 跟著 SPY 收盤日走、`sub` 標「推估：…」，`healthcheck.py` 推估期間 WARN。它不是猜：每個輸入都有來源，算式公開在 `sub` 裡，而且只在分母幾乎不動的短窗口內成立。超過 45 天回到上面這條規則。理由見 `MAINTENANCE.md` §6.27，規格見 brief §4.1。**不要把這個做法推廣到其他指標**——每多一個例外，「失敗就沿用舊值」就少一分可信。
+
 抓不到又沒有舊值時，`score` 設 `null`，前端顯示「待數據」灰燈，該指標退出當層平均。
 
 **這條契約過去有兩個實作上的漏洞，v2.1.8 已補**：整層指標全部無效時 `dims` 曾經填 `50.0`（一個編出來的中性分），現在填 `null`，`composite` 改以剩餘層重新歸一（比照 `tw.heat`）；`debt` 找不到 ≥330 天前的基期時曾經拿最新值當基期（等於替那家公司編一個 0% 年增再算進合計），現在整家剔除、分子分母一起不算。**兩個漏洞的共同型態是「編一個看起來合理的值讓計算不中斷」**——而 `healthcheck.py` 過去用同一條規則重算，所以兩邊會一起說謊，機器抓不到。
@@ -48,7 +50,7 @@ def attempt(name, fn):
 | 總經 | `fred(series, days=620)` `fred_back(obs, back_days)` `fred_latest_and_back(series, back_days, days=620)` | `fredgraph.csv`；要同時取多個回看期時用 `fred()` 抓一次再 `fred_back()` 取值，不要重複抓（`fred_latest_and_back` 現在也只是這兩者的組合）。**`BAMLH0A0HYM2` 與 `BAMLH0A3HYC` 自 2026-04 起在 FRED 只保留 3 年觀測值**（2026-08-17 實測 metadata：`2023-08-15` 起）——620 天的預設回看期還在範圍內，但**任何想拉長回看期或做歷史校準的念頭都會在這裡撞牆**，要更長的歷史得回 ICE 原始來源（付費） |
 | 價格 | `px_rows(ysym, ssym=None, rng="4y")` → **三層備援** `yf_chart`(yfinance) → `yahoo_chart`(raw API) → `stooq` | Stooq 在 Actions runner 被擋，只當最後備援。命中哪一層記進模組層的 `PX_HIT`，供台股卡片的 `sub` 顯示當次來源 |
 | 統計 | `series_stats` `gsy_stats` | `gsy_stats` 需 ≥505 筆算 `ret24`、≥758 筆算 `accel`、≥505 筆算 `vol1y`（`volchg` 用） |
-| 估值/情緒 | `multpl_cape` `slickcharts_mag7` `aaii_sentiment` `cboe_putcall` `cnn_fear_greed` | `aaii_sentiment` 持續在 Actions 端被擋（§9 白名單）；`cboe_putcall` 2026-08-17、`cnn_fear_greed` 2026-08-22 已達 streak 門檻退出白名單，現在是正常來源、壞掉會照 §9 的失敗分級處理 |
+| 估值/情緒 | `multpl_cape`（失敗時 `cape_rollforward` 以 SPY 價格推估，最多 `CAPE_ROLL_MAXDAYS`＝45 天，v2.3.3） `slickcharts_mag7` `aaii_sentiment` `cboe_putcall` `cnn_fear_greed` | `aaii_sentiment` 持續在 Actions 端被擋（§9 白名單）；`cboe_putcall` 2026-08-17、`cnn_fear_greed` 2026-08-22 已達 streak 門檻退出白名單，現在是正常來源、壞掉會照 §9 的失敗分級處理 |
 | 信用 | `orcl_bond_yield` | Public.com 報價頁。`hyoas`／`ccc` 取不到 91 天基期時**直接 fail 沿用舊值**，不用 0bp 的假變化計分 |
 | 季報 | `edgar_rows` `to_quarters` `bucket` `refresh_edgar` `rpo_backlog` | 見 5.3。另有幾個藏在實作裡的門檻：`rpo_backlog` 若前期端點與目標日相差 >75 天就跳過該公司；`debt` 年增要求回看 ≥330 天；**`fcf` 的 YoY 在基期 TTM FCF ≤0 時沿用舊值**（負基期會把 −10B→+5B 這種改善算成 −150% 的滿熱分） |
 | 台灣 | `tw_monthly_rev` `tw_bwibbu` `_margin_on` `tw_margin_balance` `tw_margin_trend` `tw_credit_risk` `tw_credit_turnover` `backfill_margin_hist` `tw_day_trade_ratio` `tw_index_on` `tw_index_today` `backfill_idx_hist` `taifex_tsmc_weight` `tw_customs_export_yoy` | 見 5.4。`tw_margin_trend` 與 `tw_credit_risk` 都會往回找最近一個有資料的日期（前者 v2.3.2 起、最多回看 10 天以涵蓋農曆年長假，只對 `stat` 非 OK／空資料往回退，連線例外直接往上丟）；**`tw_margin_trend` 一次餵兩項**（`margin_mktcap` 與 `short_ratio` 同在 `attempt("TW 融資占市值")` 裡），它失敗時兩項一起沿用舊值 |
@@ -116,7 +118,10 @@ dims       { L1, L2, L3 }               層分數；整層指標全部無效時�
 dimMeta    { L1:{name,w,note}, L2:{...}, L3:{...} }   w 加總必須 = 1.0
 zones      [ {max,label,color} × 5 ]
 indicators [ 22 × {id, dim, name, value, disp, score, zone, anchors, dir,
-                   asof, fresh, src, url, note, qual, sub?} ]
+                   asof, fresh, src, url, note, qual, sub?, base?} ]
+             base 只有 cape 有（v2.3.3）：{date, value}＝最後一筆 multpl 實測值，
+             multpl 失敗時 cape_rollforward() 以它為基準依 SPY 價格推估（§4.1）。
+             第一次啟用時沒有這個欄位，引擎會把現值（sub 不是「推估」開頭）當基準
              fresh 由引擎依 asof 與 IND_MAXAGE 逐日重標（v2.1.4 起）：超過門檻
              寫 "stale"，前端據此畫「⚠ 資料延遲」。門檻依自然更新頻率分組——
              日頻自動 10 天（連假加上來源當天沒更新，5-6 天是常態，10 天才算卡住）、
@@ -183,6 +188,7 @@ params     { nvda_eps, ngdp_nominal, megaipo_done }
 
 | 版本 | 日期 | 改了什麼 | 為什麼／事故經過 |
 |---|---|---|---|
+| **v2.3.3** | 2026-11-30 | **`cape` 加價格推估備援**：`multpl_cape()` 失敗時以 `cape.base`（最後一筆 multpl 實測值）依 SPY 收盤等比例滾動，最多 45 天（`CAPE_ROLL_MAXDAYS`），`sub` 標「推估」；`healthcheck.py` 推估期間 WARN；`--selftest` 加 `cape_rollforward` 兩條；brief §4.1／§9、本檔 §5／§6 | `MAINTENANCE.md` §6.27 |
 | **v2.3.2** | 2026-11-11 | **一次性抓取失敗不再擋住每週覆核**＋文件對齊：① 引擎在 `meta.lastAutoRun` 加 `failrun`（連續失敗次數），`healthcheck.py` 對白名單外的新失敗改為分級——連續 1 次 WARN、≥2 次（`NEW_FAIL_HARD`）FAIL；② `tw_margin_trend()` 往回找最近一個有資料的日期（原本只送台北執行日）；③ `megaipo` 口徑由 OpenAI／SpaceX 改為 OpenAI／Anthropic，名稱改由引擎 `TRIG_NAME` 寫入（brief §3.5）；④ brief §8 補「FAIL 來自引擎端」的覆核分支；⑤ 文件漂移：brief 的五組子群、台積電權重、推播設定、`history` 欄位，`index.html` 一句寫死的 OpenAI ARR 敘述，本檔 §5.2／§5.4／§6，`MAINTENANCE.md` §5 兩條已結案待辦 | `MAINTENANCE.md` §6.26 |
 | **v2.3.1** | 2026-09-28 | **規格追上排程的真實執行環境**（文件改動，不動程式）：① §8 開頭改寫——每週覆核是**雲端**排程任務、夾帶 `/Users/macmini/outbox`，草稿經 `device_commit_files` 寫進 Mac 的 outbox、回執用 `device_bash` 讀；② §8.2「上週基準」由「`history` 倒數第二筆」（其實是前一個交易日）改為「日期 ≤ 今天−7 的最後一筆」，並定義「觸發器新點亮」；③ §7／§8.3 更正接手時序：覆核上線約 1 分鐘後由 `push` 觸發的 Actions 接手，不是 cron，摘要讀數要標明是自動更新前的；④ §8.4 收尾由七步補成八步（`fresh`）；⑤ §8.2 與 §8.3 對 `params` 生效時機的自相矛盾、prompt 正本位置、排程名稱 | `MAINTENANCE.md` §6.25 |
 | **v2.3.0** | 2026-09-24 | **接入證交所臺股儀表板端點，台股 11 項 → 15 項、四子群 → 五子群**：① 新增 `margin_mktcap`（融資占市值，日頻 `MI_MARGN_TREND`）、`margin_keeprate`（整體融資維持率＋追繳／處分戶數，`BFIJ3U`）、`credit_turnover`（信用交易占成交總值，官方月頻 `MI_MARGN_HISTORY`）、`short_ratio`（券資比）；② 新開「槓桿」子群（水位）與既有「籌碼」（行為）分家，權重改為 動能.25／估值.25／籌碼.15／槓桿.15／基本面.20；③ `backfill_margin_hist()` 改用 `MI_MARGN_TREND` 單次取 60 個交易日，取代最多 45 次的逐日迴圈（逐日留作備援）；④ `credit_turnover` **刻意不自算**——自算得 13.3%、官方 6.09%，口徑含雙邊計算，自算會與來源打架；⑤ `margin_mktcap`／`credit_turnover` 的錨點刻意只用近段區間，不用 2000 年以來全區間（該序列是結構性單向衰減，全區間當尺會讓指標永遠打個位數、變成一根看起來活著的死指標）；⑥ 順手拆掉 `healthcheck.py` 的第五份子群權重拷貝與兩個寫死子群名的 regex | `MAINTENANCE.md` §4 |

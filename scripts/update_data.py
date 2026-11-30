@@ -241,6 +241,21 @@ def multpl_cape():
     if not (5 < v < 80): raise RuntimeError(f"multpl: implausible {v}")
     return v
 
+CAPE_ROLL_MAXDAYS = 45   # 價格推估最多延續幾天（AGENT_BRIEF §4.1）
+
+def cape_rollforward(base_val, base_date, spy_rows):
+    """以 SPY 價格把 CAPE 基準值滾動到最新收盤。回傳 (推估值, 距基準天數, 最新收盤日)。
+
+    基準日的價格取「≤ 基準日的最後一筆收盤」：引擎在台北 06:30 跑，multpl 當時反映的是
+    美股前一個交易日的收盤，正好就是那一筆。找不到基準價時回傳 (None, 天數, 最新日)。
+    """
+    last_d, last_c = spy_rows[-1]
+    prior = [c for d, c in spy_rows if d <= base_date]
+    days = (last_d - base_date).days
+    if not prior or prior[-1] <= 0:
+        return None, days, last_d
+    return base_val * last_c / prior[-1], days, last_d
+
 def slickcharts_mag7():
     html = http_get("https://www.slickcharts.com/sp500").text
     w = {}
@@ -1026,7 +1041,31 @@ def main():
     if "nvda" in S: attempt("calc nvdape", f_nvda)
 
     def f_cape():
-        v = multpl_cape(); upd("cape", v, f"{v:.1f}×", pw(v, IND["cape"]["anchors"]))
+        # multpl 失敗時的備援：以最後一筆 multpl 實測值為基準，依 SPY 價格滾動推估（v2.3.3）。
+        # CAPE＝價格 ÷ 10 年平均實質盈餘，分母每月才動一點，短期內幾乎全由價格決定。
+        # 最多推 CAPE_ROLL_MAXDAYS 天，超過就照常失敗——寧可過期也不要無限期推下去。
+        # 這是 INTERNALS §5.1「失敗就沿用舊值」的唯一例外，理由見 MAINTENANCE §6.27。
+        c = IND["cape"]
+        try:
+            v = multpl_cape()
+        except Exception as ex:
+            base = c.get("base")
+            if not base and c.get("value") is not None and not str(c.get("sub") or "").startswith("推估"):
+                base = {"date": c.get("asof"), "value": c["value"]}   # 首次啟用：現值就是 multpl 實測
+            if not base or "spy" not in S:
+                raise
+            bd = dt.date.fromisoformat(str(base["date"])[:10])
+            est, days, sd = cape_rollforward(base["value"], bd, S["spy"])
+            if est is None or days > CAPE_ROLL_MAXDAYS:
+                raise RuntimeError(f"{ex}；推估不可用（基準 {bd}，{days} 天）")
+            c["base"] = {"date": str(bd), "value": base["value"]}
+            upd("cape", round(est, 2), f"{est:.1f}×", pw(est, c["anchors"]), str(sd),
+                sub=f"推估：multpl 失敗，以 {bd} 的 {base['value']:.1f}× 依 SPY 價格滾動（{days} 天，上限 {CAPE_ROLL_MAXDAYS}）")
+            log(f"[cape] multpl 失敗（{ex}），改用價格推估 {est:.2f}（基準 {bd}，{days} 天）")
+            return
+        c["base"] = {"date": str(TODAY), "value": v}
+        upd("cape", v, f"{v:.1f}×", pw(v, c["anchors"]))
+        c["sub"] = None   # 推估結束：清掉「推估：…」，卡片回到原樣
     def f_mag7():
         v = slickcharts_mag7(); upd("mag7", round(v, 2), f"{v:.1f}%", pw(v, IND["mag7"]["anchors"]))
     attempt("multpl CAPE", f_cape); attempt("slickcharts Mag7", f_mag7)
@@ -1658,6 +1697,10 @@ def selftest():
     fx = '<rss><channel><item><title>T - Bloomberg</title><link>https://x/a</link><pubDate>Mon, 20 Jul 2026 08:00:00 GMT</pubDate><source url="https://b.com">Bloomberg</source></item></channel></rss>'
     assert _parse_news_items(fx)[0]["title"] == "T"
     assert bucket(dt.date(2026, 2, 28)) == "2026Q1" and bucket(dt.date(2026, 5, 31)) == "2026Q2"
+    spy = [(dt.date(2026, 11, 20), 500.0), (dt.date(2026, 11, 27), 550.0)]
+    est, days, sd = cape_rollforward(36.44, dt.date(2026, 11, 23), spy)
+    assert abs(est - 40.084) < 0.01 and days == 4 and sd == dt.date(2026, 11, 27)
+    assert cape_rollforward(36.44, dt.date(2026, 11, 1), spy)[0] is None
     print("selftest OK")
 
 if __name__ == "__main__":

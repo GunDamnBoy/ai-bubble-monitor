@@ -255,6 +255,12 @@ def check_data(repo):
     else:
         ok("指標欄位、燈號、錨點單調性皆正常")
 
+    # cape 價格推估（v2.3.3）：multpl 失敗時引擎改以 SPY 價格滾動最後一筆實測值。
+    # 推估本身不是錯，但它不該安靜地變成常態——掛著就 WARN，讓每週覆核與維護看得到。
+    cape = next((i for i in inds if i.get("id") == "cape"), None)
+    if cape and str(cape.get("sub") or "").startswith("推估"):
+        warn(f"cape 目前是價格推估值（multpl 失敗中）：{cape.get('sub')}")
+
     # null 分數（退出平均）
     nulls = [i["id"] for i in inds if i.get("score") is None]
     if nulls:

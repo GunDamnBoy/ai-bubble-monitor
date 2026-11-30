@@ -304,7 +304,7 @@ def check_data(repo):
         miss, extra = sorted(ids - set(maxage)), sorted(set(maxage) - ids)
         if miss or extra:
             bad(f"IND_MAXAGE 與指標集合不符——缺：{miss or '無'}（會靜默套 {dflt} 天預設）／"
-                f"多：{extra or '無'}。加減指標時這張表要跟著改（brief §6 第五處）")
+                f"多：{extra or '無'}。加減指標時這張表要跟著改（INTERNALS §6「幾處一組」）")
         # **基準日用資料自己的日期，不是今天。** 存檔的 fresh 是「上一次引擎執行那天」
         # 算出來的；用今天重算，週日／週一與每天 06:30 前那段（引擎還沒跑）就會出現
         # 假 FAIL，把每週覆核的交付卡死——而覆核者被 prompt 禁止改 asof，等於無解。
@@ -448,7 +448,7 @@ def check_data(repo):
     TWI = {t["id"]: t for t in tw.get("items", [])}
     # 這是本檔用來**重算** tw.subs／tw.heat 的第二份成員定義（下面 check_brief 那段
     # 對帳讀的是引擎原始碼，查不到這一份）。加減子群成員時它也要改——2026-08-17 補
-    # tw_daytrade 時就漏改了這一份，引擎一跑就 FAIL 2 條，正是 brief §6「第五處」講的事。
+    # tw_daytrade 時就漏改了這一份，引擎一跑就 FAIL 2 條，正是 INTERNALS §6「幾處一組」講的事。
     subs_def = {"動能": ["tsmc_200dma", "tsmc_52w", "elec_rel", "twii_pos"],
                 "估值": ["tsmc_pe", "odm_pe"],
                 "籌碼": ["tw_margin", "tw_daytrade", "short_ratio"],

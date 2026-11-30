@@ -65,7 +65,7 @@ def zone(s):
 # ---------------- 資料新鮮度（fresh） ----------------
 # 門檻依各指標的自然更新頻率分組。過去引擎一律寫 "ok"、從不寫 "stale"，
 # 而前端有兩處據此畫「⚠ 資料延遲」、TAB2／TAB5 還對使用者承諾了這個標示——
-# 等於承諾了一個永遠不會發生的東西（brief §6、MAINTENANCE §6.13）。
+# 等於承諾了一個永遠不會發生的東西（INTERNALS §6、MAINTENANCE §6.13）。
 # 日頻的 10 天是刻意寬的：連假加上來源當天沒更新，5–6 天是常態，10 天才代表真的卡住。
 IND_MAXAGE = {
     # 日頻自動
@@ -1256,7 +1256,7 @@ def main():
         t["value"], t["disp"] = value, disp
         t["score"] = round(score, 1) if score is not None else None
         t["asof"] = asof or str(TODAY)
-        # sub 由引擎依當次實際情形生成（目前只有走三層備援的價格項用得到）。
+        # sub 由引擎依當次實際情形生成（目前用到的是三層備援的價格項與 margin_keeprate）。
         # 沒東西可寫就把鍵拿掉，不要留一個空字串讓前端畫出空白列。
         if sub: t["sub"] = sub
         else: t.pop("sub", None)

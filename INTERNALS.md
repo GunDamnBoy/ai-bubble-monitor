@@ -86,7 +86,7 @@ def attempt(name, fn):
 
 `elec_rel` 與 `tw_margin` 需要 `idx_hist`／`margin_hist` 累積滿 **21 個交易日**才算得出來；未滿時 `score` 為 `null`、`disp` 顯示「序列累積中 n/21」。兩份歷史各保留最近 90 筆。
 
-**`margin_hist` 不必等**（v2.1.6 起）：`MI_MARGN` 吃 `date=` 參數，`backfill_margin_hist()` 會在筆數不足 21 時往回抓（最多回看 45 個日曆日、跳過週末、每次請求間隔 0.3 秒），補滿之後每次執行直接跳過。**它只補、不覆蓋既有筆**。**`idx_hist` 自 v2.2.7 起也能回補**：改走 `www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=&type=IND`（23KB；`type=ALL` 回 4.1MB、含 32,000 列個股行情，不要用），`backfill_idx_hist()` 作法照抄 `backfill_margin_hist()`。**指數一律用精確名 `發行量加權股價指數`／`電子工業類指數`，沒有子字串退路**——舊版的退路 `"電子" in nm and "報酬" not in nm` 取第一個命中，實測抓到的是第三條序列（見 `MAINTENANCE.md` §6.20）。**寬鬆的退路在這裡不是保險，是安靜換掉量測對象的機制**；TWSE 改名的正確處理是報錯。回補時會先丟掉不在電子工業類指數量級（500–12000）的舊筆——**混尺度算出來的 20 期變化不是訊號是垃圾，而它會長得像一個正常的數字**。`scripts/tw_idx_probe.py` 是當初探路的工具，`--which` 可以重現舊版退路咬到哪一列。
+**`margin_hist` 不必等**（v2.1.6 起）：`MI_MARGN` 吃 `date=` 參數，`backfill_margin_hist()` 會在筆數不足 21 時回補——v2.3.0 起先走 `MI_MARGN_TREND` 一次拿 60 個交易日，失敗才退回逐日往回抓（最多回看 45 個日曆日、跳過週末、每次請求間隔 0.3 秒），補滿之後每次執行直接跳過。**它只補、不覆蓋既有筆**。**`idx_hist` 自 v2.2.7 起也能回補**：改走 `www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=&type=IND`（23KB；`type=ALL` 回 4.1MB、含 32,000 列個股行情，不要用），`backfill_idx_hist()` 作法照抄 `backfill_margin_hist()`。**指數一律用精確名 `發行量加權股價指數`／`電子工業類指數`，沒有子字串退路**——舊版的退路 `"電子" in nm and "報酬" not in nm` 取第一個命中，實測抓到的是第三條序列（見 `MAINTENANCE.md` §6.20）。**寬鬆的退路在這裡不是保險，是安靜換掉量測對象的機制**；TWSE 改名的正確處理是報錯。回補時會先丟掉不在電子工業類指數量級（500–12000）的舊筆——**混尺度算出來的 20 期變化不是訊號是垃圾，而它會長得像一個正常的數字**。`scripts/tw_idx_probe.py` 是當初探路的工具，`--which` 可以重現舊版退路咬到哪一列。
 
 ### 5.5 新聞流 `events`
 
@@ -139,13 +139,14 @@ triggers   [ 8 × {id, name, state(0/1), value, note, asof, prog} ]
              前端遇缺就不畫進度條
 quadrant   { heat, support, regime }    對應層為 null 時 heat／support 也是 null、
                                        regime 寫「待數據」；前端 renderQuad 遇 heat==null 不畫
-tw         { heat, subs:{動能,估值,籌碼,基本面}, subWeights:{同上四鍵:權重},
-             items[11], revTable[10],
-             revMonth, officialPE{代號:{pe,pb}}, idx_hist[≤90], margin_hist[≤90] }
+tw         { heat, subs:{動能,估值,籌碼,槓桿,基本面}, subWeights:{同上五鍵:權重},
+             items[15], revTable[10],
+             revMonth, officialPE{代號:{pe,pb}}, idx_hist[≤90], margin_hist[≤90],
+             keeprate_hist[≤250], creditHistory }
              items 每筆 {id,name,value,disp,score,note,src,url,asof,sub?}——**沒有 zone**，
              燈號由前端 zoneOf(score) 現算（讀 i.zone 會拿到 undefined）。
              sub 由引擎依當次實際情形生成、沒東西可寫就不寫這個鍵（v2.1.4 起，
-             目前只有走三層備援的三個價格項用得到）；前端缺鍵就不畫
+             目前用到的是走三層備援的三個價格項與 margin_keeprate）；前端缺鍵就不畫
 charts     { aggQ[], ttm[], debt{labels,values,note}, spreads{hy,ig,us10y,vix,
              fedfunds,usinfo,ccc,orclbond} }
              aggQ/ttm 每筆 {q,capex,ocf,fcf,ratio}，初步季另有 {prov,have,missing}
@@ -188,6 +189,7 @@ params     { nvda_eps, ngdp_nominal, megaipo_done }
 
 | 版本 | 日期 | 改了什麼 | 為什麼／事故經過 |
 |---|---|---|---|
+| **v2.3.4** | 2026-11-30 | 文件與註解對齊（不動邏輯）：brief §3.2 取負號清單補 `margin_keeprate`／`short_ratio`、§3.3 拷貝份數、§9 台積電權重不再抄現值；本檔 §5.4 `backfill_margin_hist` 先走 `MI_MARGN_TREND`、§6 `tw` 改五組／15 項並補 `keeprate_hist`／`creditHistory`；`MAINTENANCE.md` §2 排程名與正本位置、§4 `idx_hist` 已可回補；README 台股 15 項；healthcheck／引擎註解的「brief §6」改指本檔；`index.html` 兩句過期敘述（已點亮的 HY／OpenAI IPO 仍寫成前瞻哨點、Ramp「面臨斷檔」） | 2026-11-30 維護漂移稽核 |
 | **v2.3.3** | 2026-11-30 | **`cape` 加價格推估備援**：`multpl_cape()` 失敗時以 `cape.base`（最後一筆 multpl 實測值）依 SPY 收盤等比例滾動，最多 45 天（`CAPE_ROLL_MAXDAYS`），`sub` 標「推估」；`healthcheck.py` 推估期間 WARN；`--selftest` 加 `cape_rollforward` 兩條；brief §4.1／§9、本檔 §5／§6 | `MAINTENANCE.md` §6.27 |
 | **v2.3.2** | 2026-11-11 | **一次性抓取失敗不再擋住每週覆核**＋文件對齊：① 引擎在 `meta.lastAutoRun` 加 `failrun`（連續失敗次數），`healthcheck.py` 對白名單外的新失敗改為分級——連續 1 次 WARN、≥2 次（`NEW_FAIL_HARD`）FAIL；② `tw_margin_trend()` 往回找最近一個有資料的日期（原本只送台北執行日）；③ `megaipo` 口徑由 OpenAI／SpaceX 改為 OpenAI／Anthropic，名稱改由引擎 `TRIG_NAME` 寫入（brief §3.5）；④ brief §8 補「FAIL 來自引擎端」的覆核分支；⑤ 文件漂移：brief 的五組子群、台積電權重、推播設定、`history` 欄位，`index.html` 一句寫死的 OpenAI ARR 敘述，本檔 §5.2／§5.4／§6，`MAINTENANCE.md` §5 兩條已結案待辦 | `MAINTENANCE.md` §6.26 |
 | **v2.3.1** | 2026-09-28 | **規格追上排程的真實執行環境**（文件改動，不動程式）：① §8 開頭改寫——每週覆核是**雲端**排程任務、夾帶 `/Users/macmini/outbox`，草稿經 `device_commit_files` 寫進 Mac 的 outbox、回執用 `device_bash` 讀；② §8.2「上週基準」由「`history` 倒數第二筆」（其實是前一個交易日）改為「日期 ≤ 今天−7 的最後一筆」，並定義「觸發器新點亮」；③ §7／§8.3 更正接手時序：覆核上線約 1 分鐘後由 `push` 觸發的 Actions 接手，不是 cron，摘要讀數要標明是自動更新前的；④ §8.4 收尾由七步補成八步（`fresh`）；⑤ §8.2 與 §8.3 對 `params` 生效時機的自相矛盾、prompt 正本位置、排程名稱 | `MAINTENANCE.md` §6.25 |

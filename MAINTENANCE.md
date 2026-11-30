@@ -1,7 +1,7 @@
 # AI 泡沫監控儀表板 · 維護說明
 
 > 規格看 `AGENT_BRIEF.md`。這一份放**怎麼改、踩過什麼坑、為什麼是現在這樣**。
-> 最後修訂 2026-08-31
+> 最後修訂 2026-11-30
 
 ---
 
@@ -26,7 +26,7 @@
 2. 改 `AGENT_BRIEF.md`（規格）。
 3. 改 `scripts/update_data.py`（引擎）。動到 `to_quarters`／`pw`／`vix_score`／`bucket`／`gsy_stats`／新聞解析時，**一定要跑 `python3 scripts/update_data.py --selftest`**。
 4. 動到 `data.json` 結構時，走 `INTERNALS.md` §6 末的**「幾處一組」**——那份清單是正本（目前五處：`INTERNALS.md` §6 的 schema、`update_data.py`、`index.html` 的 render 函式、內嵌離線快照、`healthcheck.py` 的硬寫常數），**這裡不重抄，因為它每次都在長**。
-5. 只在**流程或人機分工改變**時才動每週排程 prompt。排程 id 是 **`bubble-weekly-0900`**（舊名「AI 泡沫監控：每週質化覆核與發布（v2）」）。**先讀現有全文**：本機工作階段用 `mcp__scheduled-tasks__list_scheduled_tasks` 取得它的 `path`（`~/Claude/Scheduled/bubble-weekly-0900/SKILL.md`）再 Read；雲端工作階段用 `mcp__claude-code-remote__list_triggers`，輸出很大、可能超過 token 上限而被存成檔案，那就用 Python 解析——結構是 `{"data": [ ... ]}`，prompt 在 `job_config` 底下。**兩個工具都沒有的工作階段就做不了 brief ↔ prompt 的比對，照實回報，不要憑印象比。**
+5. 只在**流程或人機分工改變**時才動每週排程 prompt。排程是雲端排程「**Bubble weekly 0900**」（舊 id `bubble-weekly-0900`，見 brief §8），正本在 `~/kb-core/skills/bubble/SKILL.md`——**先改正本，再整份貼進排程**。**先讀現有全文**：用 `mcp__claude-code-remote__list_triggers`，輸出很大、可能超過 token 上限而被存成檔案，那就用 Python 解析——結構是 `{"data": [ ... ]}`，prompt 在 `job_config` 底下。**沒有這個工具的工作階段就做不了 brief ↔ prompt 的比對，照實回報，不要憑印象比。**
    **`prompt` 是整份取代，不是局部編輯**——送出前確認所有段落都帶上了，漏掉的段落等於刪除。
 6. 在 `INTERNALS.md` 第 10 節加變更紀錄，**寫清楚為什麼改**；事故經過與被否決的選項寫進本檔第 6 節。
 7. **交付與發布（v2.2.9 起，見 §3）**：改動完成、healthcheck FAIL=0 之後——
@@ -86,7 +86,7 @@
 - **`elec_rel`／`tw_margin` 顯示「序列累積中 n/21」是正常的**，這兩項要靠累積 21 個交易日才算得出來。引擎每次執行寫一筆，寫的是**前一個交易日**的值（所以永遠落後一天），一週約 5 筆。序列的起算日看 `tw.idx_hist`／`tw.margin_hist` 的第一筆，不要記在腦子裡。
   - **`tw_margin` 自 2026-08-17（v2.1.6）改為回補**：`MI_MARGN` 吃 `date=`，`backfill_margin_hist()` 在筆數不足時往回抓。**我們等了兩次才發現不必等**——引擎其實一直用 `date=` 在往回找交易日，只是沒想到同一招可以拿來補歷史。這是「以為做不到、其實沒試過」，跟第 6.10 節那三次「以為有效、其實沒驗過」是同一枚硬幣的兩面。
   - **回補完成的那天 `tw.heat` 會跳一次，而那一跳是我們按下去的，不是市場動的。** 回補前 `margin_hist` 11 筆、籌碼子群 `null`、分母 0.8、`tw.heat` 49.2（2026-08-17 的 healthcheck 預估補齊後約 46.4／49.4／52.8 三個情境）。翻象限軌跡看到這一天的跳動時，先回來看這一條。
-  - `idx_hist`（`elec_rel` 用）**沒有**對應的回補，它走的是 openapi 當日快照端點；要回補得改走 RWD 的 `?date=` 那條路，還沒做。
+  - `idx_hist`（`elec_rel` 用）自 v2.2.7 起也能回補（RWD `MI_INDEX?date=&type=IND`，見 `INTERNALS.md` §5.4）。
 - **2026-09-24 加「槓桿」子群：`tw.heat` 會分兩段跳，兩段都是我們按下去的。**
   證交所臺股儀表板（`/dashboard/zh/credit/margin.html`）背後的三支端點接入，台股由 11 項變 15 項、
   四個子群變五個。**記下基準值，之後翻象限軌跡看到這兩跳時先回來看這一條：**

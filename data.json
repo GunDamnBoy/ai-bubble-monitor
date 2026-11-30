@@ -52,46 +52,46 @@
    "streak": {
     "AAII": 0,
     "TW 台積電權重": 0,
-    "px SOXX": 70,
-    "px SPY": 124,
-    "px NVDA": 124,
-    "px 2330": 124,
-    "calc GSY": 70,
-    "calc soxmom": 70,
-    "calc nvdape": 124,
-    "multpl CAPE": 2,
-    "slickcharts Mag7": 124,
-    "CBOE putcall": 124,
-    "FRED VIX": 124,
-    "CNN FearGreed": 116,
-    "calc senti": 124,
-    "FRED HY": 36,
-    "FRED CCC": 36,
-    "ORCL bond": 80,
-    "FRED IG": 36,
-    "FRED FEDFUNDS 磚塊": 36,
-    "FRED USINFO 磚塊": 36,
-    "EDGAR RPO": 124,
-    "EDGAR quarterly": 124,
-    "TW 月營收": 70,
-    "TW 官方PE": 70,
-    "calc TW 2330": 124,
-    "TW 電子指數": 124,
-    "TW 融資餘額": 124,
-    "TW 當沖比重": 70,
-    "TW 融資占市值": 22,
-    "TW 融資維持率": 62,
-    "TW 信用交易占比": 62,
-    "TW 海關出口": 78,
-    "FRED CPI": 36,
-    "FRED FEDFUNDS": 36,
-    "FRED DGS10": 36,
-    "FRED Sahm": 36,
-    "Google News": 39
+    "px SOXX": 71,
+    "px SPY": 125,
+    "px NVDA": 125,
+    "px 2330": 125,
+    "calc GSY": 71,
+    "calc soxmom": 71,
+    "calc nvdape": 125,
+    "multpl CAPE": 3,
+    "slickcharts Mag7": 125,
+    "CBOE putcall": 125,
+    "FRED VIX": 125,
+    "CNN FearGreed": 117,
+    "calc senti": 125,
+    "FRED HY": 37,
+    "FRED CCC": 37,
+    "ORCL bond": 81,
+    "FRED IG": 37,
+    "FRED FEDFUNDS 磚塊": 37,
+    "FRED USINFO 磚塊": 37,
+    "EDGAR RPO": 125,
+    "EDGAR quarterly": 125,
+    "TW 月營收": 71,
+    "TW 官方PE": 71,
+    "calc TW 2330": 125,
+    "TW 電子指數": 125,
+    "TW 融資餘額": 125,
+    "TW 當沖比重": 71,
+    "TW 融資占市值": 23,
+    "TW 融資維持率": 63,
+    "TW 信用交易占比": 63,
+    "TW 海關出口": 79,
+    "FRED CPI": 37,
+    "FRED FEDFUNDS": 37,
+    "FRED DGS10": 37,
+    "FRED Sahm": 37,
+    "Google News": 40
    },
    "failrun": {
-    "AAII": 18,
-    "TW 台積電權重": 18
+    "AAII": 19,
+    "TW 台積電權重": 19
    }
   }
  },
@@ -811,7 +811,7 @@
   }
  ],
  "tw": {
-  "heat": 27.2,
+  "heat": 27.1,
   "items": [
    {
     "id": "tw_rev",
@@ -860,8 +860,8 @@
    {
     "id": "tsmc_200dma",
     "name": "台積電距 200 日均線",
-    "value": -0.5,
-    "disp": "-0.5%",
+    "value": -0.7,
+    "disp": "-0.7%",
     "score": 0.0,
     "note": "主升段乖離度。",
     "src": "2330.TW 價格序列（yfinance→Yahoo→Stooq 三層備援）",
@@ -872,9 +872,9 @@
    {
     "id": "tsmc_52w",
     "name": "台積電一年漲幅",
-    "value": 55.9,
-    "disp": "+55.9%",
-    "score": 38.1,
+    "value": 55.6,
+    "disp": "+55.6%",
+    "score": 37.8,
     "note": "GSY 式漲幅檢驗的台股版。",
     "src": "2330.TW 價格序列（yfinance→Yahoo→Stooq 三層備援）",
     "asof": "2026-11-30",
@@ -884,9 +884,9 @@
    {
     "id": "twii_pos",
     "name": "台積電 52 週區間位置",
-    "value": 70.7,
-    "disp": "70.7%",
-    "score": 27.3,
+    "value": 70.2,
+    "disp": "70.2%",
+    "score": 26.7,
     "note": "以台積電（佔大盤 44%+）取代加權指數作位置計。",
     "src": "2330.TW 價格序列（yfinance→Yahoo→Stooq 三層備援）",
     "asof": "2026-11-30",
@@ -984,7 +984,7 @@
    }
   ],
   "subs": {
-   "動能": 24.5,
+   "動能": 24.2,
    "估值": 25.5,
    "籌碼": 55.5,
    "槓桿": 28.0,
@@ -2626,18 +2626,8 @@
  "events": [
   {
    "d": "11-30",
-   "t": "OpenAI just fired back at Apple with a serious claim｜Yahoo Finance",
-   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOU1NyUGZOZl9ybVhaYkhERko2MzRFRlJ0eGt4SEJKY0RyRUlsRm5WX1pmMmV6SHp0MVIxNEtiS29CNUZCUUdfTFVYMjc0OU5vV1JNNGdCUmw4VWtVbmVrZEVEUVZHYVhOakpTdjFHcGFVaEFLZV84TThTeUx4RTBSamc5S3g3WEI4N2k1T1VSdUZUZkk4Tk9F?oc=5"
-  },
-  {
-   "d": "11-30",
-   "t": "ON Semiconductor: 3 Key Takeaways for Long-Term Investors｜Yahoo Finance",
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQNVJWZVlsNEh4eV8wZzUyMkRmSGtVSEdHNmZ1NU1ZbTRkckhUQkhkRTdzVkZmQmpKcnl5Umk2RjlmNTJhd24tYkgxM2lTai1RaUpTdlhaaFMwamprV1NRSFNLQmg1NGI1TDJkNy1IV2JRS2drRHFfTUZCSldRRWt3clZxWmdGejR0eGRNZ3VQMmZ5eHR2eU1ueXFfNGZIX2hP?oc=5"
-  },
-  {
-   "d": "11-30",
-   "t": "Trump’s economic advisor says the AI boom is not like the dot-com bubble: 'They're really printing money'｜Business Insider",
-   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQbDIwMjdkRjFCLTlWYkl0UnljMVQwMTl2dXJXRjJmZlpYT2hSZi1USS13YmQ0VllKaFZRdTJsbXF0UkhUc0dtd1F6dU1OZjdKY3NTU2JhQXI4NFg3WkpNRWpHUlVnQnI1OXRXVXYxYzN1LTVYQjY5VktoUFFaNHJ6ZXpCaWlONUs2VE81N0pxQ3Aydw?oc=5"
+   "t": "Asian Stocks Rise as Chips Fuel Tech Rally｜WSJ",
+   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQUFBsdDVtbkVPVDBUVkxWak9QQUtzeHo4Y1VUVUNkSVUzdHRMTG5lVkhYV0htYXFjV2xwYm52UFRFVHg5bThwaXdCb0hyTjM0Xy1NZlF4MGdObG9ueE53MVhERzZpcFF4VGhZOHpTV25SWVozM0FNMFRNOXU3VUpPWUJ4Q2x3Rk1tdF9ydEpVSQ?oc=5"
   },
   {
    "d": "11-29",
@@ -2651,16 +2641,6 @@
   },
   {
    "d": "11-28",
-   "t": "Inside Anthropic's culture clash: True believers, Effective Altruists, and IPO hopefuls｜Fortune",
-   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNWXhBYnBEVUY4cXdmOWtsSXlUbktvN1dkYUJkU1dRc2Mya0JFakRzMDZMVnpyTHJ2amxfdHF4S0w3VUFwdFl4YjRFaXhXZ3h2WXFOODdLTFRZUEREOEVfXy1BT2ZMTXpEXzhsb19hakpSbG9Oc1VQejY0Rlg3ckZHS29zNWxhQThiZ0Fjem1xRGdldw?oc=5"
-  },
-  {
-   "d": "11-28",
-   "t": "Bankers in Asia Face an AI Financing Hangover｜Bloomberg",
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNNXVYUkdPUEhhWHNhWmtoaHZOTndGbWRWeFdGVWpyN3VseDNzSG9DX0NzeHhfV1BsU0pnaHEyQURwZ1hQZnJtQ3Vqc2UzdWRDR2dhNUN4NW5Vdk1tZk93LWFIN3RzMGhONzgzbjhlN2RGbG9IZ2NGMWpYSFRnN0RIaXUyRnA2TmRIOFZiMUUxTTNXT0VzaDZTZFdFY2xxNDBkVW42M2E2MmJxQ1NKSTF3eExVcHZSSmpOTXJsRGphZw?oc=5"
-  },
-  {
-   "d": "11-28",
    "t": "Anthropic Finishes First Full Week Above IPO Price｜Bloomberg",
    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPeVhwM1d4VGtCX3pRUlBUcWljb2JSOENMbHhNcW9WRDFCNnBrd2I5MzdkLVdOSkViVWFXeHNPQ1lwN0Rwd1kwR19XdGs0Ykd2NzBlNUVoaUMyVW5GRHFWYTl5MHlPQ0dibURnUkc5al8xczVnMmluV1ptWUhDVkQtNm9VYl9RWU1VWnVtQll3a0ZMQjFERHQ0T3F4ek80MjE4bWZWcHE0MF9Eb1ZZSzVuZk9EVHNSUQ?oc=5"
   },
@@ -2670,9 +2650,24 @@
    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNVGx5dUNYcGtCM2ZGUXB0RDNfNzF5TkNJNEctdjFiak5JRHExWWZVODg2c3hDcDZCUjdpWGpVYUg2bFE4UE5NQVJZUk52UzZGS082TTJiRWN4MTVxQlNXSTlmWnkzXzlyUzJONjlGSkNzVFNFSUlvRTRXQWxpbC1mQ2llcXRWWEIwZlpnVjBDZy1LcXU0MGc?oc=5"
   },
   {
+   "d": "11-28",
+   "t": "European shares log strong weekly gains; markets await Spanish election｜Reuters",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNWXZKd0Q0TmVVTkRGN3RGNS1HckVpbzlmWC11Vl9BWXBibU9LVEJOY2o5TFVGNlQ2WDRWWHRIaUxqZkN0RlV4MTBtbEVLRlBjTG4xMi0zNHZKYUJmMUZxWmtXSVRvUGZ1OHk5dVpIZVlLbklER3VqTm5RWklhTFJDR0NkckpOaVhHYlh1LU1jZmJfQ1RadG04T0lrVHEzdE5YUXdLWA?oc=5"
+  },
+  {
+   "d": "11-27",
+   "t": "Anthropic Stock Jumps to Reveal Its True Place in the AI Trade｜Barron's",
+   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9mbEc0WGNCdmFyMHpucHVpbS05ZjVTNWxaRHdvM1BrMXNFaWJJYUlpYTR5VkhQLXloS1kxWmZ2TTVfQnpUbWYweVhjN2dXS20zVHVmS016WWtBZERIU2hnVUthUmxmOXJfTWFWOXM5Q1V2b044?oc=5"
+  },
+  {
    "d": "11-27",
    "t": "Stock Futures Jump as AI Trade Set for Rebound｜WSJ",
    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNS0hzcmlIem9tcHVGU25zUE1LcVowbGZnWjA4NXgzVkt3Z1hUSDdYR0tUazluNXpjQlA0V3dPX1ZabGdBZ0xRTTBRbE5SUHd2TS1rQW8yTk55U3RCeloxdk1HeXdNMnBVeG5pV2xBTFZOTm9zcEFEdUNuVjNCOENYU29sYkRjc1psS3FFeGlIbEZIbmtQ?oc=5"
+  },
+  {
+   "d": "11-27",
+   "t": "Chinese chip stocks notch biggest ever one-day gains as Beijing signals broader market support｜CNBC",
+   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNaUs2ZGhWWGZ4dmxhN1NMMUlJMTJsVXJXQ1RlT1g0NXdQanJVczJ5djBtaGtBajh4ekxnN0JKQjBjTzBHWDNmZXR3cVVnaGpnZW5Fb0R0dGJMa05oYm5oU3hFYkFTNWlMTFlNOHJVdU1CdUJnTVgtTWlaYmtuTUc5TjVtY9IBiAFBVV95cUxPQW92NkJ5MlkwUXJzdzBoYVY5Mzh3TFQ2VjFHN2txazJUc1gxVjVrSzlNWUQ5VVVtdVNwQzhsWjE5WFVVdHBITXpNbFdBY0ctSElyekNOLWNraW5odmxtZ3hCODJuZ1VVSUYwSHNwMmJya3FvU3NoakthQ0IzdTZoNGkyTWV3QktO?oc=5"
   },
   {
    "d": "11-27",
@@ -2681,8 +2676,13 @@
   },
   {
    "d": "11-26",
-   "t": "Semiconductor chips are the new oil. Here's why｜CNBC",
-   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOeWJNUmR4b0VWNEhyVVRaQkNHWmZBMDhHYm9qUjRaMHdTVmgtWHZZOFlNdzN3eklwM29DN2NUWGxMVFdCd1I3TlJ4dGoydVJNRmI4WHJWZlhzNFBmOUp4MUhuVjBiU0l4MjdVNkRVS2lIQjFic3BlRl90enRxQmRqdzhJMnkxbkNMN1HSAY8BQVVfeXFMTTh1ZHNGeGg5dVAtMHlRYkxlYnlfWHI0T1ZleEJZNlByLWl3c0VKODlUekhuRzd0R2F0TzVoTXA1SkFmam1KRXBGS090bHpuVVh5RmFCQmQ2ZjdrV1RETFQzeThQUUg0bDE5dXkyN0dzdTVqLVNtNmVRRWdKQ2JPSmM0azYxT3JFTW1zXzZWNVk?oc=5"
+   "t": "US chip curbs will slow Asia data-center investment, Fitch says｜Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOelNJWFVtc1BvNXp5TFMzbWtqVTdzc3JVM3pmY1hkR09YMi1WV3k3TzZ4VzFDQUpkcGJHVEZ2R0NqVnRNNmZsTThQZ0V3SlNzUmY1dUFURGtVckNOTXVQamlqSnVxTG5NVy1UVVR1dnlaNFE1MTluNFdUOTZzSHg2eHYzYTF1emwxMjZKUVIxcWhqYzhxTUdYZ0VZU3BsV1UxRHp3RTZnc2lyS2U5SDAydW5vcjVqaFFz?oc=5"
+  },
+  {
+   "d": "11-26",
+   "t": "Software stocks spared in tech rout as AI narrative shifts｜Financial Times",
+   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxONlNBRzZwM0JRbmtZTlRlWHFud2NKRmJtNEFtOXpCVWNBcDUyUUtPRWRWakxEOEFSNDA2WEVhdkp5N19VQ2MybTRzYUZwMXByU0JnZ05tbE92b1I0VnZjT0pGdTZuQ3Ryb2JiM0Q4R01henJDaTNHM2ZHUHpjbk5FX3gxMHc?oc=5"
   }
  ],
  "history": [
@@ -4399,7 +4399,7 @@
     "L2": 85.1,
     "L3": 53.2
    },
-   "tw": 27.2,
+   "tw": 27.1,
    "quad": [
     46.8,
     67.6

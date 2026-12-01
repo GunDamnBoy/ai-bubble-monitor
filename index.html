@@ -4,8 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI 泡沫監控儀表板</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Schibsted+Grotesk:wght@500;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;
+/* KB 設計系統 v1（2026-12-01，比照「三庫合一晨報」；本站站色 粉 #ff8fab）
+   VOICE: 晨間交班單，結論先行，一句一件事
+   IDEA: 藥盒標籤——粉色色帶放刊頭、綜合溫度與分頁，白底放各分頁內容
+   COLOUR: 站色只當結構色。溫度帶與燈號的綠黃橘紅（--good／--warn／--serious／--crit）是資料語意，維持原樣、不拿站色取代
+   TYPE: Noto Sans TC 內文＋Schibsted Grotesk 數字 */
+*{min-width:0}
+:root{color-scheme:light;--site:#ff8fab;
   --surface-1:#fcfcfb; --page:#f9f9f7; --ink-1:#0b0b0b; --ink-2:#52514e; --muted:#898781;
   --grid:#e1e0d9; --axis:#c3c2b7; --border:rgba(11,11,11,.10);
   --s1:#2a78d6; --s2:#008300; --seq-150:#b7d3f6; --seq-300:#6da7ec;
@@ -23,29 +31,40 @@
     --s1:#3987e5; --s2:#008300; --seq-150:#184f95; --seq-300:#1c5cab; --up-good:#0ca30c;}
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,"Segoe UI","PingFang TC","Microsoft JhengHei",sans-serif;
-  background:var(--page);color:var(--ink-1);font-size:14px;line-height:1.65;padding:20px 16px 60px}
-.wrap{max-width:1080px;margin:0 auto}
+body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;
+  background:var(--page);color:var(--ink-1);font-size:15px;line-height:1.7;padding:0 0 60px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(4vw,16px)}
+/* 站色色帶 */
+.band{background:var(--site);color:#0b0b0b;padding:22px 0 0;margin-bottom:22px}
+.band h1{font-size:22px;font-weight:900}
+.band .sub,.band .mut{color:#0b0b0b}
+.band .btn{background:transparent;border:1.5px solid #0b0b0b;color:#0b0b0b;border-radius:0;font-weight:700;min-height:38px}
+.band .btn:hover{background:#0b0b0b;color:var(--site)}
+.band .card{background:#fff;color:#0b0b0b;border:1.5px solid #0b0b0b;--surface-1:#fff;--ink-1:#0b0b0b;--ink-2:#3d3c39;--muted:#6f6d68;--grid:#e1e0d9;--page:#fff}
+.heroNum,.tile .v,.icard .val,.dimScore,td.num{font-family:"Schibsted Grotesk","Noto Sans TC",sans-serif;font-variant-numeric:tabular-nums}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 a{color:var(--s1);text-decoration:none} a:hover{text-decoration:underline}
-h1{font-size:21px;font-weight:700;letter-spacing:.3px}
-h2{font-size:16px;font-weight:700;margin:0 0 12px}
-h3{font-size:14px;font-weight:700}
+h1{font-size:21px;font-weight:900}
+h2{font-size:17px;font-weight:900;margin:0 0 12px}
+h3{font-size:15px;font-weight:800}
 .sub{color:var(--ink-2);font-size:12.5px}
 .mut{color:var(--muted);font-size:12px}
-.card{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin-bottom:14px}
+.card{background:var(--surface-1);border:1.5px solid var(--axis);padding:18px 20px;margin-bottom:14px}
 .hdr{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .btn{background:var(--surface-1);border:1px solid var(--border);border-radius:8px;color:var(--ink-2);
   padding:5px 12px;font-size:12.5px;cursor:pointer;font-family:inherit}
 .btn:hover{color:var(--ink-1)}
 /* tabs */
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 14px}
-.tab{border:1px solid var(--border);background:var(--surface-1);color:var(--ink-2);border-radius:99px;
-  padding:6px 15px;font-size:13px;cursor:pointer;font-family:inherit}
-.tab.on{background:var(--ink-1);color:var(--page);border-color:var(--ink-1);font-weight:600}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin:16px 0 0}
+.tabs::-webkit-scrollbar{display:none}
+.tab{border:0;border-bottom:4px solid transparent;background:transparent;color:#0b0b0b;padding:10px 14px 8px;min-height:46px;
+  font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap;opacity:.75}
+.tab:hover{opacity:1}
+.tab.on{border-bottom-color:#0b0b0b;opacity:1;font-weight:900}
 section.pane{display:none} section.pane.on{display:block}
 /* hero */
 .heroRow{display:flex;gap:26px;align-items:flex-start;flex-wrap:wrap}
-.heroNum{font-size:56px;font-weight:650;line-height:1.05}
+.heroNum{font-size:60px;font-weight:800;line-height:1.05}
 .heroNum small{font-size:20px;color:var(--muted);font-weight:500}
 .chip{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:600;border:1px solid var(--border)}
 .chip .dot{width:8px;height:8px;border-radius:50%}
@@ -65,7 +84,7 @@ section.pane{display:none} section.pane.on{display:block}
 .dimScore{font-size:13px;font-weight:650;text-align:right;font-variant-numeric:tabular-nums}
 /* stage stepper */
 .stepper{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 4px}
-.step{border:1px solid var(--border);border-radius:10px;padding:10px 12px;position:relative;background:var(--surface-1)}
+.step{border:1.5px solid var(--axis);padding:10px 12px;position:relative;background:var(--surface-1)}
 .step.active{border-color:var(--warn);border-width:2px}
 .step.done{opacity:.75}
 .step .n{font-size:11px;color:var(--muted);font-weight:600}
@@ -78,17 +97,17 @@ section.pane{display:none} section.pane.on{display:block}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.tile{border:1px solid var(--border);border-radius:10px;padding:12px 14px;background:var(--surface-1)}
+.tile{border:1.5px solid var(--axis);padding:12px 14px;background:var(--surface-1)}
 .tile .lb{font-size:11.5px;color:var(--ink-2)}
-.tile .v{font-size:22px;font-weight:650;margin:2px 0}
+.tile .v{font-size:22px;font-weight:800;margin:2px 0}
 .tile .d{font-size:11.5px;color:var(--muted)}
 .delta-up{color:var(--crit)} .delta-dn{color:var(--up-good)}
 @media(max-width:820px){.grid2,.grid3{grid-template-columns:1fr}.stepper{grid-template-columns:1fr 1fr}.dimRow{grid-template-columns:110px 1fr 40px}}
 /* indicator cards */
-.icard{border:1px solid var(--border);border-radius:10px;padding:14px 16px;background:var(--surface-1);display:flex;flex-direction:column;gap:6px}
+.icard{border:1.5px solid var(--axis);padding:14px 16px;background:var(--surface-1);display:flex;flex-direction:column;gap:6px}
 .icard .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
-.icard .nm{font-size:13px;font-weight:700}
-.icard .val{font-size:20px;font-weight:650}
+.icard .nm{font-size:14px;font-weight:800}
+.icard .val{font-size:20px;font-weight:800}
 .strip{position:relative;height:8px;border-radius:4px;overflow:visible;display:flex;margin:4px 0 2px}
 .strip div{height:100%}
 .strip .mk{position:absolute;top:-3px;width:2.5px;height:14px;background:var(--ink-1);border-radius:2px;box-shadow:0 0 0 1.5px var(--surface-1)}
@@ -124,11 +143,11 @@ details{margin-top:10px} summary{cursor:pointer;font-size:13px;color:var(--ink-2
 .evalItem .q{color:var(--ink-2);font-size:12.5px}
 ul.tight{padding-left:18px;font-size:13px} ul.tight li{margin:4px 0}
 .foot{margin-top:24px;color:var(--muted);font-size:11.5px;line-height:1.7}
-.flag{font-size:12px;padding:10px 14px;border-radius:10px;background:color-mix(in srgb,var(--warn) 10%,transparent);border:1px solid color-mix(in srgb,var(--warn) 35%,transparent);margin-top:10px}
+.flag{font-size:13px;padding:10px 14px;background:color-mix(in srgb,var(--warn) 10%,transparent);border:1px solid color-mix(in srgb,var(--warn) 35%,transparent);margin-top:10px}
 </style>
 </head>
 <body>
-<div class="wrap">
+<header class="band"><div class="wrap">
   <div class="hdr">
     <div>
       <h1>AI 泡沫監控儀表板</h1>
@@ -140,16 +159,7 @@ ul.tight{padding-left:18px;font-size:13px} ul.tight li{margin:4px 0}
     </div>
   </div>
 
-  <nav class="tabs" id="tabs">
-    <button class="tab on" data-t="t1">總覽</button>
-    <button class="tab" data-t="t2">指標與數據</button>
-    <button class="tab" data-t="t3">台灣供應鏈</button>
-    <button class="tab" data-t="t4">框架評估</button>
-    <button class="tab" data-t="t5">方法論與更新</button>
-  </nav>
-
-  <!-- ============ TAB 1 總覽 ============ -->
-  <section class="pane on" id="t1">
+  <!-- 2026-12-01 改版：綜合溫度卡從「總覽」分頁移到色帶裡，五個分頁都看得到（結論先行） -->
     <div class="card">
       <div class="heroRow">
         <div>
@@ -167,6 +177,19 @@ ul.tight{padding-left:18px;font-size:13px} ul.tight li{margin:4px 0}
       </div>
     </div>
 
+  <nav class="tabs" id="tabs">
+    <button class="tab on" data-t="t1">總覽</button>
+    <button class="tab" data-t="t2">指標與數據</button>
+    <button class="tab" data-t="t3">台灣供應鏈</button>
+    <button class="tab" data-t="t4">框架評估</button>
+    <button class="tab" data-t="t5">方法論與更新</button>
+  </nav>
+</div></header>
+<div class="wrap">
+
+
+  <!-- ============ TAB 1 總覽 ============ -->
+  <section class="pane on" id="t1">
     <div class="grid2">
       <div class="card">
         <h2>市場定位象限<span class="mut" style="font-weight:400">　基本面支撐 × 市場資金熱度・每日移動</span></h2>

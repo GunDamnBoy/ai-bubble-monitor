@@ -53,52 +53,52 @@
     "AAII": 0,
     "TW 台積電權重": 0,
     "TW 海關出口": 0,
-    "px SOXX": 72,
-    "px SPY": 126,
-    "px NVDA": 126,
-    "px 2330": 126,
-    "calc GSY": 72,
-    "calc soxmom": 72,
-    "calc nvdape": 126,
-    "multpl CAPE": 4,
-    "slickcharts Mag7": 126,
-    "CBOE putcall": 126,
-    "FRED VIX": 126,
-    "CNN FearGreed": 118,
-    "calc senti": 126,
-    "FRED HY": 38,
-    "FRED CCC": 38,
-    "ORCL bond": 82,
-    "FRED IG": 38,
-    "FRED FEDFUNDS 磚塊": 38,
-    "FRED USINFO 磚塊": 38,
-    "EDGAR RPO": 126,
-    "EDGAR quarterly": 126,
-    "TW 月營收": 72,
-    "TW 官方PE": 72,
-    "calc TW 2330": 126,
-    "TW 電子指數": 126,
-    "TW 融資餘額": 126,
-    "TW 當沖比重": 72,
-    "TW 融資占市值": 24,
-    "TW 融資維持率": 64,
-    "TW 信用交易占比": 64,
-    "FRED CPI": 38,
-    "FRED FEDFUNDS": 38,
-    "FRED DGS10": 38,
-    "FRED Sahm": 38,
-    "Google News": 41
+    "px SOXX": 73,
+    "px SPY": 127,
+    "px NVDA": 127,
+    "px 2330": 127,
+    "calc GSY": 73,
+    "calc soxmom": 73,
+    "calc nvdape": 127,
+    "multpl CAPE": 5,
+    "slickcharts Mag7": 127,
+    "CBOE putcall": 127,
+    "FRED VIX": 127,
+    "CNN FearGreed": 119,
+    "calc senti": 127,
+    "FRED HY": 39,
+    "FRED CCC": 39,
+    "ORCL bond": 83,
+    "FRED IG": 39,
+    "FRED FEDFUNDS 磚塊": 39,
+    "FRED USINFO 磚塊": 39,
+    "EDGAR RPO": 127,
+    "EDGAR quarterly": 127,
+    "TW 月營收": 73,
+    "TW 官方PE": 73,
+    "calc TW 2330": 127,
+    "TW 電子指數": 127,
+    "TW 融資餘額": 127,
+    "TW 當沖比重": 73,
+    "TW 融資占市值": 25,
+    "TW 融資維持率": 65,
+    "TW 信用交易占比": 65,
+    "FRED CPI": 39,
+    "FRED FEDFUNDS": 39,
+    "FRED DGS10": 39,
+    "FRED Sahm": 39,
+    "Google News": 42
    },
    "failrun": {
-    "AAII": 20,
-    "TW 台積電權重": 20,
-    "TW 海關出口": 1
+    "AAII": 21,
+    "TW 台積電權重": 21,
+    "TW 海關出口": 2
    }
   }
  },
  "composite": 63.3,
  "dims": {
-  "L1": 50.6,
+  "L1": 50.7,
   "L2": 84.6,
   "L3": 53.2
  },
@@ -190,9 +190,9 @@
    "id": "mag7",
    "dim": "L1",
    "name": "Mag7 佔標普500市值比重",
-   "value": 33.0,
-   "disp": "33.0%",
-   "score": 72.5,
+   "value": 33.09,
+   "disp": "33.1%",
+   "score": 73.0,
    "zone": "orange",
    "anchors": [
     [
@@ -404,9 +404,9 @@
    "id": "senti",
    "dim": "L1",
    "name": "情緒與投機溫度（合成）",
-   "value": 46.3,
+   "value": 46.2,
    "disp": "個股P/C 0.57｜VIX 23.8｜F&G 29",
-   "score": 46.3,
+   "score": 46.2,
    "zone": "yellow",
    "anchors": null,
    "dir": "合成規則（本次：CBOE 個股 Put/Call＋VIX＋CNN F&G）",
@@ -2638,13 +2638,13 @@
  "events": [
   {
    "d": "12-01",
-   "t": "Success of the Anthropic deal changes the AI thesis for the better, says Jim Cramer｜CNBC",
-   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNTTVpdzFMbDF0bVg4UGIxSXFkem1GMU9pY2JNV1J4TXZRQTJwTUY0Ynp1bkdHMURZM3ZMbVpMREpXSW04MWVIRUFlUm5NUzVZeUNZNmtzODVhUUV1TnNpRExwY3VvcksyNWExZEc0RUJranBxbmpKd2kzSkpCeVhOckVQVlVQTkxJMlNUTHd1R1lfWl9VbWJMbU1EUFlFczJLZzZrYWotam9NRjdlTFE?oc=5"
+   "t": "Can OpenAI Justify a $1.25 Trillion Price Now That Anthropic Is Public?｜Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNVmxTWUJQZjZzUnZfTTNIVVROQ1lNSU5XUXVSbGtZUWZ5RlhsWVNFNm1wb1VwQ3VRZUt0QUxvOUFGazUxS0k3d2JUNUtGb3RpMDZUbllXTHV2c3RJbHE5LTR2R1lHUWlWRFFaeXptYVVEMHhDdHBkdU5oRVctZUpMVjQ5M2kwNEFkeFdMZDBqSHVYVkNTY2xn?oc=5"
   },
   {
    "d": "12-01",
-   "t": "Wall Street ends up, led by rebounding Alphabet, other AI stocks｜Reuters",
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPRlJmVlBoSVZOT3o1cWxPemdBdWhRWktXZWJLWDFXbTNTSXJvZUpteU93N0RSNmI4MURtUlBPVk1DX3p5dnRaV3oxM3ZrN25KRUpPMnhGWkFMbzVoQWVhTVliZTVmSEZtMGtlc3I2NEUxVTZXOUVNNWhOVXdocFdYVWxwM2NicU41LS1mM01OMTF3SzItYTJWWkFBRFFLclZOSXIyNGM0YngyTlloNlNR?oc=5"
+   "t": "Success of the Anthropic deal changes the AI thesis for the better, says Jim Cramer｜CNBC",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNTTVpdzFMbDF0bVg4UGIxSXFkem1GMU9pY2JNV1J4TXZRQTJwTUY0Ynp1bkdHMURZM3ZMbVpMREpXSW04MWVIRUFlUm5NUzVZeUNZNmtzODVhUUV1TnNpRExwY3VvcksyNWExZEc0RUJranBxbmpKd2kzSkpCeVhOckVQVlVQTkxJMlNUTHd1R1lfWl9VbWJMbU1EUFlFczJLZzZrYWotam9NRjdlTFE?oc=5"
   },
   {
    "d": "12-01",
@@ -2678,23 +2678,23 @@
   },
   {
    "d": "11-30",
+   "t": "Anthropic Wants Drug Data. Biotechs Don’t Want to Give It to Them.｜The Information",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPRXp2N2tTSmdYQy1tQU15Rzhad0gtWWlEeklpdHZUSWxjZ2JoMUhYb0F3SHBHaFJNZHQzRHpRYTNYaGdBNTczdEJiQlJkR0QtS0RMYWl5TnlkWXdMdzM0ZVJ1YzBkWllfWjNabHFPcDRhcUtrMDVYSXNCTkd6Qnp6aHU4ZzRheU5OWUJJV1pucFJaWHM?oc=5"
+  },
+  {
+   "d": "11-30",
    "t": "Who pays for the AI revolution?｜Fortune",
    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPa3FYYjJGZXY2T2cwak5rTE1uY0ZrbFJKWGcxcnVPS3FwcWR6MDA5X1pVbVJWSkxldm9VeF9HZ05RUTBTdUR6YVk1UG1Eck1yZUJJcUh0aWFRSGxWN3VlTFUta1lrRllSTTdhb0VPX1l1OXZkUUg5VTQ4cHNWRWZYSVptTjB4SHB5UkVxRnd3UThRUEFXNFlPaEZTbDFYZmx2ZnZz?oc=5"
   },
   {
    "d": "11-30",
+   "t": "Giant AI stock listings undercut key source of support for US stocks｜Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNVWJFYnV3dDJQSUd2X0RwWnlSUnBhN21KWlZLWlMzbDNxQTlEN01YOWgtOUdnSUJYTE9Xc1pFX2dvUEVBS01PeW5sb2VPQjBFRzhubS1ZMXhfQjRmbmFmNGZjNFlqczItbFpObjRvaDJqSjJLdlpwNDlIX2pub2dUQkQ0dk5NZXljV0U3c0xSNGNEc1lmZTNoaXVsS3ZCaXpmZmJSYkJKNHcydHZVZ2VJc3RfZ3FvcTFE?oc=5"
+  },
+  {
+   "d": "11-30",
    "t": "Asian Stocks Rise as Chips Fuel Tech Rally｜WSJ",
    "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQUFBsdDVtbkVPVDBUVkxWak9QQUtzeHo4Y1VUVUNkSVUzdHRMTG5lVkhYV0htYXFjV2xwYm52UFRFVHg5bThwaXdCb0hyTjM0Xy1NZlF4MGdObG9ueE53MVhERzZpcFF4VGhZOHpTV25SWVozM0FNMFRNOXU3VUpPWUJ4Q2x3Rk1tdF9ydEpVSQ?oc=5"
-  },
-  {
-   "d": "11-30",
-   "t": "AI Stocks Look Cheap, but Skeptics Say It’s a Mirage｜WSJ",
-   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQOUtjOGRZckRRUERwSU5yNFE0SFczdnJoV19fMFMyTEdXZUFmYi1NMVVQZVNzTlVJNl9rNU9ZajN2LWVXR1BUOHNqMkt2SWc4a2puTTRoc0hNYTF6VXdMb3ZaSGU4ZERnX29EMFdSb002cmZIeE5aRkxjMFZoTGhQYXRoR2pZejhubk8xZm9yZTZCS2JPcW5KZEp3?oc=5"
-  },
-  {
-   "d": "11-30",
-   "t": "Opinion | Huang 2.0, AI Stocks Yo-Yo, Oh My｜WSJ",
-   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFAzdlhETXluXzBZV0ttaHUzb0QtTk9SV3IzT1ItMGpha1hwb1c5Nl9kMjBHTmotX2otQ01GeGM0OXRaelBhNFpOakRuNEl1MndaWGlEWGJ5ZkxJNFZod3JmZ3RNaDFLdkZQRl9wUGZsMFlTS0FjQWhz?oc=5"
   }
  ],
  "history": [
@@ -4422,14 +4422,14 @@
    "date": "2026-12-01",
    "composite": 63.3,
    "dims": {
-    "L1": 50.6,
+    "L1": 50.7,
     "L2": 84.6,
     "L3": 53.2
    },
    "tw": 26.6,
    "quad": [
     46.8,
-    67.6
+    67.7
    ],
    "trig": 4
   }
@@ -4514,7 +4514,7 @@
   }
  ],
  "quadrant": {
-  "heat": 67.6,
+  "heat": 67.7,
   "support": 46.8,
   "regime": "過熱但有撐（melt-up 風險）"
  }

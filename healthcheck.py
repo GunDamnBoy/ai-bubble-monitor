@@ -72,9 +72,10 @@ def bad(m): _p("fail", m)
 
 
 # 各層指標項數。層人數直接決定質化佔比（等權平均），加減指標必須回頭改
-# AGENT_BRIEF §4 各層表與 §4.5 的 28.9%。放在模組層是因為 index.html 那句
+# AGENT_BRIEF §4 各層表與 §4.5 的 27.5%。放在模組層是因為 index.html 那句
 # 「N 項指標依三層頻率分組」也要拿它對帳。
-LAYER_N = {"L1": 9, "L2": 7, "L3": 6}
+# 2026-12-02 L3 6→7（加入 adopt_pace，MAINTENANCE §6.28）。
+LAYER_N = {"L1": 9, "L2": 7, "L3": 7}
 
 # 已知會失敗、設計上可降級的來源。
 # 鍵＝`meta.lastAutoRun.fail` 裡出現的字串（由 update_data.py 的 attempt() 標籤決定）；
@@ -194,7 +195,7 @@ def check_data(repo):
         ok(f"indicators 共 {len(inds)} 項，層人數符合規格 {LAYER_N}")
     else:
         warn(f"指標數 {len(inds)} 項、層人數 {got_n}，規格是 {sum(LAYER_N.values())} 項 {LAYER_N}"
-             "（若是刻意增減，要同步更新 AGENT_BRIEF §4 各層表與 §4.5 的質化佔比 28.9%）")
+             "（若是刻意增減，要同步更新 AGENT_BRIEF §4 各層表與 §4.5 的質化佔比 27.5%）")
 
     recomputed = {}
     for dk in dm:

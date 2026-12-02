@@ -113,7 +113,7 @@ def main():
     else:
         ok(f"指標數不變（{n_ind}）")
 
-    # ---- 綜合溫度：22 項慢指標的加權平均，一天跳這麼多只可能是抓取壞了 ----
+    # ---- 綜合溫度：23 項慢指標的加權平均，一天跳這麼多只可能是抓取壞了 ----
     c_old = old.get("composite")
     if isinstance(comp, (int, float)) and isinstance(c_old, (int, float)):
         jump = abs(comp - c_old)

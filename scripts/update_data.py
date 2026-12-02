@@ -76,6 +76,8 @@ IND_MAXAGE = {
     # `rpo` 自 v2.2.10 起也在這一組：它一直都是季頻，先前歸在日頻 10 天是筆誤，
     # 但因為 asof 落成執行日、永遠不會過期，這個筆誤十個月沒有浮出來。
     "debt": 130, "capexocf": 130, "fcf": 130, "dnagap": 130, "rpo": 130,
+    # Census BTOS 雙週調查：參考期結束後約 2 週發布，正常年齡 14–30 天；停擺時整段缺期
+    "adopt_pace": 45,
     # 質化，與 healthcheck 的 QUAL_MAXAGE 同一組數字
     "narrative": 21, "circular": 21, "weakcredit": 21,
     "tokens": 75, "vc": 130, "cloudrev": 130,
@@ -344,6 +346,96 @@ def rpo_backlog():
     if tot_prior <= 0: raise RuntimeError("rpo: insufficient history")
     return ((tot_now / tot_prior - 1) * 100, tot_now / 1e9, "＋".join(det),
             min(latests)[:7] if latests else None)
+
+
+# ---------------- v2.4 新增：Census BTOS 企業 AI 採用率 ----------------
+BTOS_URL = "https://www.census.gov/hfp/btos/downloads/National.xlsx"
+BTOS_BACK = 13      # 每兩週一期，13 期 ≈ 26 週 ≈ 半年
+
+def _xlsx_sheets(blob):
+    """只用標準庫讀 xlsx，回傳 {工作表名: [[儲存格字串或數字...], ...]}。
+
+    刻意不引入 openpyxl：workflow 的依賴是釘死版本的（見 update.yml 的註解），
+    為了一個檔案多釘一個套件不划算。BTOS 檔的結構很單純（共享字串＋數字），
+    這裡只處理 s／inlineStr／str／數字四種儲存格，其他型態一律當字串。
+    """
+    import zipfile, io, xml.etree.ElementTree as ET
+    ns = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main",
+          "r": "http://schemas.openxmlformats.org/officeDocument/2006/relationships",
+          "pr": "http://schemas.openxmlformats.org/package/2006/relationships"}
+    z = zipfile.ZipFile(io.BytesIO(blob))
+    shared = []
+    if "xl/sharedStrings.xml" in z.namelist():
+        for si in ET.fromstring(z.read("xl/sharedStrings.xml")).findall("m:si", ns):
+            shared.append("".join(t.text or "" for t in si.iter(f"{{{ns['m']}}}t")))
+    rels = {r.get("Id"): r.get("Target") for r in
+            ET.fromstring(z.read("xl/_rels/workbook.xml.rels")).findall("pr:Relationship", ns)}
+    out = {}
+    for sh in ET.fromstring(z.read("xl/workbook.xml")).find("m:sheets", ns):
+        target = rels[sh.get(f"{{{ns['r']}}}id")].lstrip("/")
+        path = target if target.startswith("xl/") else "xl/" + target
+        rows = []
+        for row in ET.fromstring(z.read(path)).iter(f"{{{ns['m']}}}row"):
+            cells = {}
+            for c in row.findall("m:c", ns):
+                ref = re.match(r"([A-Z]+)", c.get("r")).group(1)
+                col = 0
+                for ch in ref: col = col * 26 + ord(ch) - 64
+                t, v = c.get("t"), c.find("m:v", ns)
+                if t == "s" and v is not None: val = shared[int(v.text)]
+                elif t == "inlineStr": val = "".join(x.text or "" for x in c.iter(f"{{{ns['m']}}}t"))
+                elif v is None: val = None
+                elif t in ("str", "e", "b"): val = v.text
+                else:
+                    try: val = float(v.text)
+                    except ValueError: val = v.text
+                cells[col - 1] = val
+            rows.append([cells.get(i) for i in range(max(cells) + 1)] if cells else [])
+        out[sh.get("name")] = rows
+    return out
+
+def _btos_back(cyc, n):
+    """BTOS 期別 YYYYCC 往前 n 期（每年 26 期；53 週年份的第 26 期是 3 週，期數不變）。"""
+    y, c = int(cyc[:4]), int(cyc[4:]) - n
+    while c <= 0:
+        y, c = y - 1, c + 26
+    return f"{y}{c:02d}"
+
+def btos_ai_pace():
+    """回傳 (半年變化 pp, 最新採用率 %, 13 期前採用率 %, 最新期別, 參考期結束日 YYYY-MM-DD)。
+
+    題目用文字辨識、不用 Question ID：Census 2025-12 換過題目、之後又把 AI 改稱 SI，
+    題號不保證穩定，但「過去兩週＋任何業務功能＋不是問員工」這三個特徵是這一題獨有的。
+    13 期前那格是停擺缺期（'.'）或不存在時直接丟例外——沿用舊值，不往前找替代期，
+    否則「半年變化」會悄悄變成七個月或八個月的變化。
+    """
+    sheets = _xlsx_sheets(http_get(BTOS_URL, ua=UA_BROWSER).content)
+    est = sheets.get("Response Estimates")
+    if not est: raise RuntimeError("btos: 找不到 Response Estimates 工作表")
+    hdr = [str(h) if h is not None else "" for h in est[0]]
+    row = None
+    for r in est[1:]:
+        q = str(r[1] or "").lower() if len(r) > 3 else ""
+        if (q.startswith("in the last two weeks, did this business use")
+                and "business functions" in q and "employees" not in q and str(r[3]).strip() == "Yes"):
+            row = r; break
+    if row is None: raise RuntimeError("btos: 找不到 AI 使用題的 Yes 列（題目改了？）")
+    def val(c):
+        if c not in hdr: return None
+        x = row[hdr.index(c)] if hdr.index(c) < len(row) else None
+        try: return float(str(x).strip().rstrip("%"))
+        except (TypeError, ValueError): return None
+    cycles = sorted((h for h in hdr if re.fullmatch(r"\d{6}", h)), reverse=True)
+    latest = next((c for c in cycles if val(c) is not None), None)
+    if latest is None: raise RuntimeError("btos: 沒有任何一期有值")
+    back = _btos_back(latest, BTOS_BACK)
+    if val(back) is None: raise RuntimeError(f"btos: 13 期前（{back}）沒有值")
+    ref_end = None
+    for r in sheets.get("Collection and Reference Dates", [])[1:]:
+        if len(r) > 7 and r[3] is not None and str(r[3]).split(".")[0] == latest and isinstance(r[7], float):
+            ref_end = (dt.date(1899, 12, 30) + dt.timedelta(days=int(r[7]))).isoformat()
+    if ref_end is None: raise RuntimeError(f"btos: 找不到 {latest} 的參考期結束日")
+    return val(latest) - val(back), val(latest), val(back), latest, ref_end
 
 # ---------------- v2 新增：台灣公開數據 ----------------
 TW_BASKET = [("2330", "台積電", "晶圓代工"), ("2317", "鴻海", "AI伺服器組裝"), ("2382", "廣達", "AI伺服器ODM"),
@@ -961,6 +1053,23 @@ def refresh_edgar(data):
 def main():
     data = json.loads(DATA.read_text())
     IND = {i["id"]: i for i in data["indicators"]}
+    # v2.4.0 遷移（MAINTENANCE §6.28）：舊 data.json 沒有 adopt_pace，第一次執行時補空殼，之後由 f_adopt 填值。
+    # 只在缺的時候插入（冪等），插在 rpo 後面，讓 L3 卡片順序與 brief §4.3 一致。
+    # 放在引擎而不是直接改 data.json：data.json 每天被 Actions 改寫，帶著它的 patch 一定衝突。
+    # 錨點只在這裡寫一次；之後的權威來源是 data.json，healthcheck 會拿它與 brief 對帳。
+    if "adopt_pace" not in IND:
+        seed = {"id": "adopt_pace", "dim": "L3", "name": "美國企業 AI 採用擴散速度（採用率半年變化）",
+                "value": None, "disp": "—", "score": None, "zone": "pending",
+                "anchors": [[-8, 0], [-5, 25], [-2.5, 50], [0, 80], [2, 100]],
+                "dir": "擴散越快支撐越強（反證維度）", "asof": None, "fresh": "ok",
+                "src": "Census BTOS（Business Trends and Outlook Survey）",
+                "url": "https://www.census.gov/hfp/btos/data_downloads",
+                "note": ("過去兩週有使用 AI 的美國企業比率，最新一期減 13 期前（約半年）。L3 唯一的需求端指標："
+                         "capex 擴張而使用不擴散，是 2000 年型態的組合。錨點為專家判斷（新題目自 2025-12 起，未回測）。"),
+                "qual": False, "sub": ""}
+        lst = data["indicators"]
+        pos = next((k + 1 for k, i in enumerate(lst) if i["id"] == "rpo"), len(lst))
+        lst.insert(pos, seed); IND["adopt_pace"] = seed
     params = data.setdefault("params", {})
     # 不要再加回 tsmc_eps。台積電本益比走 TWSE 官方 BWIBBU 端點直接拿 PE（見 f_twpe），
     # 不是用股價 ÷ EPS 算的，所以那個參數沒有任何程式碼會讀——留著只會讓每季覆核的人
@@ -1188,6 +1297,16 @@ def main():
             asof=asof, sub=det)
     attempt("EDGAR RPO", f_rpo)
 
+    # 需求端兌現：使用有沒有跟上投資（v2.4.0，MAINTENANCE §6.28）。
+    # 取負號慣例：擴散越快＝支撐越強＝分數越低；錨點存在 data.json，healthcheck 會與 brief 對帳。
+    def f_adopt():
+        chg, cur, prev, cyc, ref_end = btos_ai_pace()
+        chg = round(chg, 1)
+        upd("adopt_pace", chg, f"{chg:+.1f}pp（採用率 {cur:.1f}%）",
+            pw(-chg, IND["adopt_pace"]["anchors"]), asof=ref_end,
+            sub=f"BTOS {cyc} 期 {cur:.1f}%，13 期前 {prev:.1f}%")
+    attempt("Census BTOS", f_adopt)
+
     def f_edgar():
         E = refresh_edgar(data)
         data["charts"]["aggQ"] = E["agg"] + ([E["prov"]] if E["prov"] else [])
@@ -1361,7 +1480,7 @@ def main():
     attempt("TW 當沖比重", f_twdaytrade)
 
     # ---- v2.3.0（2026-09-24）證交所臺股儀表板端點帶進來的四項 ----
-    # 這四項全部落在台灣區塊，**不進三層、不影響 composite，也不動質化 28.9% 那個數字**。
+    # 這四項全部落在台灣區塊，**不進三層、不影響 composite，也不動質化佔比（brief §4.5）**。
     def f_twmarginlevel():
         """融資餘額占市值比重（日頻）＋券資比（日頻）。
 

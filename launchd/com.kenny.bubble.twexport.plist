@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <!-- 2026-12-02：關務署海關出口改由 Mac 端抓（Actions 的 IP 被擋，MAINTENANCE §6.29）。
+       每天台北 05:40 跑一次，比 Actions 的 06:30 早 50 分鐘，讓當天的每日更新讀得到新值。
+       月份或數值沒變就安靜結束；一個月只會真的推一次。
+
+       直譯器用 ~/.venvs/bubble：這支要 import update_data，而引擎需要 requests。
+       那個環境的版本與 Actions 釘的一致（requests 2.34.2、yfinance 1.6.0）。
+
+       推送走 repo 既有的 SSH remote，跟 com.kenny.kbpublish.bubble 同一條路。
+       repo 不在 main 分支時這支會跳過（退出碼 2），不會提交到工作中的分支。 -->
+  <key>Label</key>
+  <string>com.kenny.bubble.twexport</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/macmini/.venvs/bubble/bin/python</string>
+    <string>/Users/macmini/Projects/ai-bubble-monitor/scripts/fetch_tw_export.py</string>
+  </array>
+
+  <key>WorkingDirectory</key>
+  <string>/Users/macmini/Projects/ai-bubble-monitor</string>
+
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    <key>HOME</key>
+    <string>/Users/macmini</string>
+  </dict>
+
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>
+    <integer>5</integer>
+    <key>Minute</key>
+    <integer>40</integer>
+  </dict>
+
+  <key>RunAtLoad</key>
+  <false/>
+
+  <key>StandardOutPath</key>
+  <string>/Users/macmini/Library/Logs/bubble-twexport.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/macmini/Library/Logs/bubble-twexport.log</string>
+</dict>
+</plist>

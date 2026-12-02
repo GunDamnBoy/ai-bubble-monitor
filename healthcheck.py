@@ -262,6 +262,12 @@ def check_data(repo):
     if cape and str(cape.get("sub") or "").startswith("推估"):
         warn(f"cape 目前是價格推估值（multpl 失敗中）：{cape.get('sub')}")
 
+    # tw_export 的 FRED 備援（v2.4.1）：口徑是美國自台灣進口，不是台灣總出口。
+    # 同 cape 的理由：備援可以用，但不能安靜地變成常態。出現就代表 Mac 端的 feed 從資料月份月底起已超過 105 天。
+    twx = next((i for i in d.get("tw", {}).get("items", []) if i.get("id") == "tw_export"), None)
+    if twx and str(twx.get("sub") or "").startswith("備援"):
+        warn(f"tw_export 目前用 FRED 備援口徑（Mac 端 feeds/tw_export.json 過期）：{twx.get('sub')}")
+
     # null 分數（退出平均）
     nulls = [i["id"] for i in inds if i.get("score") is None]
     if nulls:

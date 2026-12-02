@@ -813,6 +813,39 @@ def tw_customs_export_yoy():
     if not prior or prior[0][2] <= 0: raise RuntimeError("customs: no prior year row")
     return f"{y + 1911}-{mth:02d}", (v / prior[0][2] - 1) * 100
 
+
+# 關務署擋 GitHub Actions 的 IP（2026-12-02 確認：同一支函式在 Mac 上成功、在 Actions 上失敗），
+# 所以改由 Mac 端 scripts/fetch_tw_export.py 用上面這支同一個函式抓，寫進這個檔再推上來。
+# 引擎讀它，不重抓——同一把尺。MAINTENANCE §6.29。
+TW_EXPORT_FEED = ROOT / "feeds" / "tw_export.json"
+TW_EXPORT_FEED_MAXAGE = 105  # 從資料月份的月底起算。開放資料集 6053 落後約兩個月（12-02 最新仍是 9 月），所以不能設 75
+
+def tw_export_from_feed():
+    """讀 Mac 端寫的 feeds/tw_export.json，回傳 (資料月份 YYYY-MM, 年增 %, 抓取時間字串)。
+
+    過期或格式不對一律丟例外，讓呼叫端往下一層走——不讀一個舊值假裝它是新的。
+    """
+    j = json.loads(TW_EXPORT_FEED.read_text(encoding="utf-8"))
+    month, yoy = str(j["month"]), float(j["yoy"])
+    y, m = map(int, month.split("-"))
+    month_end = dt.date(y + (m == 12), m % 12 + 1, 1) - dt.timedelta(days=1)
+    age = (TODAY - month_end).days
+    if age > TW_EXPORT_FEED_MAXAGE:
+        raise RuntimeError(f"feed 過期：{month}（月底起 {age} 天，上限 {TW_EXPORT_FEED_MAXAGE}）")
+    return month, yoy, str(j.get("fetched_at") or "")
+
+def us_imports_taiwan_yoy():
+    """FRED IMP5830（美國自台灣進口，Census 海關基礎）最新月的年增率。
+
+    **口徑與台灣總出口不同**（只看對美、且是美方記帳），只在 Mac 端資料過期而且直連也失敗時當備援。
+    兩者在 AI 硬體循環裡同向，但幅度不同：2026-09 關務署 +68.2%、IMP5830 +89.2%。
+    """
+    obs = fred("IMP5830", days=500)
+    d_last, v_last = obs[-1]
+    prior = [v for d, v in obs if d.year == d_last.year - 1 and d.month == d_last.month]
+    if not prior or prior[0] <= 0: raise RuntimeError("IMP5830：找不到去年同月")
+    return d_last.strftime("%Y-%m"), (v_last / prior[0] - 1) * 100
+
 # ---------------- 新聞（v1 驗證過） ----------------
 NEWS_QUERIES = [
     '"AI bubble" when:4d',
@@ -1538,9 +1571,28 @@ def main():
     attempt("TW 台積電權重", f_twweight)
 
     def f_twexport():
-        month, yoy = tw_customs_export_yoy()
+        # 三層來源（v2.4.1，MAINTENANCE §6.29）：
+        # ① Mac 端抓的關務署值（主）② Actions 直連關務署（IP 被擋，幾乎都失敗，留著以防解封）
+        # ③ FRED IMP5830 美國自台灣進口（備援，**口徑不同**，sub 會標明，healthcheck 會 WARN）
+        why = []
+        try:
+            month, yoy, fetched = tw_export_from_feed()
+            src = ("財政部關務署 海關出口統計（Mac 端抓取）", "https://opendata.customs.gov.tw/")
+            sub = f"Mac 端抓取 {fetched[:10]}" if fetched else None
+        except Exception as e1:
+            why.append(f"feed：{e1}")
+            try:
+                month, yoy = tw_customs_export_yoy()
+                src, sub = ("財政部關務署 海關出口統計", "https://opendata.customs.gov.tw/"), None
+            except Exception as e2:
+                why.append(f"直連：{e2}")
+                month, yoy = us_imports_taiwan_yoy()
+                src = ("備援：FRED IMP5830 美國自台灣進口（Census）", "https://fred.stlouisfed.org/series/IMP5830")
+                sub = "備援口徑：美國自台灣進口年增，不是台灣總出口（Mac 端資料過期且直連失敗）"
+                log(f"[tw_export] 改用 FRED 備援（{'；'.join(why)}）")
         tupd("tw_export", round(yoy, 1), f"{yoy:+.1f}%（{month}）",
-             pw(-yoy, [[-50, 10], [-20, 30], [0, 60], [10, 85]]), month)
+             pw(-yoy, [[-50, 10], [-20, 30], [0, 60], [10, 85]]), month, sub=sub)
+        TWI["tw_export"]["src"], TWI["tw_export"]["url"] = src
     attempt("TW 海關出口", f_twexport)
 
     subs_def = {"動能": ["tsmc_200dma", "tsmc_52w", "elec_rel", "twii_pos"],

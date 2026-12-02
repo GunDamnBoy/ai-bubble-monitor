@@ -39,6 +39,7 @@
     "TW 融資占市值",
     "TW 融資維持率",
     "TW 信用交易占比",
+    "TW 海關出口",
     "FRED CPI",
     "FRED FEDFUNDS",
     "FRED DGS10",
@@ -47,54 +48,52 @@
    ],
    "fail": [
     "AAII",
-    "TW 台積電權重",
-    "TW 海關出口"
+    "TW 台積電權重"
    ],
    "streak": {
     "AAII": 0,
     "TW 台積電權重": 0,
-    "TW 海關出口": 0,
-    "px SOXX": 75,
-    "px SPY": 129,
-    "px NVDA": 129,
-    "px 2330": 129,
-    "calc GSY": 75,
-    "calc soxmom": 75,
-    "calc nvdape": 129,
-    "multpl CAPE": 7,
-    "slickcharts Mag7": 129,
-    "CBOE putcall": 129,
-    "FRED VIX": 129,
-    "CNN FearGreed": 121,
-    "calc senti": 129,
-    "FRED HY": 41,
-    "FRED CCC": 41,
-    "ORCL bond": 85,
-    "FRED IG": 41,
-    "FRED FEDFUNDS 磚塊": 41,
-    "FRED USINFO 磚塊": 41,
-    "EDGAR RPO": 129,
-    "Census BTOS": 2,
-    "EDGAR quarterly": 129,
-    "TW 月營收": 75,
-    "TW 官方PE": 75,
-    "calc TW 2330": 129,
-    "TW 電子指數": 129,
-    "TW 融資餘額": 129,
-    "TW 當沖比重": 75,
-    "TW 融資占市值": 27,
-    "TW 融資維持率": 67,
-    "TW 信用交易占比": 67,
-    "FRED CPI": 41,
-    "FRED FEDFUNDS": 41,
-    "FRED DGS10": 41,
-    "FRED Sahm": 41,
-    "Google News": 44
+    "px SOXX": 76,
+    "px SPY": 130,
+    "px NVDA": 130,
+    "px 2330": 130,
+    "calc GSY": 76,
+    "calc soxmom": 76,
+    "calc nvdape": 130,
+    "multpl CAPE": 8,
+    "slickcharts Mag7": 130,
+    "CBOE putcall": 130,
+    "FRED VIX": 130,
+    "CNN FearGreed": 122,
+    "calc senti": 130,
+    "FRED HY": 42,
+    "FRED CCC": 42,
+    "ORCL bond": 86,
+    "FRED IG": 42,
+    "FRED FEDFUNDS 磚塊": 42,
+    "FRED USINFO 磚塊": 42,
+    "EDGAR RPO": 130,
+    "Census BTOS": 3,
+    "EDGAR quarterly": 130,
+    "TW 月營收": 76,
+    "TW 官方PE": 76,
+    "calc TW 2330": 130,
+    "TW 電子指數": 130,
+    "TW 融資餘額": 130,
+    "TW 當沖比重": 76,
+    "TW 融資占市值": 28,
+    "TW 融資維持率": 68,
+    "TW 信用交易占比": 68,
+    "TW 海關出口": 1,
+    "FRED CPI": 42,
+    "FRED FEDFUNDS": 42,
+    "FRED DGS10": 42,
+    "FRED Sahm": 42,
+    "Google News": 45
    },
    "failrun": {
-    "AAII": 23,
-    "TW 台積電權重": 23,
-    "TW 海關出口": 1
+    "AAII": 24,
+    "TW 台積電權重": 24
    }
   }
  },
@@ -853,7 +852,7 @@
   }
  ],
  "tw": {
-  "heat": 28.7,
+  "heat": 28.6,
   "items": [
    {
     "id": "tw_rev",
@@ -873,9 +872,10 @@
     "disp": "+68.2%（2026-09）",
     "score": 10.0,
     "note": "總體交叉驗證：關務署月度出口統計（月頻）。",
-    "src": "財政部關務署 海關出口統計",
+    "src": "財政部關務署 海關出口統計（Mac 端抓取）",
     "asof": "2026-09",
-    "url": "https://opendata.customs.gov.tw/"
+    "url": "https://opendata.customs.gov.tw/",
+    "sub": "Mac 端抓取 2026-12-02"
    },
    {
     "id": "tsmc_pe",
@@ -902,9 +902,9 @@
    {
     "id": "tsmc_200dma",
     "name": "台積電距 200 日均線",
-    "value": 3.0,
-    "disp": "+3.0%",
-    "score": 6.6,
+    "value": 2.8,
+    "disp": "+2.8%",
+    "score": 6.2,
     "note": "主升段乖離度。",
     "src": "2330.TW 價格序列（yfinance→Yahoo→Stooq 三層備援）",
     "asof": "2026-12-02",
@@ -914,9 +914,9 @@
    {
     "id": "tsmc_52w",
     "name": "台積電一年漲幅",
-    "value": 64.8,
-    "disp": "+64.8%",
-    "score": 45.6,
+    "value": 64.4,
+    "disp": "+64.4%",
+    "score": 45.3,
     "note": "GSY 式漲幅檢驗的台股版。",
     "src": "2330.TW 價格序列（yfinance→Yahoo→Stooq 三層備援）",
     "asof": "2026-12-02",
@@ -926,9 +926,9 @@
    {
     "id": "twii_pos",
     "name": "台積電 52 週區間位置",
-    "value": 77.7,
-    "disp": "77.7%",
-    "score": 39.1,
+    "value": 77.3,
+    "disp": "77.3%",
+    "score": 38.2,
     "note": "以台積電（佔大盤 44%+）取代加權指數作位置計。",
     "src": "2330.TW 價格序列（yfinance→Yahoo→Stooq 三層備援）",
     "asof": "2026-12-02",
@@ -1026,7 +1026,7 @@
    }
   ],
   "subs": {
-   "動能": 32.8,
+   "動能": 32.4,
    "估值": 28.9,
    "籌碼": 54.8,
    "槓桿": 18.8,
@@ -2685,38 +2685,43 @@
  "events": [
   {
    "d": "12-02",
+   "t": "Buffett Bought Samsung Electronics at About 20,000 Won Per Share｜조선일보",
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQeXlXcHNHaTVtRmViMjF1Smxjdlhxb3FwdHRyMTMzdTY0N2ZuanVFOFRvNlR0aHdFV09RaG13enVLUVAtd0Q3TUxQNWd0cG5oY3VabUs0SDFqQXJ5TEN2X1kzbWVMUk8xY251WENkNGxHNGM0SzI4c3ZmOGNrSzhicTVMR3pyckZLbllJNExn?oc=5"
+  },
+  {
+   "d": "12-02",
+   "t": "Samsung Electronics, SK hynix rise on U.S. tech rally｜mkbn.mk.co.kr",
+   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5qQXRGT2xmZUdsSmkxM1ZjOHBDZWlvZlJHTGc1TC03T2lncU9ySTdKYnBDekplbGhIQllOMzlkNV9ZTFZYNW44TFhpMm1qWTNKS1E2UWhB?oc=5"
+  },
+  {
+   "d": "12-02",
+   "t": "Clarksville voters approve two data center bonds｜khbs",
+   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQN1dJcHVIakgxcWpyMHY5X3FGUVJhbDQxTkFpY3NuMFdaYWtxQ2NmdlVieWpncldvQXJsQjIySm1DcThEVnhhSkdGcGNWOG5WXzgyTGJJWHNjcVhxTVVWYXRsRG9GcDNMVkZFZVllenBzR2U1SVpKVmpwMkx5WTc3ZUZR?oc=5"
+  },
+  {
+   "d": "12-02",
    "t": "Jim Cramer compares worries of an 'AI bubble' to past bubbles｜CNBC",
    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOaC1INTRvc1pNVGlWcXNqV0d4VXRoaWV1cFhKMTg2T0xhUUc2N2FaTHZpQXJKSFRnMktPU1c5MXVZWng3ZUFKNWZja1h6WWZrWFMxVjl2QnJ2cTZuTGlQNVJiU1NoREFvQ05oWGdjZGlFcXptTS1XQjhlX3h2ZW83R3p0VmNmNkRjN1Q0clN0M3Q4NmlkazN0eXVIektYa01DVE1YVA?oc=5"
   },
   {
    "d": "12-02",
-   "t": "Anthropic shakes off post-IPO slump to surpass debut opening price｜Reuters",
-   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNTzhBOUdfbTNUTWdNWW9hanpQRXZrVjk5TEh4LTdaSXRmMTRjRWY0MFpDUkhWV0JhQnhlS2tPdHFOMzVPajNQSEU5QTJ3SWhmbkIzc3h3eF9IUFpLcnlSLXVCenh5YmlrWEQ4TmNiUGoyNndob3NMbEpsVFBqSVQyRTBWdkNGbFV1MXpZTU5UM3FjRlhzdkx6b1JobFZ4WV8xcm1EX1VseUpKNm90TUVZc0dzNklBRnRYYmJPQ0Y3dTlLamd1aFE?oc=5"
+   "t": "Bernstein Names Its Top Chip Stocks After 37% Semiconductor Sell-Off｜Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOUmNlVlVvNVhJMUdlM0ptdk5LMXYtS3o3R0lpMTVENm56Z0dsN2xOWUpEZm9rczBUbjB5S0Z1aUdHemRrd3doSHpCV0xKcENBdEQ4Qk1fb21yaXpMMlhfVHowdXRnN2V4dV9UYTh2N3J5RmRmazhwTWlrMm1peVp4Um83WGs0Y2EwSnNLNGMwQm5fVTFTQkNPbkk5V0Y?oc=5"
+  },
+  {
+   "d": "12-02",
+   "t": "Semiconductor Crash: 3 AI Chip Stocks I'd Buy Instead of Nvidia｜Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQdVE1TmxEUkd0MzlMVlB1RWQ0cW5OQUhtWThEc0dDN3dkb0tNYUxyQW5NdGxaS0lURVQ2UTdwMGppUlRLMjJhRW5yZTlDUVp5Um9pR1o2bzkzWGpNNnE5V0l3ZlZJZ1VRNGJoREdUM3EyTDAtMzZ2dUFQY0E3ejgyWHBtQXJNcVdCUDVkRHY3M1hNemVjZE0xTg?oc=5"
   },
   {
    "d": "12-01",
-   "t": "Anthropic CEO Dario Amodei asks new hires to tell rival companies why they turned them down｜Fortune",
-   "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOZ2tkRnB0RzFtU1FOVG5LVDJha1d1TmNMalNvVWl3UDFaS3FLZE9KUzc3R3k2YzlJOTdKTmN6MW1yY0ZKcE1xLUZ5UVhmdjFFYWtNX2I5Y3U0ejJvMDM4cmptZlpONU52ZEsxTmJ6LURsb3VUYjFYclpqNmEyVUpMRF9JcGprcENOclBtVzNudldYc19MSUxobFVsOWZSQWc1Z2Q2QjRHRUVyZUxKUmpVN0pJVWZlVjQ4ZVcwb1JQRVNoWGZIZTRsNDU3WGYwbGtMYndDQ09KbEJCdDZpOTBrbTQwbkdDdzQ?oc=5"
+   "t": "4 years after ChatGPT, Deutsche Bank sees 'warning signs' for AI stocks｜Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPcExJNUVUbktUYnRyak1XVVBtdE9abW1qX0x5eUNIVEkteWppWjRXTmN3SUVTYlAzU2FzSS1SRGF5MFN0dWpOMGZwT0h3enJ2ei1oaUZTV0RCbmpLTXdEWVdYODhEY3lSREc4bzNIS0M3cExLWGY4N05YVjIxN0c4ZXhZeGJHM0NNWDNGWHVidGNfSHEzeGlqN3BJVEJYRml6N3V6cl9KVkxtV2diU2Mzd29sOUFpQmU3bXFLT3N1TC1oNi02elEw?oc=5"
   },
   {
    "d": "12-01",
-   "t": "Anthropic shares are returning to their IPO highs. Traders are betting on even bigger gains｜CNBC",
-   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9zbFg1R2tWTmlUZ2tSZUM5YmtMQ3FESHY3ZkZWVGR2akhxa0ZXUUtxNHpVaV9XbjB6ZWdnZDBBZnVfSDJ3Y1Q0UFFfUjV3UU9sRmJvV1BJY0RtM1MwcHF1RXdFRGVDOC1xRHJTMXJTRFl0Wmlyclhr0gF8QVVfeXFMT2Z6MHpjVzVfYUl4dzVEVGJ6YzZJR09HRWNIb0ZyUlRsUlQzWV9vVE96VFVKcUJtVzVfX2JlOFdQMHdtS1FnNjlrS2RONnE2aVp2UGZrN2xPT2JmY1pHbUpOWVR4UFZCVDN6WlJmT2lQdjJESW1hcWNsVVNaTQ?oc=5"
-  },
-  {
-   "d": "12-01",
-   "t": "Wall St ends higher as bruised AI trade steadies｜Reuters",
-   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxON1NSa1RqZS13R240YVRnWWlXQzVtdDVnVmh0dU5IZ3hfWnpNdk1WdThCU0Y5U0JaY3JxS0xLdl9ZX09oY0tqY0dhb0oxNURPd3B5S2N2c3F0bHg4dWVIZTFUZ29ZRVhQb3I2cXVfMXhSTHNPbWFSZXpqRjRuRXNHWm9TaFZiUnh2UjliS3NKSFVlRW04Umc?oc=5"
-  },
-  {
-   "d": "12-01",
-   "t": "Success of the Anthropic deal changes the AI thesis for the better, says Jim Cramer｜CNBC",
-   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNTTVpdzFMbDF0bVg4UGIxSXFkem1GMU9pY2JNV1J4TXZRQTJwTUY0Ynp1bkdHMURZM3ZMbVpMREpXSW04MWVIRUFlUm5NUzVZeUNZNmtzODVhUUV1TnNpRExwY3VvcksyNWExZEc0RUJranBxbmpKd2kzSkpCeVhOckVQVlVQTkxJMlNUTHd1R1lfWl9VbWJMbU1EUFlFczJLZzZrYWotam9NRjdlTFE?oc=5"
-  },
-  {
-   "d": "12-01",
-   "t": "Wall Street ends up, led by rebounding Alphabet, other AI stocks｜Reuters",
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPRlJmVlBoSVZOT3o1cWxPemdBdWhRWktXZWJLWDFXbTNTSXJvZUpteU93N0RSNmI4MURtUlBPVk1DX3p5dnRaV3oxM3ZrN25KRUpPMnhGWkFMbzVoQWVhTVliZTVmSEZtMGtlc3I2NEUxVTZXOUVNNWhOVXdocFdYVWxwM2NicU41LS1mM01OMTF3SzItYTJWWkFBRFFLclZOSXIyNGM0YngyTlloNlNR?oc=5"
+   "t": "COMMENTARY: Is the AI bubble deflating, or bursting?｜Reuters",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNeXlfX0VjaHdsLXZYdWViYjhJNXNWSjNPeGxKZFMyR1VrLTh4bzVDNmluS2ctVXFjLVl2anpycXI4U2RoUTRuWkk5ZlM3UkpYN3hlaTZtT01oRTlPU2VRRnd5aURjYVNWM2dZOGcxWDUzVm9OTHpHVk8xNHluc1gtUncxVjZGaml4anEyRjZLVXByQmpOeUZob00wZGp1eEJpMjlUaTVB?oc=5"
   },
   {
    "d": "12-01",
@@ -2730,18 +2735,13 @@
   },
   {
    "d": "11-30",
-   "t": "Gold, Bonds, Toothpaste—Everything Is an AI Trade Now｜WSJ",
-   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQZHEtSGZkemd4WXN5VkJ1dzNmTFVDWFoxU2tCSll5T0JlWTdkbFBXNTNuYl9vaUp0MlhpODdaakJ3aXFjdS02cXJpQjFSbmp6dzJEaDdkWTJMOTRNQmJ3djYwbzIyVnlLTjh0VEhlUjJqY25FSzRHbkxqdm9vYVRFckZORzRfMHd5QmYzT0RGcTlQX3RRVTRKN29n?oc=5"
+   "t": "Who pays for the AI revolution?｜Fortune",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPa3FYYjJGZXY2T2cwak5rTE1uY0ZrbFJKWGcxcnVPS3FwcWR6MDA5X1pVbVJWSkxldm9VeF9HZ05RUTBTdUR6YVk1UG1Eck1yZUJJcUh0aWFRSGxWN3VlTFUta1lrRllSTTdhb0VPX1l1OXZkUUg5VTQ4cHNWRWZYSVptTjB4SHB5UkVxRnd3UThRUEFXNFlPaEZTbDFYZmx2ZnZz?oc=5"
   },
   {
    "d": "11-30",
    "t": "Asian Stocks Rise as Chips Fuel Tech Rally｜WSJ",
    "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQUFBsdDVtbkVPVDBUVkxWak9QQUtzeHo4Y1VUVUNkSVUzdHRMTG5lVkhYV0htYXFjV2xwYm52UFRFVHg5bThwaXdCb0hyTjM0Xy1NZlF4MGdObG9ueE53MVhERzZpcFF4VGhZOHpTV25SWVozM0FNMFRNOXU3VUpPWUJ4Q2x3Rk1tdF9ydEpVSQ?oc=5"
-  },
-  {
-   "d": "11-30",
-   "t": "AI Stocks Look Cheap, but Skeptics Say It’s a Mirage｜WSJ",
-   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQOUtjOGRZckRRUERwSU5yNFE0SFczdnJoV19fMFMyTEdXZUFmYi1NMVVQZVNzTlVJNl9rNU9ZajN2LWVXR1BUOHNqMkt2SWc4a2puTTRoc0hNYTF6VXdMb3ZaSGU4ZERnX29EMFdSb002cmZIeE5aRkxjMFZoTGhQYXRoR2pZejhubk8xZm9yZTZCS2JPcW5KZEp3?oc=5"
   }
  ],
  "history": [
@@ -4488,7 +4488,7 @@
     "L2": 84.1,
     "L3": 48.5
    },
-   "tw": 28.7,
+   "tw": 28.6,
    "quad": [
     51.5,
     68.2

@@ -77,6 +77,16 @@ def linfit(xs, ys):
     k = sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / sum((x - mx) ** 2 for x in xs)
     return k, my - k * mx
 
+def roll12(d, min_n=11):
+    """{月: 值} 的 12 個月移動平均。容許窗內缺 1 個月（2025-10 美國政府停擺，CPS 當月停辦、永久沒有資料），
+    否則缺一個月會讓後面 12 個月全被丟掉，折線圖的類別軸會把 2025-09 直接接到 2026-10。"""
+    out, first = {}, min(d) if d else None
+    for m in d:
+        if ym_add(m, -11) < first: continue                     # 序列開頭不足 12 個月就不算，不用缺月額度
+        xs = [d[ym_add(m, -j)] for j in range(12) if ym_add(m, -j) in d]
+        if len(xs) >= min_n: out[m] = sum(xs) / len(xs)
+    return out
+
 def pct(v):
     try: return float(str(v).strip().rstrip("%"))
     except (TypeError, ValueError): return None
@@ -256,9 +266,8 @@ def labor_block():
 
     un = {}
     for sid in ("UNRATE", "LNS14000036", "LNU04032237"):
-        un[sid] = {ym(d): v for d, v in U.fred(sid, days=4000)}
-    info12 = {m: mean([un["LNU04032237"].get(ym_add(m, -j)) for j in range(12)])
-              for m in un["LNU04032237"] if all(ym_add(m, -j) in un["LNU04032237"] for j in range(12))}
+        un[sid] = {ym(d): v for d, v in U.fred(sid, days=4500)}   # 多抓一年，讓 12 個月平均從 2016-01 就有值
+    info12 = roll12(un["LNU04032237"])
     ul = sorted(m for m in un["UNRATE"] if m >= "2016-01" and m in un["LNS14000036"] and m in info12)
     unemp = {"labels": ul, "series": [{"name": "整體", "data": [un["UNRATE"][m] for m in ul]},
                                       {"name": "20–24 歲", "data": [un["LNS14000036"][m] for m in ul]},
@@ -307,6 +316,12 @@ def selftest():
     k, c = linfit([0, 1, 2], [1, 3, 5]); assert abs(k - 2) < 1e-9 and abs(c - 1) < 1e-9
     assert pct("25.0%") == 25.0 and pct(".") is None and pct(None) is None
     assert mean([1, None, 3]) == 2 and mean([None]) is None
+    s = {ym_add("2024-01", i): float(i) for i in range(36) if ym_add("2024-01", i) != "2025-10"}   # 缺 2025-10
+    r = roll12(s)
+    assert "2025-10" not in r and "2025-11" in r and "2026-09" in r and "2026-06" in r       # 缺 1 個月的窗照算
+    assert "2024-11" not in r and "2024-12" in r                                              # 前 11 個月不足
+    assert roll12({**s, **{"2025-10": 21.0}})["2026-06"] == mean([s.get(ym_add("2026-06", -j), 21.0) for j in range(12)])
+    assert "2025-11" not in roll12({k: v for k, v in s.items() if k != "2025-09"})           # 缺 2 個月就不算
     print("selftest OK")
 
 

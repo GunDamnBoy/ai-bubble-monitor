@@ -208,6 +208,8 @@ support = 100 − L3             ← 基本面還有多少支撐（L3 越高＝�
 - **`asof` 是該期的參考期結束日**（BTOS「Ref End」），不是發布日。
 - **加入當天 L3 與綜合溫度出現斷點**，`history` 不回填、不改寫。理由見 `MAINTENANCE.md` §6.28。
 
+**「AI 採用」分頁（v2.5.0，2026-12-02）是展示用，不進任何分數。** 資料在 `adoption.json`，不在 `data.json`；由 `scripts/update_adoption.py` 產生、`.github/workflows/adoption.yml` 每週六 09:00（台北）更新。四段（`btos`／`invest`／`labor`／`demand`）各自失敗就沿用上一版、記在 `meta.fail`。**每週覆核不必動它**；`healthcheck.py` 只對它 WARN（超過 14 天沒更新、有段落失敗），不 FAIL。`labor` 段走 BLS API，有 repo secret `BLS_API_KEY` 才穩定。理由見 `MAINTENANCE.md` §6.30。
+
 ### 4.4 特殊計分規則
 
 - **分段線性 `pw(v, anchors)`**：錨點須依 x 遞增；區間內線性內插，兩端夾住。**分數只在 Python 端計算**，前端不重算、只渲染 `data.json` 裡的 `score`（v1 曾在前端另算一份，兩邊會漂）。

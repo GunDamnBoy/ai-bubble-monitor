@@ -1240,6 +1240,41 @@ def check_code(repo, d):
             ok("brief 的 §5／§6／§10 殘節都指向 INTERNALS.md 且未回填")
 
 
+ADOPTION_MAXAGE = 14   # adoption.yml 每週六跑；超過兩週代表至少漏了一輪
+
+
+def check_adoption(repo):
+    """「AI 採用」分頁的資料（展示用，不進分數，MAINTENANCE §6.30）。
+
+    一律只 WARN、不 FAIL：它不影響任何分數，不該擋住泡沫溫度的發布。
+    但它也不能安靜地停更——頁面會一直顯示舊數字，而讀者看不出來。
+    """
+    p = os.path.join(repo, "adoption.json")
+    if not os.path.isfile(p):
+        warn("adoption.json 不存在（AI 採用分頁會顯示「待資料」）")
+        return
+    try:
+        a = json.load(open(p, encoding="utf-8"))
+    except Exception as e:
+        warn(f"adoption.json 解析失敗：{e}")
+        return
+    m = a.get("meta", {})
+    try:
+        age = (TODAY_TPE - dt.date.fromisoformat(str(m.get("built"))[:10])).days
+    except Exception:
+        warn(f"adoption.json 的 meta.built 解不出日期：{m.get('built')!r}")
+        return
+    miss = [k for k in ("btos", "invest", "labor", "demand") if k not in a]
+    if miss:
+        warn(f"adoption.json 缺段落（分頁對應區塊顯示待資料）：{miss}")
+    if m.get("fail"):
+        warn(f"adoption.json 上一輪有段落抓取失敗、沿用舊值：{m['fail']}")
+    if age > ADOPTION_MAXAGE:
+        warn(f"adoption.json 已 {age} 天沒更新（門檻 {ADOPTION_MAXAGE} 天）——查 adoption-weekly workflow")
+    else:
+        ok(f"adoption.json {age} 天前更新，段落 {sorted(k for k in a if k != 'meta')}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo")
@@ -1257,6 +1292,8 @@ def main():
     check_brief(repo, d)
     print("-" * 60)
     check_code(repo, d)
+    print("-" * 60)
+    check_adoption(repo)
     print("-" * 60)
     print(f"總計  PASS {R['pass']}　WARN {R['warn']}　FAIL {R['fail']}")
     sys.exit(1 if R["fail"] else 0)

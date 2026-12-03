@@ -7,7 +7,8 @@ on:
     branches: [main]
     # backtest/ 是手動觸發的一次性作業，推它的產出不該連帶跑一次每日更新
     # feeds/ 是 Mac 端每月推一次的外部資料（MAINTENANCE §6.29），由下一次排程讀進來即可
-    paths-ignore: ['data.json', 'backtest/**', 'feeds/**']
+    # adoption.json 是週頻展示資料（adoption.yml），推它不該連帶跑每日更新
+    paths-ignore: ['data.json', 'backtest/**', 'feeds/**', 'adoption.json']
 permissions:
   contents: write
   pages: write

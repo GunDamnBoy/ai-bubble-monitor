@@ -122,6 +122,8 @@ section.pane{display:none} section.pane.on{display:block}
 .chart svg{width:100%;height:auto;display:block}
 .chart .legend{display:flex;gap:16px;font-size:12px;color:var(--ink-2);margin-bottom:4px;flex-wrap:wrap}
 .legend .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.legend .sw.hollow{background:transparent!important;border:1.5px solid var(--muted)}
+.secH{font-size:15px;font-weight:800;margin:22px 0 10px;padding-bottom:6px;border-bottom:1.5px solid var(--axis)}
 .tooltip{position:absolute;pointer-events:none;background:var(--ink-1);color:var(--page);border-radius:8px;
   padding:7px 10px;font-size:11.5px;line-height:1.5;opacity:0;transition:opacity .12s;z-index:9;white-space:nowrap;
   font-variant-numeric:tabular-nums}
@@ -181,6 +183,7 @@ ul.tight{padding-left:18px;font-size:13px} ul.tight li{margin:4px 0}
     <button class="tab on" data-t="t1">總覽</button>
     <button class="tab" data-t="t2">指標與數據</button>
     <button class="tab" data-t="t3">台灣供應鏈</button>
+    <button class="tab" data-t="t6">AI 採用</button>
     <button class="tab" data-t="t4">框架評估</button>
     <button class="tab" data-t="t5">方法論與更新</button>
   </nav>
@@ -294,6 +297,77 @@ ul.tight{padding-left:18px;font-size:13px} ul.tight li{margin:4px 0}
         <li><b>觀察哨</b>：本儀表板的第三階段檢查清單每點亮一項，台灣面板的實質風險就上升一級——即使台股自身指標未變。</li>
       </ul>
     </div>
+  </section>
+
+  <!-- ============ TAB 6 AI 採用（展示用，不計分；MAINTENANCE §6.30） ============
+       資料在 adoption.json（scripts/update_adoption.py，每週六 Actions 更新），不在 data.json。
+       id 用 t6 是因為 t4／t5 已被佔用；按鈕排在台灣供應鏈之後。 -->
+  <section class="pane" id="t6">
+    <div class="card">
+      <div class="sub">架構對照高盛〈AI Adoption Tracker〉，全部為公開資料，每週六自動更新。<b>本分頁只供展示，不進綜合溫度</b>；進分數的只有 L3 的「美國企業 AI 採用擴散速度」（見指標與數據分頁）。</div>
+      <div class="tiles" id="adTiles" style="margin-top:12px"></div>
+      <div class="mut" id="adMeta" style="margin-top:8px"></div>
+    </div>
+
+    <div class="secH">企業採用（Census BTOS）</div>
+    <div class="grid2">
+      <div class="card"><h2>美國企業 AI 採用率<span class="mut" style="font-weight:400">　過去兩週有使用的企業比率，%</span></h2>
+        <div class="chart" id="chartAdNat"></div></div>
+      <div class="card"><h2>實際採用率減半年前的預期<span class="mut" style="font-weight:400">　百分點；紅色＝低於預期</span></h2>
+        <div class="chart" id="chartAdBeat"></div></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h2>各產業採用率<span class="mut" style="font-weight:400">　%，依 6 個月後預期排序</span></h2>
+        <div class="chart" id="chartAdSector"></div></div>
+      <div class="card"><h2>各產業較上次更新的變化<span class="mut" style="font-weight:400">　百分點，與兩期前（約一個月）比</span></h2>
+        <div class="chart" id="chartAdSectorChg"></div></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h2>採用率最高的 15 個子產業<span class="mut" style="font-weight:400">　%</span></h2>
+        <div class="chart" id="chartAdSub"></div></div>
+      <div class="card"><h2>未來 6 個月預期增幅最大的 15 個子產業<span class="mut" style="font-weight:400">　百分點</span></h2>
+        <div class="chart" id="chartAdSubExp"></div></div>
+    </div>
+    <div class="card"><h2>各員工規模：目前、6 個月後預期<span class="mut" style="font-weight:400">　%；括號內為半年變化</span></h2>
+      <div class="chart" id="chartAdSize"></div></div>
+
+    <div class="secH">AI 投資擴散</div>
+    <div class="grid2">
+      <div class="card"><h2>AI 相關硬體投資，較 2022 年平均的變化<span class="mut" style="font-weight:400">　$bn，季調年化</span></h2>
+        <div class="chart" id="chartAdHw"></div>
+        <div class="mut">BEA 電腦與周邊設備投資＋Census 資料中心、電力、電子製造廠營建。高盛另含 HVAC 與半導體，所以數字較小。</div></div>
+      <div class="card"><h2>AI 相關品項的製造業出貨<span class="mut" style="font-weight:400">　3 個月平均，2022/9＝100</span></h2>
+        <div class="chart" id="chartAdM3"></div></div>
+    </div>
+
+    <div class="secH">勞動市場</div>
+    <div class="grid2">
+      <div class="card"><h2>AI 受影響產業的每月就業變動<span class="mut" style="font-weight:400">　千人，3 個月平均，12 個產業合計</span></h2>
+        <div class="chart" id="chartAdAff"></div></div>
+      <div class="card"><h2>科技業占總就業比重<span class="mut" style="font-weight:400">　%；對照 2007–19 線性趨勢</span></h2>
+        <div class="chart" id="chartAdTech"></div></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h2>非科技受影響產業：就業年增率偏離 2015–19 平均<span class="mut" style="font-weight:400">　百分點</span></h2>
+        <div class="chart" id="chartAdDevNon"></div></div>
+      <div class="card"><h2>科技受影響產業：就業年增率偏離 2015–19 平均<span class="mut" style="font-weight:400">　百分點</span></h2>
+        <div class="chart" id="chartAdDevTech"></div></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h2>資料中心相關營建就業：超出營建整體趨勢的部分<span class="mut" style="font-weight:400">　千人，2022/12 起</span></h2>
+        <div class="chart" id="chartAdDc"></div></div>
+      <div class="card"><h2>資料中心相關營建業就業年增率<span class="mut" style="font-weight:400">　%</span></h2>
+        <div class="chart" id="chartAdDcYoy"></div></div>
+    </div>
+
+    <div class="secH">失業與職缺需求</div>
+    <div class="grid2">
+      <div class="card"><h2>失業率：整體、年輕族群與資訊業<span class="mut" style="font-weight:400">　%</span></h2>
+        <div class="chart" id="chartAdUnemp"></div></div>
+      <div class="card"><h2>AI 相關職缺占全部職缺比重<span class="mut" style="font-weight:400">　%，Indeed Hiring Lab（CC BY 4.0）</span></h2>
+        <div class="chart" id="chartAdIndeed"></div></div>
+    </div>
+    <div class="card"><div class="mut">來源：Census BTOS、Census 營建支出、Census M3、BEA、BLS CES／CPS（經 FRED）、Indeed Hiring Lab。高盛報告裡用自有模型或付費資料的圖（曝險分數、淨出口即時預測、法說會關鍵字、FactSet 等）沒有重製。</div></div>
   </section>
 
   <!-- ============ TAB 4 框架評估 ============ -->
@@ -981,6 +1055,126 @@ $("srcTable").innerHTML = `<tr><th>指標</th><th>來源</th><th>更新頻率</t
 $("histTable").innerHTML = `<tr><th>日期</th><th>綜合</th>${DIMS.map(d=>`<th>${esc(DATA.dimMeta[d].name.slice(0,2))}</th>`).join("")}<th>台股</th></tr>` +
   DATA.history.map(h => `<tr><td>${esc(h.date)}</td><td class="num"><b>${h.composite ?? "—"}</b></td>
     ${DIMS.map(d=>`<td class="num">${h.dims[d]??"—"}</td>`).join("")}<td class="num">${h.tw??"—"}</td></tr>`).join("");
+
+/* ---------- TAB 6 AI 採用：展示用，不計分（MAINTENANCE §6.30） ----------
+   資料另放 adoption.json；抓不到就只有這個分頁顯示「待資料」，其他分頁照常。
+   文字敘述一律由資料生成，不寫死（MAINTENANCE §6.4 的同一條規矩）。 */
+function hbarChart(hostId, rows, opts={}){
+  const host = $(hostId); if (!host) return; host.innerHTML = "";
+  if (!rows || !rows.length){ host.innerHTML = '<div class="mut">待資料</div>'; return; }
+  const W = 520, rowH = 19, T = 4, B = 20, L = opts.L || 150, R = 46, H = T + B + rowH*rows.length;
+  const vals = rows.flatMap(r => [r.v, r.m]).filter(v => v != null && isFinite(v));
+  let lo = Math.min(0, ...vals), hi = Math.max(0, ...vals);
+  const ticks = niceTicks(lo, hi); lo = Math.min(lo, ticks[0]); hi = Math.max(hi, ticks[ticks.length-1]);
+  const X = v => L + (W-L-R)*(v-lo)/(hi-lo), Yr = i => T + rowH*i;
+  let g = "";
+  ticks.forEach(t => { g += `<line x1="${X(t)}" x2="${X(t)}" y1="${T}" y2="${H-B}" stroke="var(--grid)" stroke-width="1"/>
+    <text x="${X(t)}" y="${H-6}" text-anchor="middle" font-size="9.5" fill="var(--muted)">${fmt1(t)}</text>`; });
+  rows.forEach((r,i) => {
+    const y = Yr(i), x0 = X(0), hasM = r.m != null && isFinite(r.m);
+    g += `<text x="${L-6}" y="${y+rowH/2+3.5}" text-anchor="end" font-size="10.5" fill="var(--ink-1)"${r.hi?' font-weight="700"':''}>${esc(r.name)}</text>`;
+    if (hasM) g += `<rect x="${Math.min(x0,X(r.m))}" y="${y+2}" width="${Math.abs(X(r.m)-x0)}" height="${rowH-4}" fill="none" stroke="var(--muted)" stroke-width="1"/>`;
+    const c = r.hi ? "var(--s2)" : (r.v < 0 ? "var(--crit)" : "var(--s1)");
+    g += `<rect x="${Math.min(x0,X(r.v))}" y="${y+(hasM?5:3)}" width="${Math.max(Math.abs(X(r.v)-x0),1)}" height="${rowH-(hasM?10:6)}" fill="${c}"/>`;
+    const xe = X(Math.max(0, r.v, hasM ? r.m : -Infinity));
+    g += `<text x="${xe+4}" y="${y+rowH/2+3.5}" font-size="10" fill="var(--ink-2)" style="font-variant-numeric:tabular-nums">${(opts.signed&&r.v>0)?"+":""}${fmt1(r.v)}${r.note?esc(r.note):""}</text>`;
+  });
+  g += `<line x1="${X(0)}" x2="${X(0)}" y1="${T}" y2="${H-B}" stroke="var(--axis)" stroke-width="1"/>`;
+  if (opts.mName) host.innerHTML = `<div class="legend"><span><span class="sw" style="background:var(--s1)"></span>${esc(opts.vName||"")}</span><span><span class="sw hollow"></span>${esc(opts.mName)}</span></div>`;
+  host.innerHTML += `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opts.aria||"橫條圖")}">${g}</svg>`;
+  const svg = host.querySelector("svg"), tip = makeTip(host);
+  svg.addEventListener("mousemove", ev => {
+    const rc = svg.getBoundingClientRect(), my = (ev.clientY-rc.top)*(H/rc.height);
+    const i = Math.max(0, Math.min(rows.length-1, Math.floor((my-T)/rowH))), r = rows[i];
+    tip.style.opacity = 1;
+    tip.innerHTML = `<b>${esc(r.name)}</b><br>${esc(opts.vName||"數值")}：${fmt1(r.v)}${(r.m!=null&&opts.mName)?`<br>${esc(opts.mName)}：${fmt1(r.m)}`:""}`;
+    const hr = host.getBoundingClientRect();
+    tip.style.left = Math.min(ev.clientX-hr.left+14, hr.width-tip.offsetWidth-4)+"px";
+    tip.style.top = (ev.clientY-hr.top-10)+"px";
+  });
+  svg.addEventListener("mouseleave", () => tip.style.opacity = 0);
+}
+(async function renderAdopt(){
+  const PAL = ["var(--s1)","var(--s2)","var(--serious)","var(--warn)","var(--crit)","var(--muted)","var(--seq-300)"];
+  const pend = ids => ids.forEach(id => { if ($(id)) $(id).innerHTML = '<div class="mut">待資料</div>'; });
+  const ALL = ["chartAdNat","chartAdBeat","chartAdSector","chartAdSectorChg","chartAdSub","chartAdSubExp","chartAdSize",
+               "chartAdHw","chartAdM3","chartAdAff","chartAdTech","chartAdDevNon","chartAdDevTech","chartAdDc","chartAdDcYoy",
+               "chartAdUnemp","chartAdIndeed"];
+  let A = null;
+  try { const r = await fetch("adoption.json", {cache: "no-store"}); if (r.ok) A = await r.json(); } catch (e) {}
+  if (!A) { pend(ALL); if ($("adMeta")) $("adMeta").textContent = "adoption.json 讀不到，本分頁暫無資料。"; return; }
+  const last = a => (a && a.length) ? a[a.length-1] : null;
+  /* 方塊固定小數位（fmt1 會吃掉尾數 0：25.0 → 25）；負號用 −（U+2212），跟主卡片一致 */
+  const fx = (v, n=1) => v == null || !isFinite(v) ? "—" : (v < 0 ? "−" : "") + Math.abs(v).toFixed(n);
+  const sgn = (v, n=1) => v == null || !isFinite(v) ? "—" : (v > 0 ? "+" : "") + fx(v, n);
+  /* 折線圖的 helper 不吃 null（會被當成 0 畫），所以只留所有序列都有值的點 */
+  const align = (labels, series) => {
+    const keep = labels.map((_,i) => series.every(s => s.data[i] != null && isFinite(s.data[i])));
+    return [labels.filter((_,i) => keep[i]), series.map(s => ({...s, data: s.data.filter((_,i) => keep[i])}))];
+  };
+  const line = (id, labels, series, opts={}) => {
+    if (!labels || !series) return pend([id]);
+    const [lb, ss] = align(labels, series.map((s,i) => ({name: s.name, color: s.color || PAL[i % PAL.length], data: s.data})));
+    if (lb.length < 2) return pend([id]);
+    lineChart(id, lb.map(opts.lab || (x => x)), ss, opts);
+  };
+  const bars = (id, labels, data, opts={}) => {
+    const keep = data.map(v => v != null && isFinite(v));
+    const lb = labels.filter((_,i) => keep[i]), dd = data.filter((_,i) => keep[i]);
+    if (!dd.length) return pend([id]);
+    barChart(id, lb.map(opts.lab || (x => x)), dd, opts);
+    $(id).querySelectorAll("path.bar").forEach(p => { if (dd[+p.dataset.i] < 0) p.setAttribute("fill", "var(--crit)"); });
+  };
+  const dLab = s => s.slice(2).replace(/-/g, "/");
+
+  const B = A.btos, I = A.invest, L = A.labor, D = A.demand, tiles = [];
+  if (B) {
+    const n = B.national, cur = last(n.current), cs = n.current, chg = cs.length > 2 ? cur - cs[cs.length-3] : null;
+    tiles.push(["企業 AI 採用率", fx(cur) + "%", `較上次更新 ${sgn(chg)}pp・資料至 ${B.asof}`]);
+    tiles.push(["6 個月後預期採用率", fx(last(n.expected)) + "%", `實際減半年前預期 ${sgn(last(n.beat))}pp`]);
+    line("chartAdNat", n.labels, [{name:"目前採用", data:n.current}, {name:"6 個月後預期", data:n.expected}],
+         {unit:"%", lab:dLab, aria:"美國企業 AI 採用率與 6 個月後預期"});
+    bars("chartAdBeat", n.labels, n.beat, {unit:"pp", lab:dLab, aria:"實際採用率減半年前預期"});
+    hbarChart("chartAdSector", B.sector.map(s => ({name:s.name, v:s.cur, m:s.exp, hi:!!s.all})),
+              {vName:"最新一期", mName:"6 個月後預期", aria:"各產業 AI 採用率"});
+    hbarChart("chartAdSectorChg", B.sector.filter(s => s.chg != null).map(s => ({name:s.name, v:s.chg, hi:!!s.all})).sort((a,b) => b.v-a.v),
+              {signed:true, vName:"變化（百分點）", aria:"各產業採用率較上次更新的變化"});
+    hbarChart("chartAdSub", B.sub_top.map(s => ({name:s.name, v:s.cur, m:s.exp})), {vName:"最新一期", mName:"6 個月後預期", L:170});
+    hbarChart("chartAdSubExp", B.sub_exp.map(s => ({name:s.name, v:s.chg})), {signed:true, vName:"預期增幅（百分點）", L:170});
+    hbarChart("chartAdSize", B.size.map(s => ({name:s.name, v:s.cur, m:s.exp,
+              note: s.cur6m != null ? `（${sgn(s.cur - s.cur6m)}）` : ""})),
+              {vName:"最新一期", mName:"6 個月後預期", L:90});
+  } else pend(["chartAdNat","chartAdBeat","chartAdSector","chartAdSectorChg","chartAdSub","chartAdSubExp","chartAdSize"]);
+  if (I) {
+    line("chartAdHw", I.hw.labels, [{name:"合計", color:"var(--ink-1)", data:I.hw.total}].concat(I.hw.series),
+         {zero:true, aria:"AI 相關硬體投資較 2022 年的變化"});
+    line("chartAdM3", I.m3.labels, I.m3.series, {ref:100, refLabel:"2022/9＝100", aria:"AI 相關品項製造業出貨指數"});
+  } else pend(["chartAdHw","chartAdM3"]);
+  if (L) {
+    tiles.push(["AI 受影響產業就業", sgn(last(L.aff.data)) + "k", `千人／月，近 3 個月平均・${L.asof}`]);
+    const sh = last(L.tech.share), tr = last(L.tech.trend);
+    tiles.push(["科技業占總就業", fx(sh, 2) + "%", `2007–19 趨勢值 ${fx(tr, 2)}%（差 ${sgn(sh - tr, 2)}pp）`]);
+    tiles.push(["資料中心相關營建超額就業", sgn(last(L.dc_excess.total)) + "k", "千人，2022/12 起，對照營建整體增速"]);
+    bars("chartAdAff", L.aff.labels, L.aff.data, {unit:"k", aria:"AI 受影響產業每月就業變動"});
+    line("chartAdTech", L.tech.labels, [{name:"科技業占比", data:L.tech.share}, {name:"2007–19 趨勢", color:"var(--muted)", data:L.tech.trend}],
+         {unit:"%", aria:"科技業占總就業比重"});
+    line("chartAdDevNon", L.dev_non.labels, L.dev_non.series, {ref:0, refLabel:"2015–19 平均", aria:"非科技受影響產業就業偏離"});
+    line("chartAdDevTech", L.dev_tech.labels, L.dev_tech.series, {ref:0, refLabel:"2015–19 平均", aria:"科技受影響產業就業偏離"});
+    line("chartAdDc", L.dc_excess.labels, [{name:"合計", color:"var(--ink-1)", data:L.dc_excess.total}].concat(L.dc_excess.series),
+         {zero:true, aria:"資料中心相關營建超額就業"});
+    line("chartAdDcYoy", L.dc_yoy.labels, L.dc_yoy.series, {unit:"%", ref:0, aria:"資料中心相關營建業就業年增率"});
+    line("chartAdUnemp", L.unemp.labels, L.unemp.series, {unit:"%", aria:"失業率"});
+  } else pend(["chartAdAff","chartAdTech","chartAdDevNon","chartAdDevTech","chartAdDc","chartAdDcYoy","chartAdUnemp"]);
+  if (D) {
+    const us = D.series.find(s => s.name === "美國"), i12 = D.labels.length - 13;
+    tiles.push(["美國 AI 職缺占比", fx(last(us.data)) + "%", i12 >= 0 ? `一年前 ${fx(us.data[i12])}%・${D.asof}` : D.asof]);
+    line("chartAdIndeed", D.labels, D.series, {unit:"%", aria:"各國 AI 相關職缺占比"});
+  } else pend(["chartAdIndeed"]);
+  $("adTiles").innerHTML = tiles.map(([lb, v, d]) =>
+    `<div class="tile"><div class="lb">${esc(lb)}</div><div class="v">${esc(v)}</div><div class="d">${esc(d)}</div></div>`).join("");
+  const m = A.meta || {};
+  $("adMeta").textContent = `資料更新 ${m.built || "—"}` + ((m.fail && m.fail.length) ? `；本次抓取失敗、沿用上一版：${m.fail.join("、")}` : "");
+})();
 }
 (async function(){
   let d = null;

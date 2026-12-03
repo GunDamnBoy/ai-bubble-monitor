@@ -1,0 +1,48 @@
+name: adoption-weekly
+# 「AI 採用」分頁的資料（adoption.json）。展示用，不進任何分數（MAINTENANCE §6.30）。
+# 每週六 UTC 01:00＝台北 09:00：避開每日更新（UTC 22:30 週一～五），兩支 workflow 不會同時推。
+# BTOS 每兩週週四發布、BLS 就業每月第一個週五，週六跑一次就夠。
+on:
+  schedule:
+    - cron: '0 1 * * 6'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: adoption-weekly
+  cancel-in-progress: false
+jobs:
+  adoption:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      # 與 update.yml 同一組釘死的版本：這支 import 引擎（update_data.py），依賴要一致
+      - run: pip install "requests==2.34.2" "yfinance==1.6.0"
+      - name: selftest
+        run: python scripts/update_adoption.py --selftest
+      # BLS 無金鑰時按 IP 計額度，Actions 的共用 IP 常被用光。有 secret 就帶上；沒有也照跑，
+      # labor 那段失敗時沿用上一版（腳本本身就這樣設計），不擋其他三段。
+      - name: update adoption.json (failures keep old sections)
+        env:
+          BLS_API_KEY: ${{ secrets.BLS_API_KEY }}
+        run: python scripts/update_adoption.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: commit
+        run: |
+          git config user.name "ai-bubble-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add adoption.json
+          git diff --cached --quiet && exit 0
+          git commit -m "adoption: weekly update $(date -u +%F)"
+          git pull --rebase -q && git push
+      - name: request pages rebuild
+        run: |
+          curl -sf -X POST \
+            -H "Authorization: Bearer ${{ github.token }}" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/pages/builds" \
+            && echo "pages rebuild requested" \
+            || echo "pages rebuild request failed (non-fatal)"

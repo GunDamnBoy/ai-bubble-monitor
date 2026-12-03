@@ -938,3 +938,29 @@ shillerdata.com，後者連不到）；currentmarketvaluation.com 是季更新�
 
 **被否決的**：① 把「TW 海關出口」加進 `KNOWN_FAIL`——把會壞的來源正常化（§6.26）；② 只用 FRED——長期換尺；
 ③ 讓 Mac 端直接改 `data.json`——兩個寫手寫同一個每天被改寫的檔，必定衝突。
+
+### 6.30 2026-12-02：「AI 採用」分頁——展示用，資料與排程都跟計分分開
+
+**起因**：§6.28 的 B 階段。Kenny 用公開資料重製高盛〈AI Adoption Tracker〉的圖表，要放進本站。
+
+**做法（v2.5.0）**：
+- 資料另寫 `adoption.json`，**不放進 `data.json`**。理由：主題匯流週報讀 `data.json`，schema 有外部相依（AGENT_BRIEF §0）；
+  而且這些圖不計分，不該讓它們的抓取失敗去碰閘門。
+- `scripts/update_adoption.py` import 引擎的 `http_get`／`fred`／`_xlsx_sheets`／`_btos_back`，不另寫一套。
+  四段（btos／invest／labor／demand）各自 try，失敗就沿用上一版那一段、記進 `meta.fail`——跟引擎同一條原則。
+- 獨立 workflow `adoption.yml`，每週六 UTC 01:00。避開每日更新（UTC 22:30 週一～五），兩支不會同時推；
+  推之前 `pull --rebase`。`adoption.json` 加進 `update.yml` 的 `paths-ignore`，推它不連帶跑每日更新。
+- 前端沿用 `boot()` 裡的 `lineChart`／`barChart`，另加一支同風格的 `hbarChart`。分頁自己 fetch `adoption.json`，
+  讀不到只有這個分頁顯示「待資料」，其他分頁不受影響。方塊與文字全部由資料生成（§6.4）。
+- `healthcheck.py` 新增 `check_adoption()`：只 WARN 不 FAIL（不影響分數，不該擋發布），超過 14 天沒更新或有段落失敗就 WARN。
+
+**BLS 的額度問題**：無金鑰的 BLS API v2 按 IP 計額度（每天 25 次）。開發時雲端容器的 IP 當天就被別人用光；
+GitHub Actions 的 runner IP 也是共用的，同樣的事會發生。平面檔（download.bls.gov）對雲端 IP 回 403。
+所以 `labor` 段**有 repo secret `BLS_API_KEY` 才穩定**（免費註冊，每天 500 次）。沒有金鑰時照跑，失敗就沿用上一版。
+
+**沒有重製的圖**（分頁底部有說明）：高盛自有模型或付費資料（毛利修正推算、AI 淨出口即時預測、自動化曝險分數、
+法說會關鍵字、FactSet）；需要 CPS 微觀資料的迴歸；Challenger 裁員歸因（只有逐月新聞稿）；UMD-LinkUp 職缺數；
+雲廠資本支出（總覽分頁已有）。
+
+**被否決的**：① 併進 `data.json`——外部相依＋閘門耦合；② 併進每日 workflow——BTOS 雙週、BLS 月頻，每天抓是浪費，
+而且 BLS 額度會更快用光；③ 手寫回顧／展望文字——數字更新後文字會過期，違反 §6.4。觀點留給每週覆核或另案。

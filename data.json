@@ -53,53 +53,53 @@
    "streak": {
     "AAII": 0,
     "TW 台積電權重": 0,
-    "px SOXX": 77,
-    "px SPY": 131,
-    "px NVDA": 131,
-    "px 2330": 131,
-    "calc GSY": 77,
-    "calc soxmom": 77,
-    "calc nvdape": 131,
-    "multpl CAPE": 9,
-    "slickcharts Mag7": 131,
-    "CBOE putcall": 131,
-    "FRED VIX": 131,
-    "CNN FearGreed": 123,
-    "calc senti": 131,
-    "FRED HY": 43,
-    "FRED CCC": 43,
-    "ORCL bond": 87,
-    "FRED IG": 43,
-    "FRED FEDFUNDS 磚塊": 43,
-    "FRED USINFO 磚塊": 43,
-    "EDGAR RPO": 131,
-    "Census BTOS": 4,
-    "EDGAR quarterly": 131,
-    "TW 月營收": 77,
-    "TW 官方PE": 77,
-    "calc TW 2330": 131,
-    "TW 電子指數": 131,
-    "TW 融資餘額": 131,
-    "TW 當沖比重": 77,
-    "TW 融資占市值": 29,
-    "TW 融資維持率": 69,
-    "TW 信用交易占比": 69,
-    "TW 海關出口": 2,
-    "FRED CPI": 43,
-    "FRED FEDFUNDS": 43,
-    "FRED DGS10": 43,
-    "FRED Sahm": 43,
-    "Google News": 46
+    "px SOXX": 78,
+    "px SPY": 132,
+    "px NVDA": 132,
+    "px 2330": 132,
+    "calc GSY": 78,
+    "calc soxmom": 78,
+    "calc nvdape": 132,
+    "multpl CAPE": 10,
+    "slickcharts Mag7": 132,
+    "CBOE putcall": 132,
+    "FRED VIX": 132,
+    "CNN FearGreed": 124,
+    "calc senti": 132,
+    "FRED HY": 44,
+    "FRED CCC": 44,
+    "ORCL bond": 88,
+    "FRED IG": 44,
+    "FRED FEDFUNDS 磚塊": 44,
+    "FRED USINFO 磚塊": 44,
+    "EDGAR RPO": 132,
+    "Census BTOS": 5,
+    "EDGAR quarterly": 132,
+    "TW 月營收": 78,
+    "TW 官方PE": 78,
+    "calc TW 2330": 132,
+    "TW 電子指數": 132,
+    "TW 融資餘額": 132,
+    "TW 當沖比重": 78,
+    "TW 融資占市值": 30,
+    "TW 融資維持率": 70,
+    "TW 信用交易占比": 70,
+    "TW 海關出口": 3,
+    "FRED CPI": 44,
+    "FRED FEDFUNDS": 44,
+    "FRED DGS10": 44,
+    "FRED Sahm": 44,
+    "Google News": 47
    },
    "failrun": {
-    "AAII": 25,
-    "TW 台積電權重": 25
+    "AAII": 26,
+    "TW 台積電權重": 26
    }
   }
  },
- "composite": 61.9,
+ "composite": 61.8,
  "dims": {
-  "L1": 52.0,
+  "L1": 51.5,
   "L2": 83.4,
   "L3": 48.5
  },
@@ -152,9 +152,9 @@
    "id": "cape",
    "dim": "L1",
    "name": "Shiller CAPE（標普500）",
-   "value": 37.36,
-   "disp": "37.4×",
-   "score": 55.8,
+   "value": 37.28,
+   "disp": "37.3×",
+   "score": 55.4,
    "zone": "yellow",
    "anchors": [
     [
@@ -225,7 +225,7 @@
    "id": "nvdape",
    "dim": "L1",
    "name": "NVIDIA 本益比（即時價÷TTM EPS）",
-   "value": 16.34,
+   "value": 16.3,
    "disp": "16.3×",
    "score": 0.0,
    "zone": "green",
@@ -254,15 +254,15 @@
    "url": "https://stockanalysis.com/stocks/nvda/",
    "note": "對照 2000 年 Cisco 130×+。龍頭是否仍由盈利支撐的即時檢驗；GS 2026-08 改口「盈利泡沫」後，這裡要與 LTG 預期一起看。",
    "qual": false,
-   "sub": "距200日線 -24.8%"
+   "sub": "距200日線 -25.0%"
   },
   {
    "id": "gsy_runup",
    "dim": "L1",
    "name": "GSY 泡沫判準：24個月漲幅（SOXX）",
-   "value": 98.7,
-   "disp": "+99%（24個月）",
-   "score": 59.1,
+   "value": 96.6,
+   "disp": "+97%（24個月）",
+   "score": 57.6,
    "zone": "yellow",
    "anchors": [
     [
@@ -299,9 +299,9 @@
    "id": "gsy_accel",
    "dim": "L1",
    "name": "GSY 加速度（當下24月漲幅 − 一年前24月漲幅）",
-   "value": 25.9,
-   "disp": "+26pp",
-   "score": 55.9,
+   "value": 23.7,
+   "disp": "+24pp",
+   "score": 53.7,
    "zone": "yellow",
    "anchors": [
     [
@@ -337,9 +337,9 @@
    "id": "volchg",
    "dim": "L1",
    "name": "已實現波動率一年變化（SOXX）",
-   "value": 14.5,
-   "disp": "+14.5pp（年化 54%）",
-   "score": 98.5,
+   "value": 14.6,
+   "disp": "+14.6pp（年化 54%）",
+   "score": 98.6,
    "zone": "red",
    "anchors": [
     [
@@ -371,8 +371,8 @@
    "id": "soxmom",
    "dim": "L1",
    "name": "半導體相對動能（SOXX−SPY，3個月）",
-   "value": -11.4,
-   "disp": "-11pp",
+   "value": -12.1,
+   "disp": "-12pp",
    "score": 0.0,
    "zone": "green",
    "anchors": [
@@ -553,9 +553,9 @@
    "id": "orclbond",
    "dim": "L2",
    "name": "Oracle 2055 長債殖利率",
-   "value": 8.7,
-   "disp": "8.70%",
-   "score": 87.0,
+   "value": 8.69,
+   "disp": "8.69%",
+   "score": 86.9,
    "zone": "red",
    "anchors": [
     [
@@ -852,7 +852,7 @@
   }
  ],
  "tw": {
-  "heat": 28.6,
+  "heat": 29.4,
   "items": [
    {
     "id": "tw_rev",
@@ -880,58 +880,58 @@
    {
     "id": "tsmc_pe",
     "name": "台積電本益比（TWSE 官方）",
-    "value": 23.21,
-    "disp": "23.2×（官方）",
-    "score": 39.9,
+    "value": 23.51,
+    "disp": "23.5×（官方）",
+    "score": 41.6,
     "note": "改用證交所官方 BWIBBU 日更本益比，不再自算（股價÷EPS 會跟官方口徑打架）。錨點見 AGENT_BRIEF §4.6。",
     "src": "TWSE 官方本益比（BWIBBU）",
-    "asof": "2026-12-01",
+    "asof": "2026-12-02",
     "url": "https://openapi.twse.com.tw/v1/exchangeReport/BWIBBU_ALL"
    },
    {
     "id": "odm_pe",
     "name": "AI 伺服器供應鏈本益比（官方）",
-    "value": 12.7,
-    "disp": "平均 12.7×（官方）",
-    "score": 17.9,
+    "value": 12.4,
+    "disp": "平均 12.4×（官方）",
+    "score": 15.7,
     "note": "鴻海/廣達/緯創/緯穎官方 PE 平均。",
     "src": "TWSE 官方本益比（BWIBBU）",
-    "asof": "2026-12-01",
+    "asof": "2026-12-02",
     "url": "https://openapi.twse.com.tw/v1/exchangeReport/BWIBBU_ALL"
    },
    {
     "id": "tsmc_200dma",
     "name": "台積電距 200 日均線",
-    "value": 1.6,
-    "disp": "+1.6%",
-    "score": 3.5,
+    "value": 2.8,
+    "disp": "+2.8%",
+    "score": 6.2,
     "note": "主升段乖離度。",
     "src": "2330.TW 價格序列（yfinance→Yahoo→Stooq 三層備援）",
-    "asof": "2026-12-01",
+    "asof": "2026-12-02",
     "url": "https://finance.yahoo.com/quote/2330.TW/",
     "sub": "本次價格來源：yfinance"
    },
    {
     "id": "tsmc_52w",
     "name": "台積電一年漲幅",
-    "value": 57.8,
-    "disp": "+57.8%",
-    "score": 39.6,
+    "value": 64.4,
+    "disp": "+64.4%",
+    "score": 45.3,
     "note": "GSY 式漲幅檢驗的台股版。",
     "src": "2330.TW 價格序列（yfinance→Yahoo→Stooq 三層備援）",
-    "asof": "2026-12-01",
+    "asof": "2026-12-02",
     "url": "https://finance.yahoo.com/quote/2330.TW/",
     "sub": "本次價格來源：yfinance"
    },
    {
     "id": "twii_pos",
     "name": "台積電 52 週區間位置",
-    "value": 74.8,
-    "disp": "74.8%",
-    "score": 32.7,
+    "value": 77.3,
+    "disp": "77.3%",
+    "score": 38.2,
     "note": "以台積電（佔大盤 44%+）取代加權指數作位置計。",
     "src": "2330.TW 價格序列（yfinance→Yahoo→Stooq 三層備援）",
-    "asof": "2026-12-01",
+    "asof": "2026-12-02",
     "url": "https://finance.yahoo.com/quote/2330.TW/",
     "sub": "本次價格來源：yfinance"
    },
@@ -1026,8 +1026,8 @@
    }
   ],
   "subs": {
-   "動能": 29.5,
-   "估值": 28.9,
+   "動能": 33.0,
+   "估值": 28.6,
    "籌碼": 57.5,
    "槓桿": 21.0,
    "基本面": 11.0
@@ -1124,44 +1124,44 @@
   "revMonth": "2026-10",
   "officialPE": {
    "2330": {
-    "pe": 23.21,
-    "pb": 8.45
+    "pe": 23.51,
+    "pb": 8.56
    },
    "2317": {
-    "pe": 13.7,
-    "pb": 1.61
+    "pe": 13.55,
+    "pb": 1.59
    },
    "2382": {
-    "pe": 11.28,
-    "pb": 3.29
+    "pe": 11.16,
+    "pb": 3.26
    },
    "3231": {
-    "pe": 11.22,
-    "pb": 2.15
+    "pe": 11.09,
+    "pb": 2.12
    },
    "6669": {
-    "pe": 14.64,
-    "pb": 5.16
+    "pe": 13.72,
+    "pb": 4.83
    },
    "3017": {
-    "pe": 32.06,
-    "pb": 17.01
+    "pe": 31.28,
+    "pb": 16.6
    },
    "2308": {
-    "pe": 34.98,
-    "pb": 9.51
+    "pe": 33.78,
+    "pb": 9.18
    },
    "3661": {
-    "pe": 46.82,
-    "pb": 5.73
+    "pe": 43.5,
+    "pb": 5.32
    },
    "3443": {
-    "pe": 124.24,
-    "pb": 52.39
+    "pe": 128.89,
+    "pb": 54.35
    },
    "2345": {
-    "pe": 22.59,
-    "pb": 11.24
+    "pe": 21.84,
+    "pb": 10.87
    }
   },
   "idx_hist": [
@@ -2600,9 +2600,9 @@
     "asof": "2026-12-01"
    },
    "us10y": {
-    "now": 4.93,
-    "m3": 4.75,
-    "asof": "2026-11-30"
+    "now": 5.06,
+    "m3": 4.79,
+    "asof": "2026-12-01"
    },
    "vix": {
     "now": 19.26,
@@ -2624,7 +2624,7 @@
     "asof": "2026-12-01"
    },
    "orclbond": {
-    "now": 8.7,
+    "now": 8.69,
     "asof": "2026-12-03"
    }
   }
@@ -2695,19 +2695,34 @@
  },
  "events": [
   {
+   "d": "12-03",
+   "t": "OpenAI, SpaceX reach deal to bring OpenAI models to Grok Build｜Reuters",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQQ2JNMHI1Z0dMaWxIY0xYXzQwdlpEWElGZGpRY3RMWnVMZU1HNGdxTFlsbFV0bWNVQVNFdTV3cmdwQVh0LTRhQ0dtaDJ1a1FhUGxzb09nUVhNWk9BTE1RVFlJLWZ1UmZkTGhEWDZHSEJqdlNVMWQ5VzZhazI5blpjcTJZZzVrU0pfREhPcXJwazRNTXJiN2U1eVpWOEJHTXNHb3A4MUszajFJdTJtREdXMXV3dXE?oc=5"
+  },
+  {
+   "d": "12-03",
+   "t": "Anthropic: Historic Growth & A Bullish IPO Setup｜Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNZFdlb1lyNkx3dTJBcUFTbTZTY1BEWHVfdnVIbHhmS3FObEU1a3VWMHJwTUo2SEN6MUxwUzN0R3lEYk1IWHI1dmxhYmROUkxFTUpyLXFhZHNoZV9EZGxiS3pHaHNoaXNMeWhlRWdOX0R1X2U5a2RHdm1TMzZHSE4wN2dIeWRjOUkxbjcwM1gyellWbTJyRHRVYlV4UWllR2toYmgw?oc=5"
+  },
+  {
+   "d": "12-03",
+   "t": "10 Most Popular AI Stocks on Wall Street Right Now｜Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQYXpzX0tNX1dudXJsQjhBVlNRNnU0dFQ3LUl1N0RKSFRmTlUyZklMbXdhVnB6TUEtMjBISkI2eXg1SXlObGdMYTctdTJJYWQ0cktjSmRadHRLQjZfRHdUZ3NjaVdXc00ybHNBTDQzX3NlQmdLQ2s4VVJ3Y0lLRk9UbGJ1cVR3TFBIWjhLRmV0VXpkd1FI?oc=5"
+  },
+  {
+   "d": "12-03",
+   "t": "We Analyzed 13F Filings: 5 Most Popular AI Stocks on Wall Street｜Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxONEdQRElfTGVBSEQ2ZnpPb2d3ZU5OVmZDT1lFRzd3Tk1RcFlIMGFVUG5DNkhFb2JSR1pUbE01YVpMR2dGUE5kMnlpSDBtM3FXUlJUVW5La2IxN1ZVZmNFbG9zMkVqTFpKdU5WcjZhbVh2dFc0ODJiZVNtQ3lsdW83ZzZyNVlBSHhWNWZ6YUMwMk5EbFFuX2tr?oc=5"
+  },
+  {
+   "d": "12-03",
+   "t": "‘It’s never been that extreme’: San Francisco’s AI wealth is paying up to $300,000 for private chefs｜Fortune",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOcDFBX0ZmQl9pYkh0NGJvMmhyeVRfRUhQTGhEN2tubFhFWmRCTE05c3J4OHlJVF9zdi1rSDR6TDI4RjNhbVVBOFd5QWhValBXVGhrbXpBeTRRT2FvVkdteWc4ZjFEd3BvZm80cm04aDZPelRZMmhJVHZGU21SbE52cDlXRWNVbWNuc1NyVHEwMWU?oc=5"
+  },
+  {
    "d": "12-02",
    "t": "USA Inc. could become Nvidia's next big shareholder｜Axios",
    "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBBOHdfdVRMOXFhWkpKSjBkU3FOVW5laGRUQXN4M3E0bHVlb0s2YWNKS0pHVnRpWENNenY2dS1UVzlvWnVnd2R4OWk4MmY4YXNvYlJDMGlHTEYySFVWcDRwZ2V1ekhURDl3MmhnMFU5ZmdSZw?oc=5"
-  },
-  {
-   "d": "12-02",
-   "t": "Why Is ON Semiconductor Corp. (ON) Down 0.3% Since Last Earnings Report?｜Yahoo Finance",
-   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPbmUtNDA4RU1vekxPN0lIX3hiaHAxeGFremRlRFhOMnAxSG5Lc1NlWFEwNWhabU91ZWFJaTV1MHdMUWxzTGh2OHZtcTZfMjBDek16dXNjb3pKT2laZ1YxWVpXbTBuenlNMTZNNzdqM1duZlJ5VktlNDhoc2YyZ3BSTXVVS2ZlWmp4NXB4MGV2Nkx4Wkh1aElZZThB?oc=5"
-  },
-  {
-   "d": "12-02",
-   "t": "What Does Samsung Electronics (KOSE:A005930) ITC Import Ban Mean Now?｜Yahoo Finance",
-   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNbFpldFNfVUxLVHRQbHptT3JwOWN4MjZlTFlJTUg4d2RZNDRGdmU5LXpON3NZd1NQdEszbzY3WjdGV3FQdzVPRUFZdGpWVHFUQlpON3FXQm5IMmFaWjNxeWlZeFdVOGtoalhrTnNQQnZLU1FTank4S01GSVRiaUF6dTNCbVo3WUVUdVFIUTQ3V2NzQWFrUGZyaENPbzc0VS1wTXNwLQ?oc=5"
   },
   {
    "d": "12-02",
@@ -2730,29 +2745,14 @@
    "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9zbFg1R2tWTmlUZ2tSZUM5YmtMQ3FESHY3ZkZWVGR2akhxa0ZXUUtxNHpVaV9XbjB6ZWdnZDBBZnVfSDJ3Y1Q0UFFfUjV3UU9sRmJvV1BJY0RtM1MwcHF1RXdFRGVDOC1xRHJTMXJTRFl0Wmlyclhr0gF8QVVfeXFMT2Z6MHpjVzVfYUl4dzVEVGJ6YzZJR09HRWNIb0ZyUlRsUlQzWV9vVE96VFVKcUJtVzVfX2JlOFdQMHdtS1FnNjlrS2RONnE2aVp2UGZrN2xPT2JmY1pHbUpOWVR4UFZCVDN6WlJmT2lQdjJESW1hcWNsVVNaTQ?oc=5"
   },
   {
-   "d": "12-01",
-   "t": "Wall St ends higher as bruised AI trade steadies｜Reuters",
-   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxON1NSa1RqZS13R240YVRnWWlXQzVtdDVnVmh0dU5IZ3hfWnpNdk1WdThCU0Y5U0JaY3JxS0xLdl9ZX09oY0tqY0dhb0oxNURPd3B5S2N2c3F0bHg4dWVIZTFUZ29ZRVhQb3I2cXVfMXhSTHNPbWFSZXpqRjRuRXNHWm9TaFZiUnh2UjliS3NKSFVlRW04Umc?oc=5"
-  },
-  {
-   "d": "12-01",
-   "t": "Success of the Anthropic deal changes the AI thesis for the better, says Jim Cramer｜CNBC",
-   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNTTVpdzFMbDF0bVg4UGIxSXFkem1GMU9pY2JNV1J4TXZRQTJwTUY0Ynp1bkdHMURZM3ZMbVpMREpXSW04MWVIRUFlUm5NUzVZeUNZNmtzODVhUUV1TnNpRExwY3VvcksyNWExZEc0RUJranBxbmpKd2kzSkpCeVhOckVQVlVQTkxJMlNUTHd1R1lfWl9VbWJMbU1EUFlFczJLZzZrYWotam9NRjdlTFE?oc=5"
+   "d": "11-30",
+   "t": "Gold, Bonds, Toothpaste—Everything Is an AI Trade Now｜WSJ",
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQZHEtSGZkemd4WXN5VkJ1dzNmTFVDWFoxU2tCSll5T0JlWTdkbFBXNTNuYl9vaUp0MlhpODdaakJ3aXFjdS02cXJpQjFSbmp6dzJEaDdkWTJMOTRNQmJ3djYwbzIyVnlLTjh0VEhlUjJqY25FSzRHbkxqdm9vYVRFckZORzRfMHd5QmYzT0RGcTlQX3RRVTRKN29n?oc=5"
   },
   {
    "d": "11-30",
    "t": "Asian Stocks Rise as Chips Fuel Tech Rally｜WSJ",
    "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQUFBsdDVtbkVPVDBUVkxWak9QQUtzeHo4Y1VUVUNkSVUzdHRMTG5lVkhYV0htYXFjV2xwYm52UFRFVHg5bThwaXdCb0hyTjM0Xy1NZlF4MGdObG9ueE53MVhERzZpcFF4VGhZOHpTV25SWVozM0FNMFRNOXU3VUpPWUJ4Q2x3Rk1tdF9ydEpVSQ?oc=5"
-  },
-  {
-   "d": "11-30",
-   "t": "AI Stocks Look Cheap, but Skeptics Say It’s a Mirage｜WSJ",
-   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQOUtjOGRZckRRUERwSU5yNFE0SFczdnJoV19fMFMyTEdXZUFmYi1NMVVQZVNzTlVJNl9rNU9ZajN2LWVXR1BUOHNqMkt2SWc4a2puTTRoc0hNYTF6VXdMb3ZaSGU4ZERnX29EMFdSb002cmZIeE5aRkxjMFZoTGhQYXRoR2pZejhubk8xZm9yZTZCS2JPcW5KZEp3?oc=5"
-  },
-  {
-   "d": "11-30",
-   "t": "Opinion | Huang 2.0, AI Stocks Yo-Yo, Oh My｜WSJ",
-   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFAzdlhETXluXzBZV0ttaHUzb0QtTk9SV3IzT1ItMGpha1hwb1c5Nl9kMjBHTmotX2otQ01GeGM0OXRaelBhNFpOakRuNEl1MndaWGlEWGJ5ZkxJNFZod3JmZ3RNaDFLdkZQRl9wUGZsMFlTS0FjQWhz?oc=5"
   }
  ],
  "history": [
@@ -4508,18 +4508,18 @@
   },
   {
    "date": "2026-12-03",
-   "composite": 61.9,
+   "composite": 61.8,
    "dims": {
-    "L1": 52.0,
+    "L1": 51.5,
     "L2": 83.4,
     "L3": 48.5
    },
-   "tw": 28.6,
+   "tw": 29.4,
    "quad": [
     51.5,
-    67.7
+    67.5
    ],
-   "trig": 4
+   "trig": 5
   }
  ],
  "params": {
@@ -4550,10 +4550,10 @@
    "id": "gsy150",
    "name": "SOXX 24個月漲幅 ≥150%",
    "state": 0,
-   "value": "+99%",
+   "value": "+97%",
    "note": "產業 24 個月漲幅的極端值；論文機率是引用、非本標的校準（§4.1）",
    "asof": "2026-12-02",
-   "prog": 66
+   "prog": 64
   },
   {
    "id": "cpi4",
@@ -4576,11 +4576,11 @@
   {
    "id": "y10_5",
    "name": "美債10年 ≥5%",
-   "state": 0,
-   "value": "4.93%",
+   "state": 1,
+   "value": "5.06%",
    "note": "長久期 AI 資產的折現硬約束",
-   "asof": "2026-11-30",
-   "prog": 99
+   "asof": "2026-12-01",
+   "prog": 100
   },
   {
    "id": "megaipo",
@@ -4602,7 +4602,7 @@
   }
  ],
  "quadrant": {
-  "heat": 67.7,
+  "heat": 67.5,
   "support": 51.5,
   "regime": "過熱但有撐（melt-up 風險）"
  }

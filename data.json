@@ -53,53 +53,53 @@
    "streak": {
     "AAII": 0,
     "TW 台積電權重": 0,
-    "px SOXX": 79,
-    "px SPY": 133,
-    "px NVDA": 133,
-    "px 2330": 133,
-    "calc GSY": 79,
-    "calc soxmom": 79,
-    "calc nvdape": 133,
-    "multpl CAPE": 11,
-    "slickcharts Mag7": 133,
-    "CBOE putcall": 133,
-    "FRED VIX": 133,
-    "CNN FearGreed": 125,
-    "calc senti": 133,
-    "FRED HY": 45,
-    "FRED CCC": 45,
-    "ORCL bond": 89,
-    "FRED IG": 45,
-    "FRED FEDFUNDS 磚塊": 45,
-    "FRED USINFO 磚塊": 45,
-    "EDGAR RPO": 133,
-    "Census BTOS": 6,
-    "EDGAR quarterly": 133,
-    "TW 月營收": 79,
-    "TW 官方PE": 79,
-    "calc TW 2330": 133,
-    "TW 電子指數": 133,
-    "TW 融資餘額": 133,
-    "TW 當沖比重": 79,
-    "TW 融資占市值": 31,
-    "TW 融資維持率": 71,
-    "TW 信用交易占比": 71,
-    "TW 海關出口": 4,
-    "FRED CPI": 45,
-    "FRED FEDFUNDS": 45,
-    "FRED DGS10": 45,
-    "FRED Sahm": 45,
-    "Google News": 48
+    "px SOXX": 80,
+    "px SPY": 134,
+    "px NVDA": 134,
+    "px 2330": 134,
+    "calc GSY": 80,
+    "calc soxmom": 80,
+    "calc nvdape": 134,
+    "multpl CAPE": 12,
+    "slickcharts Mag7": 134,
+    "CBOE putcall": 134,
+    "FRED VIX": 134,
+    "CNN FearGreed": 126,
+    "calc senti": 134,
+    "FRED HY": 46,
+    "FRED CCC": 46,
+    "ORCL bond": 90,
+    "FRED IG": 46,
+    "FRED FEDFUNDS 磚塊": 46,
+    "FRED USINFO 磚塊": 46,
+    "EDGAR RPO": 134,
+    "Census BTOS": 7,
+    "EDGAR quarterly": 134,
+    "TW 月營收": 80,
+    "TW 官方PE": 80,
+    "calc TW 2330": 134,
+    "TW 電子指數": 134,
+    "TW 融資餘額": 134,
+    "TW 當沖比重": 80,
+    "TW 融資占市值": 32,
+    "TW 融資維持率": 72,
+    "TW 信用交易占比": 72,
+    "TW 海關出口": 5,
+    "FRED CPI": 46,
+    "FRED FEDFUNDS": 46,
+    "FRED DGS10": 46,
+    "FRED Sahm": 46,
+    "Google News": 49
    },
    "failrun": {
-    "AAII": 27,
-    "TW 台積電權重": 27
+    "AAII": 28,
+    "TW 台積電權重": 28
    }
   }
  },
- "composite": 63.1,
+ "composite": 63.2,
  "dims": {
-  "L1": 53.5,
+  "L1": 53.9,
   "L2": 83.3,
   "L3": 50.6
  },
@@ -191,9 +191,9 @@
    "id": "mag7",
    "dim": "L1",
    "name": "Mag7 佔標普500市值比重",
-   "value": 32.27,
-   "disp": "32.3%",
-   "score": 68.5,
+   "value": 32.04,
+   "disp": "32.0%",
+   "score": 67.2,
    "zone": "orange",
    "anchors": [
     [
@@ -405,9 +405,9 @@
    "id": "senti",
    "dim": "L1",
    "name": "情緒與投機溫度（合成）",
-   "value": 53.6,
-   "disp": "個股P/C 0.55｜VIX 18.4｜F&G 47",
-   "score": 53.6,
+   "value": 58.7,
+   "disp": "個股P/C 0.47｜VIX 18.4｜F&G 47",
+   "score": 58.7,
    "zone": "yellow",
    "anchors": null,
    "dir": "合成規則（本次：CBOE 個股 Put/Call＋VIX＋CNN F&G）",
@@ -553,9 +553,9 @@
    "id": "orclbond",
    "dim": "L2",
    "name": "Oracle 2055 長債殖利率",
-   "value": 8.79,
-   "disp": "8.79%",
-   "score": 87.9,
+   "value": 8.78,
+   "disp": "8.78%",
+   "score": 87.8,
    "zone": "red",
    "anchors": [
     [
@@ -852,7 +852,7 @@
   }
  ],
  "tw": {
-  "heat": 29.0,
+  "heat": 27.4,
   "items": [
    {
     "id": "tw_rev",
@@ -902,48 +902,48 @@
    {
     "id": "tsmc_200dma",
     "name": "台積電距 200 日均線",
-    "value": 2.9,
-    "disp": "+2.9%",
-    "score": 6.4,
+    "value": 0.4,
+    "disp": "+0.4%",
+    "score": 0.8,
     "note": "主升段乖離度。",
     "src": "2330.TW 價格序列（yfinance→Yahoo→Stooq 三層備援）",
-    "asof": "2026-12-03",
+    "asof": "2026-12-04",
     "url": "https://finance.yahoo.com/quote/2330.TW/",
     "sub": "本次價格來源：yfinance"
    },
    {
     "id": "tsmc_52w",
     "name": "台積電一年漲幅",
-    "value": 65.9,
-    "disp": "+65.9%",
-    "score": 46.6,
+    "value": 55.3,
+    "disp": "+55.3%",
+    "score": 37.5,
     "note": "GSY 式漲幅檢驗的台股版。",
     "src": "2330.TW 價格序列（yfinance→Yahoo→Stooq 三層備援）",
-    "asof": "2026-12-03",
+    "asof": "2026-12-04",
     "url": "https://finance.yahoo.com/quote/2330.TW/",
     "sub": "本次價格來源：yfinance"
    },
    {
     "id": "twii_pos",
     "name": "台積電 52 週區間位置",
-    "value": 77.7,
-    "disp": "77.7%",
-    "score": 39.1,
+    "value": 73.1,
+    "disp": "73.1%",
+    "score": 30.5,
     "note": "以台積電（佔大盤 44%+）取代加權指數作位置計。",
     "src": "2330.TW 價格序列（yfinance→Yahoo→Stooq 三層備援）",
-    "asof": "2026-12-03",
+    "asof": "2026-12-04",
     "url": "https://finance.yahoo.com/quote/2330.TW/",
     "sub": "本次價格來源：yfinance"
    },
    {
     "id": "elec_rel",
     "name": "電子類指數相對加權（20日）",
-    "value": 1.2,
-    "disp": "+1.2pp（20日）",
-    "score": 44.4,
+    "value": 1.1,
+    "disp": "+1.1pp（20日）",
+    "score": 44.1,
     "note": "電子 vs 大盤的相對動能（TWSE 官方指數，序列自動累積）。",
     "src": "TWSE 官方指數 MI_INDEX",
-    "asof": "2026-12-03",
+    "asof": "2026-12-04",
     "url": "https://openapi.twse.com.tw/v1/exchangeReport/MI_INDEX"
    },
    {
@@ -1005,12 +1005,12 @@
    {
     "id": "credit_turnover",
     "name": "信用交易占成交總值比重",
-    "value": 6.12,
-    "disp": "6.12%（對照 2000 年 40.98%）",
-    "score": 18.5,
+    "value": 6.02,
+    "disp": "6.02%（對照 2000 年 40.98%）",
+    "score": 16.8,
     "note": "官方月頻值，直接取用不自行推導。2026-09-24 實測以 BFIJ3U 的信用交易金額除以當日成交金額會得到約 13%，而證交所公布的同期官方值是 6.09%，官方口徑應含雙邊計算——自己算會在頁面上印出一個跟來源打架的數字，所以放棄日頻。錨點同樣採近年區間，2000 年的 40.98% 只作對照。",
     "src": "TWSE 集中市場歷史概況 MI_MARGN_HISTORY",
-    "asof": "2026-10",
+    "asof": "2026-11",
     "url": "https://www.twse.com.tw/dashboard/zh/credit/margin.html"
    },
    {
@@ -1026,10 +1026,10 @@
    }
   ],
   "subs": {
-   "動能": 34.1,
+   "動能": 28.2,
    "估值": 29.8,
    "籌碼": 54.7,
-   "槓桿": 17.3,
+   "槓桿": 16.7,
    "基本面": 11.0
   },
   "subWeights": {
@@ -1165,11 +1165,6 @@
    }
   },
   "idx_hist": [
-   {
-    "d": "2026-07-21",
-    "taiex": 44232.87,
-    "elec": 2812.45
-   },
    {
     "d": "2026-07-22",
     "taiex": 44825.78,
@@ -1614,6 +1609,11 @@
     "d": "2026-12-03",
     "taiex": 42043.09,
     "elec": 2631.29
+   },
+   {
+    "d": "2026-12-04",
+    "taiex": 40963.46,
+    "elec": 2558.8
    }
   ],
   "margin_hist": [
@@ -2394,9 +2394,9 @@
     "c": 5.78
    },
    {
-    "y": "2026/10",
-    "m": 0.42,
-    "c": 6.12
+    "y": "2026/11",
+    "m": 0.32,
+    "c": 6.02
    }
   ]
  },
@@ -2630,7 +2630,7 @@
     "asof": "2026-12-02"
    },
    "orclbond": {
-    "now": 8.79,
+    "now": 8.78,
     "asof": "2026-12-04"
    }
   }
@@ -2702,13 +2702,43 @@
  "events": [
   {
    "d": "12-04",
-   "t": "Is Anthropic a Millionaire-Maker Stock at These Valuations?｜Yahoo Finance",
-   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPa3l6V2xvU2w3NURNZ1BuRUdCMF9GanVIaXhFWkpLbC1kNWQtY0lKdDA3MzZOZEFSMVdaVjJzdDR1b3JVVEt6SFFza2FlM0UtWDgtMC1PTU00dVFQLWlqSUJZVThsRjlyeTZaUDVQeWRCWTl4VzhUUlBjNGdjVzJKMnplaDd3dk1xUnZtSGwzWEg0RWRYMUs4X2pkUHNQdEM1Smdsa0JiX3V6ZTVITFE?oc=5"
+   "t": "Neocloud stocks plunge as WSJ reports OpenAI fourth-quarter revenue weakness｜CNBC",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1FNTl0azRJWkpTSEtaN2RBVzhDRHpmcDdoRkNBb0NKcFc2TTZBTGFIOUlDVkYxdDNSdmo1cHozVDlPU0ktLU5tc3luYklTWFNSOVZGWDdEUkU0Ty1mVnd5eVVua0dhZS0tNW9kYlUxONIBdEFVX3lxTE9aUzhwMjhEM2xnbUhpdGV1UFVzN2g4enNvSWRnVkl1bTZDTndyNGFYcW5VS01MUktJdUlIYzNhUGd6Qjk3OC1pUFlneHczQWthVXd2d1Bic1gtOVVFR1RfZEVoUnJQRjZhMXBxSDFzS1JXS3I5?oc=5"
   },
   {
    "d": "12-04",
-   "t": "Big Tech sounds encryption alarm as AI fuels cryptosecurity fears｜Reuters",
+   "t": "Anthropic secures Nasdaq 100 spot after volatile post-IPO ride｜Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOMmI3T3k2QmFTdU0zRXl0dXRZUjhuYjNPdWRvYUw3RWRZZ2VEbEFsSDJCaDNWODNnYTlMeF9ia1FBdXlxUmd0eUUwS1ZwMFpBdGVpTEVTUXhfZjRvTzNoSGh6X3dzLW9wYnAzNDNyU0I4OWlpQmxVVktHMUJNbld3cS1mWWdGNmNfdkZTc0ZiSzFSbFBQUnJoc2FxMFNKQjhVRVBXNWJFRzNrRWc?oc=5"
+  },
+  {
+   "d": "12-04",
+   "t": "Traders are placing multimillion-dollar bets on a year-end stock market melt-up, Susquehanna says｜CNBC",
+   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQUllUMEpzNWU1SVRyWnpiSzR2RkUyY1ZUVG9DZ09sR091M2N6VlBoT3RVN2Z5V2VvYTRuZHc0MHFHZHNwVFpoOUNBY19jQ25RdW4xY0NUU2ZYWjg2dVlJNURMbjJwS09pemQ4RmJfa096NmJxYlM4ZW5hd1dma1NTNHpneWxzMEXSAYwBQVVfeXFMT1JqUkMwdDJYTk5acHg4V29IeE5IQmlSRFFrV0pCbUp0ZElLdXBxZmg1bllxalB3UXJoNzBGamI3N0JMNXQzaG9UNWcyVkhZaDA3cmt4V0hHWFFZRlRNakFvN1hwVlVSSUFxQnNpT0R3bDU5UHhRMDU5X1hrLXVMT09wWHIxeHphSzJpdmQ?oc=5"
+  },
+  {
+   "d": "12-04",
+   "t": "Exclusive: OpenAI CFO says trust, monetization top of mind for investors｜Axios",
+   "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE4wNTgzdml6YWZRcW92NzgyVXRyTlpFTXp1UHJSVFBkd1NKX3FfZHVSSF9pVTBVZEExa2YtdTZiSEtEYk1sdmRMZjhBYm1GWFZKMGFfdjlPTkhMdTlGcG1fd21BZ1ozdw?oc=5"
+  },
+  {
+   "d": "12-04",
+   "t": "Anthropic is getting fast-tracked into the Nasdaq-100 just weeks after its market debut｜MarketWatch",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQcHZmOWR3ckhGcjRQbmFsYUpZY08yR2Z3eC1DTmMtOUEzck9wR1VDS2ZCMlkzM2ZnaGhoVDEwdmVpblhvRXpKR1M4aTNMR3hhSVZ3XzlXLXBlY184VWpPaWtVaWdCZXRvQ2stU0ZLWUdheUw3aXlxSHY4UXF3VjdHcmdacUtyX1JGakpWT3laZHZpQVVwcndjaGNBRzlrbHh1X0tBOHF6a1VXUVBUeFRicGZlNmFEalV6TG0yTXdKQ0JvS1E1NnVocXhB?oc=5"
+  },
+  {
+   "d": "12-04",
+   "t": "Exclusive | OpenAI Trails Internal Targets in Year-End Push to Increase Revenue｜WSJ",
+   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9qM2NXM2ZHTTNuN0c1cmdLMkxSN3JuZF9IX2hUc0dZNTgyNFhUSFFDRDhzdG1UVEFyQTV5TlkxMVNQdlJsN2JkdjdSaFpycVQwckFmbkdRQlQ5eGZvcGtwU1Q1N2ZrVzczRENFYV9MSGxRZE0?oc=5"
+  },
+  {
+   "d": "12-04",
+   "t": "NSA and Big Tech sound alarm over AI threat to encryption｜Reuters",
    "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQOGZzYmdnckFCalFGY2VzcTF6Wk1seEJPSWxXVUdPVHdYTUlJYjZmRWdCbnFiQ1BaWDBha09YUHlvVElVTWdQbU0wVzFrN3E4TzBZU3VwbXpQdlpoS0lJNi1DUFdtNVlYUUVnSWltZmVqam5pU2ljMUs2MWlaTTFmX1BYdloySkJmUUI3SFRGV0ZvTXBGNjdqVl9yY3l5QkdqN0pzNEowaDVxbTFtOHRKUDBYQTNwVmQtNUt4b2VHODE4SktjRy1FbVU0WS1RQQ?oc=5"
+  },
+  {
+   "d": "12-04",
+   "t": "Anthropic to join Nasdaq-100 Index under fast-entry rules for newly listed companies｜CNBC",
+   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOQ0RKaHM4RlZRRG9tRDZEZDc5RkJGaUNGb0NrVl9BbGxaTVBCRkZuZnU1VWtLVnJGSXBvUHl0VUNLZWJ4MURsZ21HR2RQRnhvOHozRnJLalM4Wk5MWU5kUUEzcUs5SmYwdkNfOXpXOHRXNnlxUzBQR0NhRVZWTXZ5VlVqb2ZvcVNN0gGOAUFVX3lxTE1KWDlYc1RRZmtZUDV1SUxaX1ZEWG9lWnJyX2htVUk4dnJNVDJZbWpNUnd4b0NwWllzS19VVEJpZ19FVFV1M0ZBNXZDRnpyU1BSZFBjeHZ6bGd3TUgyZmZueEVZUnBFNU9Ba2pQS1Y2NWUtRGRVSWVVZ0dKOXNPOG4wYkNGMnpORDFIUGJkNEE?oc=5"
   },
   {
    "d": "12-04",
@@ -2729,36 +2759,6 @@
    "d": "12-03",
    "t": "After Anthropic, AI’s low-calorie growth is over｜Fortune",
    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQQmFtQl9zeUEzWmlBeG5mRFZ2azl1ekVVZktXOGhaZnlGRjg5N2tVTmNUOVRMRFFFekJRTUJ4X1BOVk5OWFVBM2tuMHRrYVowRVlsNFBZck9zRkQ2amV3MXlXV2FtTGtkVFhJb2NXS3N3Zkh1OThQcWp1WGM1X0tnMGd1WnFKSk1qZGc4QXJ2N1hCVjd2WjRYazNnTDdwUQ?oc=5"
-  },
-  {
-   "d": "12-03",
-   "t": "The AI data center boom is in your 401(k). Wall Street’s 2008 safeguards no longer apply｜Fortune",
-   "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNeWRKRDROVlNXLVA3THdqMENoR3VZZlJBVGJ5Z1ZSNHp1c2w2cDlOcVBKZjREMTZadmhxQWFtdE52RXh4UGUwYXNuQ1VkaHlSMGRYc190MDY4OVhLeXBrYXl5cjUzZEZkMW5wZ2l4b2V5clVaa2x3c3lQTy1PQXJERg?oc=5"
-  },
-  {
-   "d": "12-02",
-   "t": "KKR-Backed Data Center Firm’s $2.4 Billion Loan Sale Faces Delay｜Bloomberg",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQM3lWUWMtSDBKQ3llRVRrMVNnSmpYYlFSck5YR0JjdnphdHdXanY1TGFZM19USTlFekYyTEJXZ1VGcl92NkJSeGN1eER0R01hVVk1RlpJQzBJTmhfNWR0NnpIQkQ4WG5aOWF5dHZSRGYweXpuaGMzZE0xNmZxeW1aQ1ZYQ2J0UzVVZ3BZV3p4STQzdGZjUENiSnktQ3ZreUhQMnB2V0YzRjFpUG9EdHpYNE1zWno?oc=5"
-  },
-  {
-   "d": "12-02",
-   "t": "AI debt selloff exposes growing divide in financing its growth｜Reuters",
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOR3FzcWtTSmFjUzRQV2tLQ0ViU1RnSmNESnpWbndYUkd0VEhIeEtKMVJreG96WkNidFRYQndMQ3g4Y0xwcUIwSk5ncU1KX1VaMFUzbGdpZ0ppN043Y2lnWE1VcnJ0ZTZaWWRWemxYYTVxLTlDR2s3N0FPYzNCTjBlVU1qWkZ6YUItUmQ3WUhPTV9oa0ctT0JvSWEtRm40TTNlNkVqclM3dWFTU1V6ZHIxUXpydlpiUQ?oc=5"
-  },
-  {
-   "d": "12-02",
-   "t": "Jim Cramer compares worries of an 'AI bubble' to past bubbles｜CNBC",
-   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOaC1INTRvc1pNVGlWcXNqV0d4VXRoaWV1cFhKMTg2T0xhUUc2N2FaTHZpQXJKSFRnMktPU1c5MXVZWng3ZUFKNWZja1h6WWZrWFMxVjl2QnJ2cTZuTGlQNVJiU1NoREFvQ05oWGdjZGlFcXptTS1XQjhlX3h2ZW83R3p0VmNmNkRjN1Q0clN0M3Q4NmlkazN0eXVIektYa01DVE1YVA?oc=5"
-  },
-  {
-   "d": "12-01",
-   "t": "Anthropic shares are returning to their IPO highs. Traders are betting on even bigger gains｜CNBC",
-   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9zbFg1R2tWTmlUZ2tSZUM5YmtMQ3FESHY3ZkZWVGR2akhxa0ZXUUtxNHpVaV9XbjB6ZWdnZDBBZnVfSDJ3Y1Q0UFFfUjV3UU9sRmJvV1BJY0RtM1MwcHF1RXdFRGVDOC1xRHJTMXJTRFl0Wmlyclhr0gF8QVVfeXFMT2Z6MHpjVzVfYUl4dzVEVGJ6YzZJR09HRWNIb0ZyUlRsUlQzWV9vVE96VFVKcUJtVzVfX2JlOFdQMHdtS1FnNjlrS2RONnE2aVp2UGZrN2xPT2JmY1pHbUpOWVR4UFZCVDN6WlJmT2lQdjJESW1hcWNsVVNaTQ?oc=5"
-  },
-  {
-   "d": "12-01",
-   "t": "Success of the Anthropic deal changes the AI thesis for the better, says Jim Cramer｜CNBC",
-   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNTTVpdzFMbDF0bVg4UGIxSXFkem1GMU9pY2JNV1J4TXZRQTJwTUY0Ynp1bkdHMURZM3ZMbVpMREpXSW04MWVIRUFlUm5NUzVZeUNZNmtzODVhUUV1TnNpRExwY3VvcksyNWExZEc0RUJranBxbmpKd2kzSkpCeVhOckVQVlVQTkxJMlNUTHd1R1lfWl9VbWJMbU1EUFlFczJLZzZrYWotam9NRjdlTFE?oc=5"
   }
  ],
  "history": [
@@ -4529,16 +4529,16 @@
   },
   {
    "date": "2026-12-04",
-   "composite": 63.1,
+   "composite": 63.2,
    "dims": {
-    "L1": 53.5,
+    "L1": 53.9,
     "L2": 83.3,
     "L3": 50.6
    },
-   "tw": 29.0,
+   "tw": 27.4,
    "quad": [
     49.4,
-    68.4
+    68.6
    ],
    "trig": 5
   }
@@ -4623,7 +4623,7 @@
   }
  ],
  "quadrant": {
-  "heat": 68.4,
+  "heat": 68.6,
   "support": 49.4,
   "regime": "過熱但有撐（melt-up 風險）"
  }

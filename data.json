@@ -2,11 +2,11 @@
  "meta": {
   "version": 2,
   "built": "2026-12-07",
-  "builtTime": "2026-12-07（每週質化覆核）",
+  "builtTime": "2026-12-07（GitHub Actions 自動更新）",
   "nextUpdate": "每交易日自動更新（GitHub Actions）｜質化指標每週覆核｜v2 三層架構",
   "artifactId": "ai-bubble-monitor",
   "lastAutoRun": {
-   "date": "2026-12-05",
+   "date": "2026-12-07",
    "ok": [
     "px SOXX",
     "px SPY",
@@ -53,47 +53,47 @@
    "streak": {
     "AAII": 0,
     "TW 台積電權重": 0,
-    "px SOXX": 81,
-    "px SPY": 135,
-    "px NVDA": 135,
-    "px 2330": 135,
-    "calc GSY": 81,
-    "calc soxmom": 81,
-    "calc nvdape": 135,
-    "multpl CAPE": 13,
-    "slickcharts Mag7": 135,
-    "CBOE putcall": 135,
-    "FRED VIX": 135,
-    "CNN FearGreed": 127,
-    "calc senti": 135,
-    "FRED HY": 47,
-    "FRED CCC": 47,
-    "ORCL bond": 91,
-    "FRED IG": 47,
-    "FRED FEDFUNDS 磚塊": 47,
-    "FRED USINFO 磚塊": 47,
-    "EDGAR RPO": 135,
-    "Census BTOS": 8,
-    "EDGAR quarterly": 135,
-    "TW 月營收": 81,
-    "TW 官方PE": 81,
-    "calc TW 2330": 135,
-    "TW 電子指數": 135,
-    "TW 融資餘額": 135,
-    "TW 當沖比重": 81,
-    "TW 融資占市值": 33,
-    "TW 融資維持率": 73,
-    "TW 信用交易占比": 73,
-    "TW 海關出口": 6,
-    "FRED CPI": 47,
-    "FRED FEDFUNDS": 47,
-    "FRED DGS10": 47,
-    "FRED Sahm": 47,
-    "Google News": 50
+    "px SOXX": 82,
+    "px SPY": 136,
+    "px NVDA": 136,
+    "px 2330": 136,
+    "calc GSY": 82,
+    "calc soxmom": 82,
+    "calc nvdape": 136,
+    "multpl CAPE": 14,
+    "slickcharts Mag7": 136,
+    "CBOE putcall": 136,
+    "FRED VIX": 136,
+    "CNN FearGreed": 128,
+    "calc senti": 136,
+    "FRED HY": 48,
+    "FRED CCC": 48,
+    "ORCL bond": 92,
+    "FRED IG": 48,
+    "FRED FEDFUNDS 磚塊": 48,
+    "FRED USINFO 磚塊": 48,
+    "EDGAR RPO": 136,
+    "Census BTOS": 9,
+    "EDGAR quarterly": 136,
+    "TW 月營收": 82,
+    "TW 官方PE": 82,
+    "calc TW 2330": 136,
+    "TW 電子指數": 136,
+    "TW 融資餘額": 136,
+    "TW 當沖比重": 82,
+    "TW 融資占市值": 34,
+    "TW 融資維持率": 74,
+    "TW 信用交易占比": 74,
+    "TW 海關出口": 7,
+    "FRED CPI": 48,
+    "FRED FEDFUNDS": 48,
+    "FRED DGS10": 48,
+    "FRED Sahm": 48,
+    "Google News": 51
    },
    "failrun": {
-    "AAII": 29,
-    "TW 台積電權重": 29
+    "AAII": 30,
+    "TW 台積電權重": 30
    }
   }
  },
@@ -191,9 +191,9 @@
    "id": "mag7",
    "dim": "L1",
    "name": "Mag7 佔標普500市值比重",
-   "value": 31.83,
+   "value": 31.81,
    "disp": "31.8%",
-   "score": 66.2,
+   "score": 66.1,
    "zone": "yellow",
    "anchors": [
     [
@@ -214,7 +214,7 @@
     ]
    ],
    "dir": "越高越熱",
-   "asof": "2026-12-05",
+   "asof": "2026-12-07",
    "fresh": "ok",
    "src": "SlickCharts",
    "url": "https://www.slickcharts.com/sp500",
@@ -411,7 +411,7 @@
    "zone": "yellow",
    "anchors": null,
    "dir": "合成規則（本次：CBOE 個股 Put/Call＋VIX＋CNN F&G）",
-   "asof": "2026-12-05",
+   "asof": "2026-12-07",
    "fresh": "ok",
    "src": "CBOE 個股 Put/Call / VIX / CNN F&G",
    "url": "https://www.cboe.com/us/options/market_statistics/",
@@ -580,7 +580,7 @@
     ]
    ],
    "dir": "越高越熱",
-   "asof": "2026-12-05",
+   "asof": "2026-12-07",
    "fresh": "ok",
    "src": "Public.com 債券報價",
    "url": "https://public.com/bonds/corporate/oracle-corp/orcl-4.375-05-15-2055-68389xbg9",
@@ -2637,7 +2637,7 @@
    },
    "orclbond": {
     "now": 8.92,
-    "asof": "2026-12-05"
+    "asof": "2026-12-07"
    }
   }
  },
@@ -2707,19 +2707,9 @@
  },
  "events": [
   {
-   "d": "12-05",
-   "t": "Nvidia, Oracle and other AI stocks fall as new questions emerge about OpenAI’s finances｜MarketWatch",
-   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQb0RyWk5aX2pzelRGNFVhM0pHb1g2VHJWdUJpWGlHTnNSZ19TVEVtNXNaLVFpNTNFbVFzRUJ1WjE4RlFFczNhYndMUFBrUWhrMEVfS2tJSFVMb3NYTHRZU25udDV1LWRSU2NTempGdURsN09UY1NTMW9UREhiZ3kyZ1NkY0dUX2RNRzZ2ZW1haEdRT0NBSU1xVkpTWGZyQ3NaM0dOczNYd2xyV01KdzZYQ3BGRER2SDExWllKNk1GR1hVX1dlQ2JF?oc=5"
-  },
-  {
-   "d": "12-05",
-   "t": "OpenAI Finances Under Pressure Ahead Of Planned IPO: Reports｜Barron's",
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPRmN6bW5iSGpUR09acHE1U040WEpjSl9JOVVWdHkwQVBERWNQSDlqSEQ3Z2lvQ19KQnpkb0NON1FqcHJfeThNSVd5bGZnUGRLOXBET2hDWklXR0ZuSDBwSmlYd1JYLWtWM0FVWXE3QmFiSkxsWWZfWXBUS1lmcGxsajBoWE9IaEFBQ2NPNDFIamNVX05kek8wOFFfQW9vQQ?oc=5"
-  },
-  {
-   "d": "12-05",
-   "t": "Wall Street has a new name for its dotcom-bubble-bursting playbook: ‘The toothpaste rally’｜Fortune",
-   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOU3gwUXdCamREeDhvWVJ3WDZ6am5vUmk4NWhzc0VpWmdDaGtkWGE3dVB6LXN5ZjFucTVNbW5Fb3c0bjdRZ2Z2Z1p1ZU5IbUZQMEtoQ2RQSEtwQlJuRXlWLTBYdjhOdm5lY2Y2d191ckM3R1dBRDNza0U4NnlncG5vbXVTLTg4QkZGTWpTTno0RHJVUWladU40blhB?oc=5"
+   "d": "12-06",
+   "t": "In AI Tug of War, US Bond Investors Gain Ground｜Bloomberg",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPZ1VhbktYOHM4ZklOeFVNYmQ4RnltR2VWUl9GYlJyUXY3TGlrU2RKU0VycTRKRDhENWkxc21SZFVnMlZ4c2pXNDFnNnFLdnR6YVA0T0tTQjEtcWFoMVd2YW1xbDM2d3UyMGFaZTg1MWs4M3VURmZRX0NkR1l1VnppVUdWVndCazNTWUVIeGg1THNxVlNfYTREZVE1VUNQTmpDTjZXZzFFY1FIdVppZm9KSQ?oc=5"
   },
   {
    "d": "12-05",
@@ -2728,13 +2718,18 @@
   },
   {
    "d": "12-04",
-   "t": "Neoclouds, chip stocks plunge as WSJ reports OpenAI fourth-quarter revenue weakness｜CNBC",
-   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1FNTl0azRJWkpTSEtaN2RBVzhDRHpmcDdoRkNBb0NKcFc2TTZBTGFIOUlDVkYxdDNSdmo1cHozVDlPU0ktLU5tc3luYklTWFNSOVZGWDdEUkU0Ty1mVnd5eVVua0dhZS0tNW9kYlUxONIBdEFVX3lxTE9aUzhwMjhEM2xnbUhpdGV1UFVzN2g4enNvSWRnVkl1bTZDTndyNGFYcW5VS01MUktJdUlIYzNhUGd6Qjk3OC1pUFlneHczQWthVXd2d1Bic1gtOVVFR1RfZEVoUnJQRjZhMXBxSDFzS1JXS3I5?oc=5"
+   "t": "Why the Data Center Bond Drought Puts Bridge Loans in Focus｜The Information",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNUF9aVFFkdURjUm9wMXNOaFZXaTAyX1lhTndXU2RsNkZURTVuVXVDYl9jeUt5YnROdC1zN1ZoMi1TLUprcnM4S1pGa3FFbzBBVzU4M1BSOHJYYVJwQWNjRnNiNlRGTjB3aXZVLW9VeXdQTlJVZFJpa2NQNHJHdFQ3bEY0d2lnbmNlT05WTHotZUVhM1pLOHRaYzdWRi04aWZEckI4RDQzNGdvTF82bUFTTHBJZUxzdw?oc=5"
   },
   {
    "d": "12-04",
-   "t": "Anthropic secures Nasdaq 100 spot after volatile post-IPO ride｜Reuters",
-   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOMmI3T3k2QmFTdU0zRXl0dXRZUjhuYjNPdWRvYUw3RWRZZ2VEbEFsSDJCaDNWODNnYTlMeF9ia1FBdXlxUmd0eUUwS1ZwMFpBdGVpTEVTUXhfZjRvTzNoSGh6X3dzLW9wYnAzNDNyU0I4OWlpQmxVVktHMUJNbld3cS1mWWdGNmNfdkZTc0ZiSzFSbFBQUnJoc2FxMFNKQjhVRVBXNWJFRzNrRWc?oc=5"
+   "t": "Coatue Slashed Stock Bets to Come Out on Top After Tech Rout｜Bloomberg",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQenZsNzBza1FxbDNWMzBFanhVSEZucmZxWjlJYWhqcEI1Tml2RTFIc3I0emVUaGktbVJOM2FCM1FuU0wxbWNHMTM5WExjaFBKdGNFNG9hQTBBZVVkZlBCZmlLZlhmaXZBTEtCbWNHNF9BMmJZWnFMSDlRaHNPeWFQaGRHVzRtdkFjR0ZIRnlsOHMzbldQLVFKU2xMZ2NYWXpBU2c2N1VCZlVOUFgxeVBBUA?oc=5"
+  },
+  {
+   "d": "12-04",
+   "t": "NSA and Big Tech sound alarm over AI threat to encryption｜Reuters",
+   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQOGZzYmdnckFCalFGY2VzcTF6Wk1seEJPSWxXVUdPVHdYTUlJYjZmRWdCbnFiQ1BaWDBha09YUHlvVElVTWdQbU0wVzFrN3E4TzBZU3VwbXpQdlpoS0lJNi1DUFdtNVlYUUVnSWltZmVqam5pU2ljMUs2MWlaTTFmX1BYdloySkJmUUI3SFRGV0ZvTXBGNjdqVl9yY3l5QkdqN0pzNEowaDVxbTFtOHRKUDBYQTNwVmQtNUt4b2VHODE4SktjRy1FbVU0WS1RQQ?oc=5"
   },
   {
    "d": "12-04",
@@ -2748,8 +2743,18 @@
   },
   {
    "d": "12-04",
+   "t": "Anthropic secures Nasdaq 100 spot after volatile post-IPO ride｜Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOMmI3T3k2QmFTdU0zRXl0dXRZUjhuYjNPdWRvYUw3RWRZZ2VEbEFsSDJCaDNWODNnYTlMeF9ia1FBdXlxUmd0eUUwS1ZwMFpBdGVpTEVTUXhfZjRvTzNoSGh6X3dzLW9wYnAzNDNyU0I4OWlpQmxVVktHMUJNbld3cS1mWWdGNmNfdkZTc0ZiSzFSbFBQUnJoc2FxMFNKQjhVRVBXNWJFRzNrRWc?oc=5"
+  },
+  {
+   "d": "12-04",
    "t": "Anthropic to join Nasdaq-100 Index under fast-entry rules for newly listed companies｜CNBC",
    "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOQ0RKaHM4RlZRRG9tRDZEZDc5RkJGaUNGb0NrVl9BbGxaTVBCRkZuZnU1VWtLVnJGSXBvUHl0VUNLZWJ4MURsZ21HR2RQRnhvOHozRnJLalM4Wk5MWU5kUUEzcUs5SmYwdkNfOXpXOHRXNnlxUzBQR0NhRVZWTXZ5VlVqb2ZvcVNN0gGOAUFVX3lxTE1KWDlYc1RRZmtZUDV1SUxaX1ZEWG9lWnJyX2htVUk4dnJNVDJZbWpNUnd4b0NwWllzS19VVEJpZ19FVFV1M0ZBNXZDRnpyU1BSZFBjeHZ6bGd3TUgyZmZueEVZUnBFNU9Ba2pQS1Y2NWUtRGRVSWVVZ0dKOXNPOG4wYkNGMnpORDFIUGJkNEE?oc=5"
+  },
+  {
+   "d": "12-04",
+   "t": "Blue Owl Sells $400 Million CMBS on Amazon-Leased Data Center｜Bloomberg",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPWUZKXzBWT3FfRFhJVjlHREpQdk1ZQXZ3cTFrSDR4QUFSZmxraTJGcW1RUmhxX3JSVFIyN2QtaENOa2ljUmthT1hhcU1TazhxQVp3NXlfLUpIT2t4VU9Ub1ZJcHJxdUU4bGVqX0szS2l5SXlXajYtQ0t4ZDZXbklVNy1hVG9jZU5FSHdXZW5xWTZtOFlsak03TU5PV1F4SXVBMzJ6eDJIdkw2Smx1anRObA?oc=5"
   },
   {
    "d": "12-04",
@@ -2760,11 +2765,6 @@
    "d": "12-04",
    "t": "Anthropic hits record high as post-IPO slump fades｜Reuters",
    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNZ3BKSjRrQXVkWDNYd3N5YmRCVUYzOURTX3lob0V1TmxZY0NzZ3llV1lSNHhFbmF4eEpCakVoQklhZk9jUFN0a2gzMnlzUG1kTk1FOC01QThweXdYQ1M0aExsbUplNk5xbUR0MjlHRmp2WHdfZnd4cnprMHFYUGpBR3NiS3hUVnlXeVRQVTdFSVpKV0c0aGo1VVl3?oc=5"
-  },
-  {
-   "d": "12-03",
-   "t": "NSA and Big Tech sound alarm over AI threat to encryption｜Reuters",
-   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQOGZzYmdnckFCalFGY2VzcTF6Wk1seEJPSWxXVUdPVHdYTUlJYjZmRWdCbnFiQ1BaWDBha09YUHlvVElVTWdQbU0wVzFrN3E4TzBZU3VwbXpQdlpoS0lJNi1DUFdtNVlYUUVnSWltZmVqam5pU2ljMUs2MWlaTTFmX1BYdloySkJmUUI3SFRGV0ZvTXBGNjdqVl9yY3l5QkdqN0pzNEowaDVxbTFtOHRKUDBYQTNwVmQtNUt4b2VHODE4SktjRy1FbVU0WS1RQQ?oc=5"
   }
  ],
  "history": [
@@ -4645,7 +4645,7 @@
    "state": 1,
    "value": "已完成",
    "note": "Hartnett：大頂前的最後供給事件（每週人工覆核）",
-   "asof": "2026-12-05",
+   "asof": "2026-12-07",
    "prog": null
   },
   {

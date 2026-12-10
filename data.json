@@ -53,47 +53,47 @@
    "streak": {
     "AAII": 0,
     "TW 台積電權重": 0,
-    "px SOXX": 2,
-    "px SPY": 139,
-    "px NVDA": 139,
-    "px 2330": 139,
-    "calc GSY": 2,
-    "calc soxmom": 2,
-    "calc nvdape": 139,
-    "multpl CAPE": 17,
-    "slickcharts Mag7": 139,
-    "CBOE putcall": 139,
-    "FRED VIX": 139,
-    "CNN FearGreed": 131,
-    "calc senti": 139,
-    "FRED HY": 51,
-    "FRED CCC": 51,
-    "ORCL bond": 95,
-    "FRED IG": 51,
-    "FRED FEDFUNDS 磚塊": 51,
-    "FRED USINFO 磚塊": 51,
-    "EDGAR RPO": 139,
-    "Census BTOS": 12,
-    "EDGAR quarterly": 139,
-    "TW 月營收": 85,
-    "TW 官方PE": 85,
-    "calc TW 2330": 139,
-    "TW 電子指數": 139,
-    "TW 融資餘額": 139,
-    "TW 當沖比重": 85,
-    "TW 融資占市值": 37,
-    "TW 融資維持率": 77,
-    "TW 信用交易占比": 77,
-    "TW 海關出口": 10,
-    "FRED CPI": 51,
-    "FRED FEDFUNDS": 51,
-    "FRED DGS10": 51,
-    "FRED Sahm": 51,
-    "Google News": 54
+    "px SOXX": 3,
+    "px SPY": 140,
+    "px NVDA": 140,
+    "px 2330": 140,
+    "calc GSY": 3,
+    "calc soxmom": 3,
+    "calc nvdape": 140,
+    "multpl CAPE": 18,
+    "slickcharts Mag7": 140,
+    "CBOE putcall": 140,
+    "FRED VIX": 140,
+    "CNN FearGreed": 132,
+    "calc senti": 140,
+    "FRED HY": 52,
+    "FRED CCC": 52,
+    "ORCL bond": 96,
+    "FRED IG": 52,
+    "FRED FEDFUNDS 磚塊": 52,
+    "FRED USINFO 磚塊": 52,
+    "EDGAR RPO": 140,
+    "Census BTOS": 13,
+    "EDGAR quarterly": 140,
+    "TW 月營收": 86,
+    "TW 官方PE": 86,
+    "calc TW 2330": 140,
+    "TW 電子指數": 140,
+    "TW 融資餘額": 140,
+    "TW 當沖比重": 86,
+    "TW 融資占市值": 38,
+    "TW 融資維持率": 78,
+    "TW 信用交易占比": 78,
+    "TW 海關出口": 11,
+    "FRED CPI": 52,
+    "FRED FEDFUNDS": 52,
+    "FRED DGS10": 52,
+    "FRED Sahm": 52,
+    "Google News": 55
    },
    "failrun": {
-    "AAII": 33,
-    "TW 台積電權重": 33
+    "AAII": 34,
+    "TW 台積電權重": 34
    }
   }
  },
@@ -191,9 +191,9 @@
    "id": "mag7",
    "dim": "L1",
    "name": "Mag7 佔標普500市值比重",
-   "value": 31.77,
-   "disp": "31.8%",
-   "score": 65.9,
+   "value": 31.73,
+   "disp": "31.7%",
+   "score": 65.7,
    "zone": "yellow",
    "anchors": [
     [
@@ -852,7 +852,7 @@
   }
  ],
  "tw": {
-  "heat": 25.9,
+  "heat": 25.5,
   "items": [
    {
     "id": "tw_rev",
@@ -902,8 +902,8 @@
    {
     "id": "tsmc_200dma",
     "name": "台積電距 200 日均線",
-    "value": -6.4,
-    "disp": "-6.4%",
+    "value": -6.6,
+    "disp": "-6.6%",
     "score": 0.0,
     "note": "主升段乖離度。",
     "src": "2330.TW 價格序列（yfinance→Yahoo→Stooq 三層備援）",
@@ -914,9 +914,9 @@
    {
     "id": "tsmc_52w",
     "name": "台積電一年漲幅",
-    "value": 46.9,
-    "disp": "+46.9%",
-    "score": 29.6,
+    "value": 46.5,
+    "disp": "+46.5%",
+    "score": 29.2,
     "note": "GSY 式漲幅檢驗的台股版。",
     "src": "2330.TW 價格序列（yfinance→Yahoo→Stooq 三層備援）",
     "asof": "2026-12-10",
@@ -926,9 +926,9 @@
    {
     "id": "twii_pos",
     "name": "台積電 52 週區間位置",
-    "value": 60.0,
-    "disp": "60.0%",
-    "score": 13.2,
+    "value": 59.6,
+    "disp": "59.6%",
+    "score": 12.6,
     "note": "以台積電（佔大盤 44%+）取代加權指數作位置計。",
     "src": "2330.TW 價格序列（yfinance→Yahoo→Stooq 三層備援）",
     "asof": "2026-12-10",
@@ -938,12 +938,12 @@
    {
     "id": "elec_rel",
     "name": "電子類指數相對加權（20日）",
-    "value": 1.3,
-    "disp": "+1.3pp（20日）",
-    "score": 45.7,
+    "value": 0.6,
+    "disp": "+0.6pp（20日）",
+    "score": 39.6,
     "note": "電子 vs 大盤的相對動能（TWSE 官方指數，序列自動累積）。",
     "src": "TWSE 官方指數 MI_INDEX",
-    "asof": "2026-12-09",
+    "asof": "2026-12-10",
     "url": "https://openapi.twse.com.tw/v1/exchangeReport/MI_INDEX"
    },
    {
@@ -1026,7 +1026,7 @@
    }
   ],
   "subs": {
-   "動能": 22.1,
+   "動能": 20.4,
    "估值": 21.7,
    "籌碼": 58.2,
    "槓桿": 26.8,
@@ -1165,11 +1165,6 @@
    }
   },
   "idx_hist": [
-   {
-    "d": "2026-07-24",
-    "taiex": 43654.84,
-    "elec": 2773.03
-   },
    {
     "d": "2026-07-27",
     "taiex": 43634.19,
@@ -1614,6 +1609,11 @@
     "d": "2026-12-09",
     "taiex": 38633.29,
     "elec": 2396.48
+   },
+   {
+    "d": "2026-12-10",
+    "taiex": 38880.12,
+    "elec": 2406.24
    }
   ],
   "margin_hist": [
@@ -2726,6 +2726,16 @@
  "events": [
   {
    "d": "12-10",
+   "t": "Stock Futures Slide as AI Worries, Hawkish Fed Drag on Sentiment｜WSJ",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOUXpyanFmRjAyb3ZvZThRNlFnamdiQnRJbS1pNzVBUFN6Y1JKNlMtajVKOFFRT0NTWnlqbWliWjNnN0FQbUVSRkstbDR4T2hGWXc0YjFVdWFvMXVmM1RLQTdXMHR0SVd3UC04ejQ5UGJDZlIyY3VuV1BxcXhYNXBOcmR6OXB3bHM2eVNxblRVblJCd1BXdXR2TVk5ZlhXb05sa3F4czJaTmVwbGlMdGVMbkpsNDZncWQwZUU3Zw?oc=5"
+  },
+  {
+   "d": "12-10",
+   "t": "Former Supermicro sales director sues, alleging he was fired after flagging a China deal involving Nvidia chips｜CNBC",
+   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5zTkh6NUNuOHhrdERhOWQtczZScnRrOGx2Q2ZIcmhQWXREdTNmbV8wUDcwamNUQkotdUtaX210RlVvTXpLdTREME9RaVc0UEE5QnBkYU5XMFBYNGlobW1WTC0ycDU5MHVFZUJTRU9ZbE56VUI0OXZiVXhzZGQ1Z9IBgwFBVV95cUxNOWRfQTRILXVCb0xlSHBubkd5VFljTkhaN0dTbFZfTmN0YlBYYzMtUFVobnZZc2pzaUQ4eXNoMzhsWGRBT00yMEZNOElfWGJ1RTNVd05qX0cxVk1XWFMwU3NGZmp0OXQxSmljZXlrSG5tQm9uR04tY0ZpMGR6RGFjZGV1MA?oc=5"
+  },
+  {
+   "d": "12-10",
    "t": "Watch Women, Money & Power, SpaceX-Tesla Merger Nixed｜Bloomberg",
    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQVkE4NHhqQkNLcDd4eWlwa1I0N2xxWFY5WVJETHdHcjlQR01oU28zaDNjcVItRmhuWWIyOER5T0R2Mk9XcEdmZEZZNm96WjVwYWw3VHJHZEdDd0RXMDdpY3RjWDdqXzU3Y1h0T2h1dWhzYk01dUZVSFE3OXhnRlpMZDdIRzhHZzNmTGVRX2VhY2hiX1R6a2dQZzRfZGxaSzJMSEE?oc=5"
   },
@@ -2733,11 +2743,6 @@
    "d": "12-09",
    "t": "Why AI can crack unsolvable math problems, but life is ‘almost exactly the same’ as 5 years ago｜Fortune",
    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOalZ6bDR3RXROcTNBRVBkUEx3U3p5VUtrODlJVzhSOUY0aHozTjA4YVBwOVVmTHQxWEV5NVI3V19ldTBZNmlWaVZyVTdIWGx1SWV0VjV2X0d4djVSU3JZRjkya0pyZjJ3WkF3Y2VscnpHUWNNQmNXSWpDMFRqNVYxRHBVb05JUFQ1enpWejRLeVo?oc=5"
-  },
-  {
-   "d": "12-09",
-   "t": "OpenAI funds Axios Local expansion to 14 new markets｜Axios",
-   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNSlI1RnZtS0ZkSTRuUXhxZDVBaS03aDZiQ1FqelQ3c1ltMGdLeEZkckI2bHBnUDlGUVhsN3lrQ29nWER3ZjFkRjkzUlZKWURYSFVoWllSem5HSnY0MVlULTVySjg4ZEFWOWh4Tkp4SG51d29CbndvMHh2LTl5RFBJYWp3?oc=5"
   },
   {
    "d": "12-09",
@@ -2761,11 +2766,6 @@
   },
   {
    "d": "12-08",
-   "t": "AI Boom to Fuel $1.9 Trillion in Debt Through 2029, KBRA Says｜Bloomberg",
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOd0huTUpQcnhrVXY0M1Nsc3NGWV9JeDRLcjlFZk9jUGZEeUx1eC1DR1BiLUdxV2VtMlUydzJMYmRlZGM0dEpDa3RDYk9hWW4tX2RrcGFfa2I3ajc0QVh5RVUyZWNsbHQ1WFFRYlRfRHhvQVRfSFo4LVZUbHhFSWstcC1JLWpmbDZVZWlDM1lFYVVnRUtiT2VGeUpMeHRmTVI4cTFaci1ydU1ETTRWQ2Iw?oc=5"
-  },
-  {
-   "d": "12-08",
    "t": "EXCLUSIVE: Five US state leaders want to delay Anthropic's index entry, citing SpaceX volatility｜Reuters",
    "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQSWZxR3RkdlpkS1hITkMwRjN3WGtELS1VdllkbTlGRFZzaDBqOWp1dlBjMEJ2MHplYktZTktoOWNzWEhCeTlGbmhPTU5UWGJDSHdkalRUTFM4WWJFNk83NVp5WHdNb0V2a3oybHZCLW5nazhRTjVfT2lOUVlCbUt2dm1qaU1QQXNJVWdWTk5jb1hzS0RfZDAwSnFBQ0E1bmtVSjQxb0c3dFpDR1dPclNaMGJsSTYwNFJFcEczNzlFWVVUNThIamVzamJraE9qUQ?oc=5"
   },
@@ -2781,8 +2781,8 @@
   },
   {
    "d": "12-07",
-   "t": "Anthropic CEO says US should only pause AI development if China does too｜Reuters",
-   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNZ3hoMEpJd3FKQy1qTjBjU0ExaFd2VEdXU01rcy1Mb1JIekh5WGQxSE5leGRrblh4RTAwU0k0UU5tenRnM2lvV1ZSVGZMcW4wUmN4N3VMbGZYbnZaRmhKeGlQQXV0OVBZRXFDRlpBYk1JeHZrUDNwUHRXX3J6YlJTbzFSUnZMaUxTYnhlbU5oSmQydk9RX2MtYl9ZV0VFVUZXREZaZ0FhNWJVZlhjY3Axd3h6RTJ4YV9nUUowdA?oc=5"
+   "t": "Wall Street drops as AI growth worries mount, Tesla tumbles｜Reuters",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQSGpWN0Y1bUNFR3Y2RHEySTRFTy1JWEhVWmNXSTk2X1YtY2VXNmV5LWVMajJlNlFDQlFuQkU1Rkl1UmtEQW4zaGN0c2NDaVhHU3FfcXdhU01rSmxkQUd2ZG9xWmhhblAtWmV3c2xXczlmZ3hDQW42RWdlaW42SGVSQTRka0R6YlpQTlFKMklkV0RuM0JKMG51RHJZcXdYMGx0N3VfNFE1OUZRa3FxYkE?oc=5"
   }
  ],
  "history": [
@@ -4634,7 +4634,7 @@
     "L2": 84.0,
     "L3": 50.6
    },
-   "tw": 25.9,
+   "tw": 25.5,
    "quad": [
     49.4,
     65.3

@@ -360,6 +360,21 @@ ul.tight{padding-left:18px;font-size:13px} ul.tight li{margin:4px 0}
         <div class="chart" id="chartAdDcYoy"></div></div>
     </div>
 
+    <div class="secH">新人進場門檻</div>
+    <div class="card"><div class="sub">四個成分各自換成 z 分數（0＝2001–19 平均），再等權平均成「入門門檻指數」，越高代表新人越難進場：JOLTS 招募率（反轉）、首次求職失業占勞動力比、紐約聯準會新鮮人缺口（近期畢業生失業率與低就業率，各減全體）、20–24 歲減 25–54 歲勞參率（去 10 年趨勢、反轉）。「落差」是指數減失業率的 z 分數：失業率只量在職者這一半，落差量的是想進來的那一半。這組數字不能分辨 AI 與升息的影響，也不是衰退預警。</div></div>
+    <div class="grid2">
+      <div class="card"><h2>入門門檻指數與失業率<span class="mut" style="font-weight:400">　z 分數，2015 年起；紅線＝0；※＝暫估</span></h2>
+        <div class="chart" id="chartAdEntry"></div></div>
+      <div class="card"><h2>落差：指數減失業率<span class="mut" style="font-weight:400">　z 分數，2001 年起；紅線＝2001–19 最高</span></h2>
+        <div class="chart" id="chartAdWedge"></div></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h2>四個成分<span class="mut" style="font-weight:400">　z 分數，2022 年起，已換成「越高越難進場」的方向</span></h2>
+        <div class="chart" id="chartAdEntryComp"></div></div>
+      <div class="card"><h2>本期讀數</h2>
+        <div class="sub" id="adEntryNote"></div></div>
+    </div>
+
     <div class="secH">失業與職缺需求</div>
     <div class="grid2">
       <div class="card"><h2>失業率：整體、年輕族群與資訊業<span class="mut" style="font-weight:400">　%</span></h2>
@@ -367,7 +382,7 @@ ul.tight{padding-left:18px;font-size:13px} ul.tight li{margin:4px 0}
       <div class="card"><h2>AI 相關職缺占全部職缺比重<span class="mut" style="font-weight:400">　%，Indeed Hiring Lab（CC BY 4.0）</span></h2>
         <div class="chart" id="chartAdIndeed"></div></div>
     </div>
-    <div class="card"><div class="mut">來源：Census BTOS、Census 營建支出、Census M3、BEA、BLS CES／CPS（經 FRED）、Indeed Hiring Lab。高盛報告裡用自有模型或付費資料的圖（曝險分數、淨出口即時預測、法說會關鍵字、FactSet 等）沒有重製。</div></div>
+    <div class="card"><div class="mut">來源：Census BTOS、Census 營建支出、Census M3、BEA、BLS CES／CPS／JOLTS（經 FRED）、紐約聯準會、Indeed Hiring Lab。高盛報告裡用自有模型或付費資料的圖（曝險分數、淨出口即時預測、法說會關鍵字、FactSet 等）沒有重製。</div></div>
   </section>
 
   <!-- ============ TAB 4 框架評估 ============ -->
@@ -1099,7 +1114,7 @@ function hbarChart(hostId, rows, opts={}){
   const pend = ids => ids.forEach(id => { if ($(id)) $(id).innerHTML = '<div class="mut">待資料</div>'; });
   const ALL = ["chartAdNat","chartAdBeat","chartAdSector","chartAdSectorChg","chartAdSub","chartAdSubExp","chartAdSize",
                "chartAdHw","chartAdM3","chartAdAff","chartAdTech","chartAdDevNon","chartAdDevTech","chartAdDc","chartAdDcYoy",
-               "chartAdUnemp","chartAdIndeed"];
+               "chartAdUnemp","chartAdIndeed","chartAdEntry","chartAdWedge","chartAdEntryComp"];
   let A = null;
   try { const r = await fetch("adoption.json", {cache: "no-store"}); if (r.ok) A = await r.json(); } catch (e) {}
   if (!A) { pend(ALL); if ($("adMeta")) $("adMeta").textContent = "adoption.json 讀不到，本分頁暫無資料。"; return; }
@@ -1127,7 +1142,7 @@ function hbarChart(hostId, rows, opts={}){
   };
   const dLab = s => s.slice(2).replace(/-/g, "/");
 
-  const B = A.btos, I = A.invest, L = A.labor, D = A.demand, tiles = [];
+  const B = A.btos, I = A.invest, L = A.labor, D = A.demand, E = A.entry, tiles = [];
   if (B) {
     const n = B.national, cur = last(n.current), cs = n.current, chg = cs.length > 2 ? cur - cs[cs.length-3] : null;
     tiles.push(["企業 AI 採用率", fx(cur) + "%", `較上次更新 ${sgn(chg)}pp・資料至 ${B.asof}`]);
@@ -1165,6 +1180,25 @@ function hbarChart(hostId, rows, opts={}){
     line("chartAdDcYoy", L.dc_yoy.labels, L.dc_yoy.series, {unit:"%", ref:0, aria:"資料中心相關營建業就業年增率"});
     line("chartAdUnemp", L.unemp.labels, L.unemp.series, {unit:"%", aria:"失業率"});
   } else pend(["chartAdAff","chartAdTech","chartAdDevNon","chartAdDevTech","chartAdDc","chartAdDcYoy","chartAdUnemp"]);
+  if (E) {
+    /* 新人進場門檻（MAINTENANCE §6.31）：文字與方塊全部由 entry 段生成；暫估月份在 E.prov */
+    const lt = E.latest, bm = E.base_max, pv = new Set(E.prov || []);
+    tiles.push(["新人進場落差", sgn(lt.wedge, 2), `指數減失業率 z 分數・2001–19 最高 ${fx(bm.wedge, 2)}・資料至 ${E.asof}`]);
+    const from = (m0, keys) => { const i0 = Math.max(0, E.labels.findIndex(m => m >= m0));
+      return [E.labels.slice(i0), keys.map(k => E[k].slice(i0))]; };
+    const [l1, [ix, uz]] = from("2015-01", ["idx", "u_z"]);
+    line("chartAdEntry", l1, [{name:"入門門檻指數", data:ix}, {name:"失業率 z 分數", color:"var(--muted)", data:uz}],
+         {ref:0, refLabel:" ", lab:dLab, prov: pv.has(last(l1)), aria:"入門門檻指數與失業率 z 分數"});
+    line("chartAdWedge", E.labels, [{name:"落差", data:E.wedge}],
+         {ref:bm.wedge, refLabel:" ", lab:dLab, prov: pv.has(last(E.labels)), aria:"入門門檻指數減失業率 z 分數"});
+    line("chartAdEntryComp", E.comp.labels, E.comp.series, {ref:0, lab:dLab, aria:"入門門檻指數的四個成分"});
+    const ld = E.lead2008 || {};
+    $("adEntryNote").textContent = `最新確定月份 ${E.asof}：落差 ${sgn(lt.wedge, 2)}，上個月 ${sgn(lt.wedge_prev, 2)}` +
+      (lt.ref ? `，${lt.ref} 為 ${sgn(lt.wedge_ref, 2)}` : "") + `。2001–19 最高 ${fx(bm.wedge, 2)}（${bm.month}）。` +
+      (pv.size ? `暫估月份 ${[...pv].join("、")}：落後的成分沿用最近值。` : "") +
+      (ld.lag != null ? `2008 年衰退時指數在 ${ld.idx} 轉正，Sahm 規則在 ${ld.sahm} 觸發，相差 ${sgn(ld.lag, 0)} 個月（正值＝指數較晚）。` : "") +
+      "資料：FRED（JOLTS、CPS）、紐約聯準會〈The Labor Market for Recent College Graduates〉。";
+  } else { pend(["chartAdEntry","chartAdWedge","chartAdEntryComp"]); if ($("adEntryNote")) $("adEntryNote").textContent = ""; }
   if (D) {
     const us = D.series.find(s => s.name === "美國"), i12 = D.labels.length - 13;
     tiles.push(["美國 AI 職缺占比", fx(last(us.data)) + "%", i12 >= 0 ? `一年前 ${fx(us.data[i12])}%・${D.asof}` : D.asof]);

@@ -189,6 +189,7 @@ params     { nvda_eps, ngdp_nominal, megaipo_done }
 
 | 版本 | 日期 | 改了什麼 | 為什麼／事故經過 |
 |---|---|---|---|
+| **v2.5.1** | 2026-12-10 | **「AI 採用」分頁新增「新人進場門檻」**（不計分）：`adoption.json` 第五段 `entry`（`update_adoption.py` 的 `entry_block()`／`entry_calc()`，selftest 補 `interp_gaps`／`roll`／`zstat`）；`index.html` 加方塊一個、圖三張、讀數說明；`healthcheck.py` 的 `check_adoption()` 檢查段落加 `entry`；brief §「AI 採用」改五段 | `MAINTENANCE.md` §6.31 |
 | **v2.3.4** | 2026-11-30 | 文件與註解對齊（不動邏輯）：brief §3.2 取負號清單補 `margin_keeprate`／`short_ratio`、§3.3 拷貝份數、§9 台積電權重不再抄現值；本檔 §5.4 `backfill_margin_hist` 先走 `MI_MARGN_TREND`、§6 `tw` 改五組／15 項並補 `keeprate_hist`／`creditHistory`；`MAINTENANCE.md` §2 排程名與正本位置、§4 `idx_hist` 已可回補；README 台股 15 項；healthcheck／引擎註解的「brief §6」改指本檔；`index.html` 兩句過期敘述（已點亮的 HY／OpenAI IPO 仍寫成前瞻哨點、Ramp「面臨斷檔」） | 2026-11-30 維護漂移稽核 |
 | **v2.3.3** | 2026-11-30 | **`cape` 加價格推估備援**：`multpl_cape()` 失敗時以 `cape.base`（最後一筆 multpl 實測值）依 SPY 收盤等比例滾動，最多 45 天（`CAPE_ROLL_MAXDAYS`），`sub` 標「推估」；`healthcheck.py` 推估期間 WARN；`--selftest` 加 `cape_rollforward` 兩條；brief §4.1／§9、本檔 §5／§6 | `MAINTENANCE.md` §6.27 |
 | **v2.3.2** | 2026-11-11 | **一次性抓取失敗不再擋住每週覆核**＋文件對齊：① 引擎在 `meta.lastAutoRun` 加 `failrun`（連續失敗次數），`healthcheck.py` 對白名單外的新失敗改為分級——連續 1 次 WARN、≥2 次（`NEW_FAIL_HARD`）FAIL；② `tw_margin_trend()` 往回找最近一個有資料的日期（原本只送台北執行日）；③ `megaipo` 口徑由 OpenAI／SpaceX 改為 OpenAI／Anthropic，名稱改由引擎 `TRIG_NAME` 寫入（brief §3.5）；④ brief §8 補「FAIL 來自引擎端」的覆核分支；⑤ 文件漂移：brief 的五組子群、台積電權重、推播設定、`history` 欄位，`index.html` 一句寫死的 OpenAI ARR 敘述，本檔 §5.2／§5.4／§6，`MAINTENANCE.md` §5 兩條已結案待辦 | `MAINTENANCE.md` §6.26 |

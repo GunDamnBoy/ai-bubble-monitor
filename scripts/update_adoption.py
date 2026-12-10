@@ -7,6 +7,8 @@
   invest  AI 相關硬體投資（BEA 電腦設備＋Census 資料中心／電力／電子廠營建）、M3 出貨
   labor   BLS CES 受 AI 影響產業就業、科技業占比、資料中心相關營建就業；CPS 失業率
   demand  Indeed Hiring Lab AI 職缺占比（CC BY 4.0）
+  entry   新人進場門檻：JOLTS 招募率、首次求職失業、紐約聯準會新鮮人缺口、年輕勞參率缺口的合成指數，
+          及其與失業率的落差（MAINTENANCE §6.31）
 
 原則同引擎：任一段抓取失敗就保留上一版那一段、在 meta.fail 記名字，絕不編造。
 抓取、重試、xlsx 解析與 BTOS 期別換算直接用引擎的函式（import update_data），不另寫一套。
@@ -290,18 +292,128 @@ def demand_block():
             "series": [{"name": nm, "data": [r1(mean(acc.get((c, m), [])), 2) for m in labs]} for c, nm in INDEED.items()]}
 
 
+# ---------------- 新人進場門檻（MAINTENANCE §6.31） ----------------
+# 四個成分各自標準化（2001–2019 基準）後等權平均成「入門門檻指數」，越高＝新人越難進場；
+# 「落差」＝指數減失業率的 z 分數，量的是失業率看不到的那一半（在職者 vs 想進來的人）。
+ENTRY_FRED = ["JTSHIR", "LNS13023569", "CLF16OV", "LNS11300036", "LNS11300060", "UNRATE"]
+NYFED_CLM = "https://www.newyorkfed.org/medialibrary/research/interactives/data/college-labor-market/"
+E_BASE = ("2001-01", "2019-12")
+
+def interp_gaps(d, limit=2):
+    """{月: 值} 內部缺月做線性內插，每段最多補 limit 個月（同 pandas interpolate(limit=2)）。
+    只補首尾有值之間的洞；2025-10 停擺缺的那一個月靠這個補上。"""
+    if not d: return dict(d)
+    ks = sorted(d); out = dict(d); m = ks[0]
+    while m < ks[-1]:
+        n = ym_add(m, 1)
+        if n not in d:
+            j = n
+            while j not in d: j = ym_add(j, 1)
+            gap = []; k = n
+            while k != j: gap.append(k); k = ym_add(k, 1)
+            a, b, L = d[m], d[j], len(gap) + 1
+            for i, g in enumerate(gap[:limit], 1): out[g] = a + (b - a) * i / L
+            m = j
+        else: m = n
+    return out
+
+def roll(d, n, f=None):
+    """{月: 值} 的 n 個月滾動（窗內 n 個月全齊才算）；f 預設平均。"""
+    f = f or (lambda xs: sum(xs) / len(xs))
+    return {m: f([d[ym_add(m, -j)] for j in range(n)]) for m in d if all(ym_add(m, -j) in d for j in range(n))}
+
+def zstat(d, lo=E_BASE[0], hi=E_BASE[1]):
+    xs = [v for m, v in d.items() if lo <= m <= hi]
+    mu = sum(xs) / len(xs); sd = (sum((x - mu) ** 2 for x in xs) / (len(xs) - 1)) ** 0.5
+    return mu, sd
+
+def entry_calc(F, ny_u, ny_ue):
+    """F：{FRED 代碼: {月: 值}}；ny_u／ny_ue：紐約聯準會 {月: {欄名: 值}}。回傳 adoption.json 的 entry 段。"""
+    F = {k: interp_gaps(v) for k, v in F.items()}
+    end = max([max(v) for v in F.values()] + [max(ny_u), max(ny_ue)])
+    J, NE, CLF, Y, P, UR = (F[k] for k in ENTRY_FRED)
+    raw = {
+        "hires": {m: -v for m, v in roll(J, 3).items()},
+        "newent": roll({m: NE[m] / CLF[m] * 100 for m in NE if m in CLF}, 3),
+        "ugap": {m: r["Recent graduates"] - r["All workers"] for m, r in ny_u.items()},
+        "uegap": {m: r["Recent graduates"] - r["College graduates"] for m, r in ny_ue.items()},
+    }
+    gap = roll({m: Y[m] - P[m] for m in Y if m in P}, 3)
+    trend = roll(gap, 120)
+    raw["lfpgap"] = {m: -(gap[m] - trend[m]) for m in trend}
+    z = {}
+    for k, d in raw.items():
+        mu, sd = zstat(d); z[k] = {m: (v - mu) / sd for m, v in d.items()}
+    comp = {"hires": z["hires"], "newent": z["newent"], "lfpgap": z["lfpgap"],
+            "gradgap": {m: (z["ugap"][m] + z["uegap"][m]) / 2 for m in z["ugap"] if m in z["uegap"]}}
+    prov = set()
+    for k, d in comp.items():                       # 落後的成分沿用最近值，最多 2 個月，標成暫估
+        lm = max(d)
+        for i in (1, 2):
+            m = ym_add(lm, i)
+            if m <= end: d[m] = d[lm]; prov.add(m)
+    months = sorted(m for m in comp["hires"] if m >= E_BASE[0] and all(m in comp[k] for k in comp))
+    idx = {m: sum(comp[k][m] for k in comp) / 4 for m in months}
+    mu, sd = zstat({m: UR[m] for m in months})
+    uz = {m: (UR[m] - mu) / sd for m in months}
+    wedge = {m: idx[m] - uz[m] for m in months}
+    conf = [m for m in months if m not in prov]
+    bm = max((m for m in conf if m <= E_BASE[1]), key=lambda m: wedge[m])
+    u3 = roll(UR, 3); sahm = {m: u3[m] - v for m, v in roll(u3, 12, min).items()}
+    first = lambda ms, cond: next((m for m in ms if cond(m)), None)
+    w08 = [m for m in months if "2005-01" <= m <= "2009-12"]
+    lead = {"idx": first(w08, lambda m: idx[m] >= 0), "sahm": first(w08, lambda m: sahm.get(m, -9) >= 0.5)}
+    if lead["idx"] and lead["sahm"]:
+        a, b = (int(x[:4]) * 12 + int(x[5:]) for x in (lead["idx"], lead["sahm"])); lead["lag"] = a - b
+    last = conf[-1]
+    prev = conf[-2]
+    ref = "2022-11" if "2022-11" in wedge else None
+    show = [m for m in months if m >= "2022-01"]
+    return {
+        "asof": last, "prov": sorted(m for m in prov if m in idx),
+        "labels": months, "idx": [r1(idx[m], 3) for m in months], "u_z": [r1(uz[m], 3) for m in months],
+        "wedge": [r1(wedge[m], 3) for m in months],
+        "comp": {"labels": show, "series": [{"name": nm, "data": [r1(comp[k][m], 3) for m in show]}
+                 for k, nm in (("hires", "招募率（反轉）"), ("newent", "首次求職失業"),
+                               ("gradgap", "新鮮人缺口"), ("lfpgap", "年輕勞參率缺口（反轉）"))]},
+        "latest": {"month": last, "idx": r1(idx[last], 3), "u_z": r1(uz[last], 3), "wedge": r1(wedge[last], 3),
+                   "wedge_prev": r1(wedge[prev], 3), "wedge_ref": r1(wedge[ref], 3) if ref else None, "ref": ref},
+        "base_max": {"month": bm, "wedge": r1(wedge[bm], 3)},
+        "lead2008": lead,
+        "src": {k: max(F[k]) for k in ENTRY_FRED} | {"nyfed": max(ny_u)},
+    }
+
+def entry_block():
+    y0 = 1990
+    F = {}
+    for s in ENTRY_FRED:
+        F[s] = {ym(d): v for d, v in U.fred(s, days=(TODAY - dt.date(y0, 1, 1)).days)}
+        if min(F[s]) > "2001-01" or len(F[s]) < 200: raise RuntimeError(f"entry: FRED {s} 歷史不足")
+    def nyfed(name):
+        out = {}
+        for r in csv.DictReader(io.StringIO(U.http_get(NYFED_CLM + name).text)):
+            try:
+                mo, _, yy = r["Date"].split("/")
+                out[f"{yy}-{int(mo):02d}"] = {k: float(v) for k, v in r.items() if k not in ("Date", "NBER") and v}
+            except (ValueError, KeyError): continue
+        if len(out) < 300: raise RuntimeError(f"entry: 紐約聯準會 {name} 列數太少")
+        return out
+    return entry_calc(F, nyfed("college-labor-unemployment-data.csv"), nyfed("college-labor-underemployment-data.csv"))
+
+
 # ---------------- main ----------------
 def main():
     old = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
     out, ok, fail = {}, [], []
-    for name, fn in (("btos", btos_block), ("invest", invest_block), ("labor", labor_block), ("demand", demand_block)):
+    for name, fn in (("btos", btos_block), ("invest", invest_block), ("labor", labor_block), ("demand", demand_block),
+                     ("entry", entry_block)):
         try:
             out[name] = fn(); ok.append(name)
         except Exception as e:
             fail.append(name); print(f"[FAIL] {name}: {e}", flush=True)
             if name in old: out[name] = old[name]        # 沿用上一版，不編造
     if not ok:
-        print("[FAIL] 四段全部失敗，不寫檔"); return 1
+        print("[FAIL] 五段全部失敗，不寫檔"); return 1
     out["meta"] = {"built": str(TODAY), "ok": ok, "fail": fail,
                    "note": "展示用，不進任何分數（MAINTENANCE §6.30）。架構對照高盛〈AI Adoption Tracker〉，全部為公開資料。"}
     tmp = OUT.with_suffix(".json.tmp")
@@ -322,6 +434,15 @@ def selftest():
     assert "2024-11" not in r and "2024-12" in r                                              # 前 11 個月不足
     assert roll12({**s, **{"2025-10": 21.0}})["2026-06"] == mean([s.get(ym_add("2026-06", -j), 21.0) for j in range(12)])
     assert "2025-11" not in roll12({k: v for k, v in s.items() if k != "2025-09"})           # 缺 2 個月就不算
+    g = interp_gaps({"2025-09": 1.0, "2025-11": 3.0})                                        # 停擺缺 1 個月：補中點
+    assert g["2025-10"] == 2.0
+    g = interp_gaps({"2025-01": 0.0, "2025-05": 4.0})                                        # 缺 3 個月：只補前 2 個
+    assert g["2025-02"] == 1.0 and g["2025-03"] == 2.0 and "2025-04" not in g
+    r3 = roll({"2026-01": 1.0, "2026-02": 2.0, "2026-03": 6.0}, 3)
+    assert r3 == {"2026-03": 3.0}
+    assert roll({"2026-01": 5.0, "2026-02": 2.0}, 2, min) == {"2026-02": 2.0}
+    mu, sd = zstat({"2001-01": 1.0, "2001-02": 3.0, "2020-01": 99.0})                         # 基準期外的值不算
+    assert mu == 2.0 and abs(sd - 2 ** 0.5) < 1e-12
     print("selftest OK")
 
 

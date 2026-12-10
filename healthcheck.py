@@ -1264,7 +1264,7 @@ def check_adoption(repo):
     except Exception:
         warn(f"adoption.json 的 meta.built 解不出日期：{m.get('built')!r}")
         return
-    miss = [k for k in ("btos", "invest", "labor", "demand") if k not in a]
+    miss = [k for k in ("btos", "invest", "labor", "demand", "entry") if k not in a]
     if miss:
         warn(f"adoption.json 缺段落（分頁對應區塊顯示待資料）：{miss}")
     if m.get("fail"):

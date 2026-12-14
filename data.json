@@ -2,11 +2,11 @@
  "meta": {
   "version": 2,
   "built": "2026-12-14",
-  "builtTime": "2026-12-14（每週質化覆核）",
+  "builtTime": "2026-12-14（GitHub Actions 自動更新）",
   "nextUpdate": "每交易日自動更新（GitHub Actions）｜質化指標每週覆核｜v2 三層架構",
   "artifactId": "ai-bubble-monitor",
   "lastAutoRun": {
-   "date": "2026-12-12",
+   "date": "2026-12-14",
    "ok": [
     "px SOXX",
     "px SPY",
@@ -53,47 +53,47 @@
    "streak": {
     "AAII": 0,
     "TW 台積電權重": 0,
-    "px SOXX": 5,
-    "px SPY": 142,
-    "px NVDA": 142,
-    "px 2330": 142,
-    "calc GSY": 5,
-    "calc soxmom": 5,
-    "calc nvdape": 142,
-    "multpl CAPE": 20,
-    "slickcharts Mag7": 142,
-    "CBOE putcall": 142,
-    "FRED VIX": 142,
-    "CNN FearGreed": 134,
-    "calc senti": 142,
-    "FRED HY": 54,
-    "FRED CCC": 54,
-    "ORCL bond": 98,
-    "FRED IG": 54,
-    "FRED FEDFUNDS 磚塊": 54,
-    "FRED USINFO 磚塊": 54,
-    "EDGAR RPO": 142,
-    "Census BTOS": 15,
-    "EDGAR quarterly": 142,
-    "TW 月營收": 88,
-    "TW 官方PE": 88,
-    "calc TW 2330": 142,
-    "TW 電子指數": 142,
-    "TW 融資餘額": 142,
-    "TW 當沖比重": 88,
-    "TW 融資占市值": 40,
-    "TW 融資維持率": 80,
-    "TW 信用交易占比": 80,
-    "TW 海關出口": 13,
-    "FRED CPI": 54,
-    "FRED FEDFUNDS": 54,
-    "FRED DGS10": 54,
-    "FRED Sahm": 54,
-    "Google News": 57
+    "px SOXX": 6,
+    "px SPY": 143,
+    "px NVDA": 143,
+    "px 2330": 143,
+    "calc GSY": 6,
+    "calc soxmom": 6,
+    "calc nvdape": 143,
+    "multpl CAPE": 21,
+    "slickcharts Mag7": 143,
+    "CBOE putcall": 143,
+    "FRED VIX": 143,
+    "CNN FearGreed": 135,
+    "calc senti": 143,
+    "FRED HY": 55,
+    "FRED CCC": 55,
+    "ORCL bond": 99,
+    "FRED IG": 55,
+    "FRED FEDFUNDS 磚塊": 55,
+    "FRED USINFO 磚塊": 55,
+    "EDGAR RPO": 143,
+    "Census BTOS": 16,
+    "EDGAR quarterly": 143,
+    "TW 月營收": 89,
+    "TW 官方PE": 89,
+    "calc TW 2330": 143,
+    "TW 電子指數": 143,
+    "TW 融資餘額": 143,
+    "TW 當沖比重": 89,
+    "TW 融資占市值": 41,
+    "TW 融資維持率": 81,
+    "TW 信用交易占比": 81,
+    "TW 海關出口": 14,
+    "FRED CPI": 55,
+    "FRED FEDFUNDS": 55,
+    "FRED DGS10": 55,
+    "FRED Sahm": 55,
+    "Google News": 58
    },
    "failrun": {
-    "AAII": 36,
-    "TW 台積電權重": 36
+    "AAII": 37,
+    "TW 台積電權重": 37
    }
   }
  },
@@ -214,7 +214,7 @@
     ]
    ],
    "dir": "越高越熱",
-   "asof": "2026-12-12",
+   "asof": "2026-12-14",
    "fresh": "ok",
    "src": "SlickCharts",
    "url": "https://www.slickcharts.com/sp500",
@@ -411,7 +411,7 @@
    "zone": "yellow",
    "anchors": null,
    "dir": "合成規則（本次：CBOE 個股 Put/Call＋VIX＋CNN F&G）",
-   "asof": "2026-12-12",
+   "asof": "2026-12-14",
    "fresh": "ok",
    "src": "CBOE 個股 Put/Call / VIX / CNN F&G",
    "url": "https://www.cboe.com/us/options/market_statistics/",
@@ -580,7 +580,7 @@
     ]
    ],
    "dir": "越高越熱",
-   "asof": "2026-12-12",
+   "asof": "2026-12-14",
    "fresh": "ok",
    "src": "Public.com 債券報價",
    "url": "https://public.com/bonds/corporate/oracle-corp/orcl-4.375-05-15-2055-68389xbg9",
@@ -2667,7 +2667,7 @@
    },
    "orclbond": {
     "now": 8.65,
-    "asof": "2026-12-12"
+    "asof": "2026-12-14"
    }
   }
  },
@@ -2738,11 +2738,6 @@
  "events": [
   {
    "d": "12-12",
-   "t": "Nscale’s Anthropic data center stall exposes the weakest link in Nvidia’s AI financing empire｜Fortune",
-   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNYzMtb1ppV1BEUE9CZm5QOENjR2VOUW5zcjBFUGhVbEFLU2tWNFhJM2dPX2g1MElna18zRzhkcHd0MG80Y0ZzcDFBdzU5QWhaMWwwVFpZTjg2a0pkNk9PVFMtTE1rMllYamZZcllfRnNPMW8yVDFsaFlRSHhobEtvUGlEeXlqSWliYW9Pdk5ESXhUbmc?oc=5"
-  },
-  {
-   "d": "12-12",
    "t": "Dell shares slide as Nscale financing woes put AI data center project on hold｜Reuters",
    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPc1JfM3hOS240T1BkQTdwYjktWFRTMHNRcXl5RjJzODBFRkpfejNhWTBmaERvcEwyX08tNUpNaHo2bThPa3BxQnpUWE5WZHY3bWpjNm5Qa3cxa213UGMzb082SXJudkFROXdXOXpXTGpKVzByRDc5ME5yTHp1RmZKejVqNjlmVndxTnp2eFM3ekNCTlp6M19EWGJ0NjBWeHpJdEp0Y2l4TjF6NUF6UWRXaXMzcTFYRGc?oc=5"
   },
@@ -2768,11 +2763,6 @@
   },
   {
    "d": "12-11",
-   "t": "Nvidia’s Hugging Face Deal Is Looking Increasingly Awkward｜Bloomberg",
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNd19iZnNwTmxFbU5sUGZXdnBTZk4wNnhscml1X1VBekxTbmtwUnprVFdZWUJuUkktbWs0VWFzR2FmZHdqZVUyX1QwQldESWZvR0RWMlZPSEdnWXlQZ0Z2MTZjUmtib182RGF4aExsaVVXM09sMFVROXNEMVRMYkEtX0hCS25zeEVIQXNIeEhHTTJpYWdGMzBjUHlmb3BBalA3Tk1yTU1oREI3NGNnbzM1OHZB?oc=5"
-  },
-  {
-   "d": "12-11",
    "t": "Anthropic raises catastrophic AI risk assessment, CEO criticizes tech leaders｜Reuters",
    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQdzA2Q2pEX0ZhQVV6Q1hUenV2cDRUd3lmZXhxV0VkY2xMd2luZURqQS10RnhJYWFVUFY3NGtJX3llSVBLMkhTaHRLeDdieldWdjhQbUwyRU5iOXJZV3QxblJINzVIVnh3U3hCT2NhdkQwXzRPRTdGZmdlZmxyTjJ2Y3FJeUpwQm04ZFB1d19kdWFtY2taSXJHTmd3ajg0bUs4eTZ3dllfQjdQQjNWMzFyRzIwd2d5M2hH?oc=5"
   },
@@ -2783,13 +2773,23 @@
   },
   {
    "d": "12-11",
+   "t": "Data center financing risks are spreading beyond policy, says Janus Henderson's Seth Meyer｜CNBC",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOQnBWVTRuQnYzZlZHMFdTdUFOdEtOLU85elAwNms5X2hGQ25GX2xtNlNTRjY4ZUU3a1RHa3p4SF82dlJkbU1NMk5hT2VDTjVmUkdVZWtVZ2ZGb011N25xMGJlQ1otRkZEeEluVXU0UnVYcFdjalZGLUQ5Z0d1eFdqdmtwUUFxTnI4U2pQWnhHNGdWeURDczBkMENQeXFlM0Y4TjFzZ3BlUGQ2clNWYWJlT0M0a2pCQ1lJdDNuZDBsdkJKVGNWVm1lTkdlbw?oc=5"
+  },
+  {
+   "d": "12-11",
+   "t": "Watch Nvidia Slides as AI Data Center Financing Fears Spark Broad Market Selloff | Closing Bell｜Bloomberg",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNZmNiV0xBSXdPQ2VjVk9pQnNpdklQZVZSOE9MMHBDN3RsZ24ybGJjcFFSa1hUdWUyWlZlRjZhUGhvZTAzcl9QR1hSVWNtYkd4OFh2RFZlTnZ0WGoyckoyMEx2Ullvb0t0cERsbjNkc0t3UUNBX2RYSjFreTBYOHNQdzFWMmZaa1JheDlSQnhDQ0RBSzIydjVXaTFIOVpDSHVnZGtJ?oc=5"
+  },
+  {
+   "d": "12-11",
    "t": "Nscale’s Data-Center Pause Sparks AI Selloff｜WSJ",
    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNQ3pQZjExRk9ZRXV4RkNMMkp0ME1zYU1DWU9ZM1kzTFpZOFQxSXpiNFI0X3RyZGdEUnVubHdqM2JiTGFXMEJ4S3VnS0FrdzV2YW9kLWFBRFBYdnVaQllFSnNUTGtKUGs5emZYVVZiQWZlQmFSdEl0RU8wdnpOMWZwY0tXR0RCUkVEdE1jUFFaODM?oc=5"
   },
   {
-   "d": "12-10",
-   "t": "Stock Futures Slide as AI Worries, Hawkish Fed Drag on Sentiment｜WSJ",
-   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOUXpyanFmRjAyb3ZvZThRNlFnamdiQnRJbS1pNzVBUFN6Y1JKNlMtajVKOFFRT0NTWnlqbWliWjNnN0FQbUVSRkstbDR4T2hGWXc0YjFVdWFvMXVmM1RLQTdXMHR0SVd3UC04ejQ5UGJDZlIyY3VuV1BxcXhYNXBOcmR6OXB3bHM2eVNxblRVblJCd1BXdXR2TVk5ZlhXb05sa3F4czJaTmVwbGlMdGVMbkpsNDZncWQwZUU3Zw?oc=5"
+   "d": "12-11",
+   "t": "Nvidia-Backed Nscale Faces Fresh IPO Setback Over Data Center Financing｜Barron's",
+   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPVkpoNzVlQVBqRkJCN2xIUmpDVUpFRXV3ZWpralk2a0NZMWZPVW5aeXg4YjRhQzluYW9YN1VOWjFhOXkxR042T3RCcGlyUUhrUHpIUVF1MUh4eWVhRlNzUjNtMEhOTmduaXJXYUtjSTlDdm4tSkk2dldLZkR6R0VVRHdiQTZOTFZiRzNtRFZmbXpPU25oOUE?oc=5"
   },
   {
    "d": "12-10",
@@ -4745,10 +4745,10 @@
    "id": "policy_gap",
    "name": "政策利率 ≥ 名目GDP成長",
    "state": 0,
-   "value": "FF 3.88% vs 名目GDP≈6.0%",
+   "value": "FF 3.88% vs 名目GDP≈6.6%",
    "note": "UBS：貨幣條件由順風轉逆風",
    "asof": "2026-11-01",
-   "prog": 65
+   "prog": 59
   },
   {
    "id": "y10_5",
@@ -4765,7 +4765,7 @@
    "state": 1,
    "value": "已完成",
    "note": "Hartnett：大頂前的最後供給事件（每週人工覆核）",
-   "asof": "2026-12-12",
+   "asof": "2026-12-14",
    "prog": null
   },
   {

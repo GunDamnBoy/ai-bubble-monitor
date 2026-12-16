@@ -54,10 +54,14 @@ h3{font-size:15px;font-weight:800}
 .btn{background:var(--surface-1);border:1px solid var(--border);border-radius:8px;color:var(--ink-2);
   padding:5px 12px;font-size:12.5px;cursor:pointer;font-family:inherit}
 .btn:hover{color:var(--ink-1)}
+#themeBtn{white-space:nowrap;flex:none}   /* 「◐ 自動」不斷行 */
 /* tabs */
 .tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin:16px 0 0}
 .tabs::-webkit-scrollbar{display:none}
-.tab{border:0;border-bottom:4px solid transparent;background:transparent;color:#0b0b0b;padding:10px 14px 8px;min-height:46px;
+/* 分頁按鈕不壓縮（flex:none）：窄螢幕改為橫向滑動，不再互相重疊（2026-12-16 修，原本 390px 下六顆擠進 358px）。
+   .more 由 JS 判斷：右邊還有分頁時淡出邊緣，提示可以滑。 */
+.tabs.more{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent)}
+.tab{flex:none;border:0;border-bottom:4px solid transparent;background:transparent;color:#0b0b0b;padding:10px 14px 8px;min-height:46px;
   font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap;opacity:.75}
 .tab:hover{opacity:1}
 .tab.on{border-bottom-color:#0b0b0b;opacity:1;font-weight:900}
@@ -510,6 +514,14 @@ document.querySelectorAll(".tab").forEach(b => b.onclick = () => {
   document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x===b));
   document.querySelectorAll(".pane").forEach(p => p.classList.toggle("on", p.id===b.dataset.t));
 });
+/* 分頁列可橫向滑動：右邊還有分頁就加 .more（淡出提示）；點了哪個分頁就把它捲進可視範圍。 */
+(() => {
+  const t = $("tabs");
+  const hint = () => t.classList.toggle("more", t.scrollLeft + t.clientWidth < t.scrollWidth - 2);
+  t.addEventListener("scroll", hint, {passive:true}); addEventListener("resize", hint); hint();
+  t.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () =>
+    b.scrollIntoView({block:"nearest", inline:"nearest", behavior:"smooth"})));
+})();
 
 /* ---------- chips / meters ---------- */
 function chip(zone, extra){ return `<span class="chip"><span class="dot" style="background:${ZC[zone]}"></span>${ZL[zone]}${extra?"　"+esc(extra):""}</span>`; }

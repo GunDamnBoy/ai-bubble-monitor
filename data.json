@@ -1,12 +1,12 @@
 {
  "meta": {
   "version": 2,
-  "built": "2026-12-17",
-  "builtTime": "2026-12-17（GitHub Actions 自動更新）",
+  "built": "2026-12-18",
+  "builtTime": "2026-12-18（GitHub Actions 自動更新）",
   "nextUpdate": "每交易日自動更新（GitHub Actions）｜質化指標每週覆核｜v2 三層架構",
   "artifactId": "ai-bubble-monitor",
   "lastAutoRun": {
-   "date": "2026-12-17",
+   "date": "2026-12-18",
    "ok": [
     "px SOXX",
     "px SPY",
@@ -53,55 +53,55 @@
    "streak": {
     "AAII": 0,
     "TW 台積電權重": 0,
-    "px SOXX": 10,
-    "px SPY": 147,
-    "px NVDA": 147,
-    "px 2330": 147,
-    "calc GSY": 10,
-    "calc soxmom": 10,
-    "calc nvdape": 147,
-    "multpl CAPE": 25,
-    "slickcharts Mag7": 147,
-    "CBOE putcall": 147,
-    "FRED VIX": 147,
-    "CNN FearGreed": 139,
-    "calc senti": 147,
-    "FRED HY": 59,
-    "FRED CCC": 59,
-    "ORCL bond": 103,
-    "FRED IG": 59,
-    "FRED FEDFUNDS 磚塊": 59,
-    "FRED USINFO 磚塊": 59,
-    "EDGAR RPO": 147,
-    "Census BTOS": 20,
-    "EDGAR quarterly": 147,
-    "TW 月營收": 93,
-    "TW 官方PE": 93,
-    "calc TW 2330": 147,
-    "TW 電子指數": 147,
-    "TW 融資餘額": 147,
-    "TW 當沖比重": 93,
-    "TW 融資占市值": 45,
-    "TW 融資維持率": 85,
-    "TW 信用交易占比": 85,
-    "TW 海關出口": 18,
-    "FRED CPI": 59,
-    "FRED FEDFUNDS": 59,
-    "FRED DGS10": 59,
-    "FRED Sahm": 59,
-    "Google News": 62
+    "px SOXX": 11,
+    "px SPY": 148,
+    "px NVDA": 148,
+    "px 2330": 148,
+    "calc GSY": 11,
+    "calc soxmom": 11,
+    "calc nvdape": 148,
+    "multpl CAPE": 26,
+    "slickcharts Mag7": 148,
+    "CBOE putcall": 148,
+    "FRED VIX": 148,
+    "CNN FearGreed": 140,
+    "calc senti": 148,
+    "FRED HY": 60,
+    "FRED CCC": 60,
+    "ORCL bond": 104,
+    "FRED IG": 60,
+    "FRED FEDFUNDS 磚塊": 60,
+    "FRED USINFO 磚塊": 60,
+    "EDGAR RPO": 148,
+    "Census BTOS": 21,
+    "EDGAR quarterly": 148,
+    "TW 月營收": 94,
+    "TW 官方PE": 94,
+    "calc TW 2330": 148,
+    "TW 電子指數": 148,
+    "TW 融資餘額": 148,
+    "TW 當沖比重": 94,
+    "TW 融資占市值": 46,
+    "TW 融資維持率": 86,
+    "TW 信用交易占比": 86,
+    "TW 海關出口": 19,
+    "FRED CPI": 60,
+    "FRED FEDFUNDS": 60,
+    "FRED DGS10": 60,
+    "FRED Sahm": 60,
+    "Google News": 63
    },
    "failrun": {
-    "AAII": 41,
-    "TW 台積電權重": 41
+    "AAII": 42,
+    "TW 台積電權重": 42
    }
   }
  },
- "composite": 62.2,
+ "composite": 62.3,
  "dims": {
-  "L1": 48.5,
-  "L2": 85.3,
-  "L3": 51.3
+  "L1": 48.8,
+  "L2": 85.5,
+  "L3": 51.1
  },
  "dimMeta": {
   "L1": {
@@ -191,9 +191,9 @@
    "id": "mag7",
    "dim": "L1",
    "name": "Mag7 佔標普500市值比重",
-   "value": 31.41,
-   "disp": "31.4%",
-   "score": 64.1,
+   "value": 31.78,
+   "disp": "31.8%",
+   "score": 65.9,
    "zone": "yellow",
    "anchors": [
     [
@@ -214,7 +214,7 @@
     ]
    ],
    "dir": "越高越熱",
-   "asof": "2026-12-17",
+   "asof": "2026-12-18",
    "fresh": "ok",
    "src": "SlickCharts",
    "url": "https://www.slickcharts.com/sp500",
@@ -405,13 +405,13 @@
    "id": "senti",
    "dim": "L1",
    "name": "情緒與投機溫度（合成）",
-   "value": 38.3,
-   "disp": "個股P/C 0.66｜VIX 25.4｜F&G 23",
-   "score": 38.3,
+   "value": 39.6,
+   "disp": "個股P/C 0.69｜VIX 23.8｜F&G 32",
+   "score": 39.6,
    "zone": "yellow",
    "anchors": null,
    "dir": "合成規則（本次：CBOE 個股 Put/Call＋VIX＋CNN F&G）",
-   "asof": "2026-12-17",
+   "asof": "2026-12-18",
    "fresh": "ok",
    "src": "CBOE 個股 Put/Call / VIX / CNN F&G",
    "url": "https://www.cboe.com/us/options/market_statistics/",
@@ -475,9 +475,9 @@
    "id": "hyoas",
    "dim": "L2",
    "name": "高收益債利差（3個月變化）",
-   "value": 3.91,
-   "disp": "3.91%（3個月 +115bp）",
-   "score": 87.5,
+   "value": 3.89,
+   "disp": "3.89%（3個月 +119bp）",
+   "score": 88.9,
    "zone": "red",
    "anchors": [
     [
@@ -502,7 +502,7 @@
     ]
    ],
    "dir": "走闊越多越熱",
-   "asof": "2026-12-15",
+   "asof": "2026-12-16",
    "fresh": "ok",
    "src": "FRED (ICE BofA)",
    "url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2",
@@ -515,7 +515,7 @@
    "dim": "L2",
    "name": "CCC 級利差（最弱信用層）",
    "value": 13.7,
-   "disp": "13.70%（3個月 +285bp）",
+   "disp": "13.70%（3個月 +294bp）",
    "score": 94.2,
    "zone": "red",
    "anchors": [
@@ -541,7 +541,7 @@
     ]
    ],
    "dir": "越高越熱",
-   "asof": "2026-12-15",
+   "asof": "2026-12-16",
    "fresh": "ok",
    "src": "FRED BAMLH0A3HYC",
    "url": "https://fred.stlouisfed.org/series/BAMLH0A3HYC",
@@ -553,9 +553,9 @@
    "id": "orclbond",
    "dim": "L2",
    "name": "Oracle 2055 長債殖利率",
-   "value": 8.77,
-   "disp": "8.77%",
-   "score": 87.7,
+   "value": 8.72,
+   "disp": "8.72%",
+   "score": 87.2,
    "zone": "red",
    "anchors": [
     [
@@ -580,7 +580,7 @@
     ]
    ],
    "dir": "越高越熱",
-   "asof": "2026-12-17",
+   "asof": "2026-12-18",
    "fresh": "ok",
    "src": "Public.com 債券報價",
    "url": "https://public.com/bonds/corporate/oracle-corp/orcl-4.375-05-15-2055-68389xbg9",
@@ -764,9 +764,9 @@
    "id": "adopt_pace",
    "dim": "L3",
    "name": "美國企業 AI 採用擴散速度（採用率半年變化）",
-   "value": 4.0,
-   "disp": "+4.0pp（採用率 24.6%）",
-   "score": 35.0,
+   "value": 4.1,
+   "disp": "+4.1pp（採用率 24.7%）",
+   "score": 34.0,
    "zone": "yellow",
    "anchors": [
     [
@@ -791,13 +791,13 @@
     ]
    ],
    "dir": "擴散越快支撐越強（反證維度）",
-   "asof": "2026-11-15",
+   "asof": "2026-11-29",
    "fresh": "ok",
    "src": "Census BTOS（Business Trends and Outlook Survey）",
    "url": "https://www.census.gov/hfp/btos/data_downloads",
    "note": "過去兩週有使用 AI 的美國企業比率，最新一期減 13 期前（約半年）。L3 唯一的需求端指標：capex 擴張而使用不擴散，是 2000 年型態的組合。錨點為專家判斷（新題目自 2025-12 起，未回測）。",
    "qual": false,
-   "sub": "BTOS 202624 期 24.6%，13 期前 20.6%"
+   "sub": "BTOS 202625 期 24.7%，13 期前 20.6%"
   },
   {
    "id": "cloudrev",
@@ -852,7 +852,7 @@
   }
  ],
  "tw": {
-  "heat": 24.9,
+  "heat": 25.1,
   "items": [
    {
     "id": "tw_rev",
@@ -880,93 +880,93 @@
    {
     "id": "tsmc_pe",
     "name": "台積電本益比（TWSE 官方）",
-    "value": 20.56,
-    "disp": "20.6×（官方）",
-    "score": 26.2,
+    "value": 21.27,
+    "disp": "21.3×（官方）",
+    "score": 29.6,
     "note": "改用證交所官方 BWIBBU 日更本益比，不再自算（股價÷EPS 會跟官方口徑打架）。錨點見 AGENT_BRIEF §4.6。",
     "src": "TWSE 官方本益比（BWIBBU）",
-    "asof": "2026-12-16",
+    "asof": "2026-12-17",
     "url": "https://openapi.twse.com.tw/v1/exchangeReport/BWIBBU_ALL"
    },
    {
     "id": "odm_pe",
     "name": "AI 伺服器供應鏈本益比（官方）",
-    "value": 11.6,
-    "disp": "平均 11.6×（官方）",
-    "score": 10.7,
+    "value": 11.9,
+    "disp": "平均 11.9×（官方）",
+    "score": 12.5,
     "note": "鴻海/廣達/緯創/緯穎官方 PE 平均。",
     "src": "TWSE 官方本益比（BWIBBU）",
-    "asof": "2026-12-16",
+    "asof": "2026-12-17",
     "url": "https://openapi.twse.com.tw/v1/exchangeReport/BWIBBU_ALL"
    },
    {
     "id": "tsmc_200dma",
     "name": "台積電距 200 日均線",
-    "value": -7.5,
-    "disp": "-7.5%",
+    "value": -5.1,
+    "disp": "-5.1%",
     "score": 0.0,
     "note": "主升段乖離度。",
     "src": "2330.TW 價格序列（yfinance→Yahoo→Stooq 三層備援）",
-    "asof": "2026-12-17",
+    "asof": "2026-12-18",
     "url": "https://finance.yahoo.com/quote/2330.TW/",
     "sub": "本次價格來源：yfinance"
    },
    {
     "id": "tsmc_52w",
     "name": "台積電一年漲幅",
-    "value": 44.1,
-    "disp": "+44.1%",
-    "score": 26.6,
+    "value": 48.4,
+    "disp": "+48.4%",
+    "score": 31.3,
     "note": "GSY 式漲幅檢驗的台股版。",
     "src": "2330.TW 價格序列（yfinance→Yahoo→Stooq 三層備援）",
-    "asof": "2026-12-17",
+    "asof": "2026-12-18",
     "url": "https://finance.yahoo.com/quote/2330.TW/",
     "sub": "本次價格來源：yfinance"
    },
    {
     "id": "twii_pos",
     "name": "台積電 52 週區間位置",
-    "value": 57.1,
-    "disp": "57.1%",
-    "score": 9.4,
+    "value": 61.9,
+    "disp": "61.9%",
+    "score": 15.7,
     "note": "以台積電（佔大盤 44%+）取代加權指數作位置計。",
     "src": "2330.TW 價格序列（yfinance→Yahoo→Stooq 三層備援）",
-    "asof": "2026-12-17",
+    "asof": "2026-12-18",
     "url": "https://finance.yahoo.com/quote/2330.TW/",
     "sub": "本次價格來源：yfinance"
    },
    {
     "id": "elec_rel",
     "name": "電子類指數相對加權（20日）",
-    "value": 0.5,
-    "disp": "+0.5pp（20日）",
-    "score": 38.8,
+    "value": 0.8,
+    "disp": "+0.8pp（20日）",
+    "score": 41.4,
     "note": "電子 vs 大盤的相對動能（TWSE 官方指數，序列自動累積）。",
     "src": "TWSE 官方指數 MI_INDEX",
-    "asof": "2026-12-16",
+    "asof": "2026-12-17",
     "url": "https://openapi.twse.com.tw/v1/exchangeReport/MI_INDEX"
    },
    {
     "id": "tw_margin",
     "name": "融資餘額（20日變化）",
-    "value": 419.6,
-    "disp": "420 十億元（20日 -17.5%）",
+    "value": 424.5,
+    "disp": "424 十億元（20日 -16.4%）",
     "score": 10.0,
     "note": "散戶槓桿溫度計（TWSE 信用交易統計，日頻）。",
     "src": "TWSE 信用交易統計 MI_MARGN",
-    "asof": "2026-12-16",
+    "asof": "2026-12-17",
     "url": "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN"
    },
    {
     "id": "tw_daytrade",
     "name": "當沖占市場比重",
-    "value": 48.45,
-    "disp": "48.5%（買進金額占比）",
-    "score": 86.0,
+    "value": 45.81,
+    "disp": "45.8%（買進金額占比）",
+    "score": 78.2,
     "note": "當日沖銷買進金額占市場成交比重。量的是當日投機周轉強度，與融資餘額的「借錢做多存量」是不同面向。越高越熱。",
     "src": "TWSE 當日沖銷交易統計 TWTB4U",
     "url": "https://www.twse.com.tw/rwd/zh/dayTrading/TWTB4U",
-    "asof": "2026-12-16"
+    "asof": "2026-12-17"
    },
    {
     "id": "tsmc_weight",
@@ -982,25 +982,25 @@
    {
     "id": "margin_mktcap",
     "name": "融資餘額占市值比重",
-    "value": 0.347,
-    "disp": "0.35%（對照 2000 年 2.31%）",
-    "score": 13.0,
+    "value": 0.338,
+    "disp": "0.34%（對照 2000 年 2.31%）",
+    "score": 10.6,
     "note": "槓桿水位儀：融資餘額除以集中市場總市值，是跨年可比的散戶槓桿水位。錨點刻意用 2018 年以來的區間（0.36–0.54%）而不是 2000 年以來的全區間——該比重自 2000 年的 2.31% 單向衰減至 2025 年的 0.36%，是法人化、ETF 化與借券取代融券的結構性變化，不是泡沫程度降了六倍；拿全區間當尺，今天會永遠打個位數。與當沖占比同一類：錨點會漂，要定期回頭校準。",
     "src": "TWSE 臺股儀表板 MI_MARGN_TREND",
-    "asof": "2026-12-16",
+    "asof": "2026-12-17",
     "url": "https://www.twse.com.tw/dashboard/zh/credit/margin.html"
    },
    {
     "id": "margin_keeprate",
     "name": "整體融資維持率",
-    "value": 165.0,
-    "disp": "165.0%（追繳 14 戶・處分 15 戶）",
-    "score": 61.6,
+    "value": 172.79,
+    "disp": "172.8%（追繳 6 戶・處分 8 戶）",
+    "score": 50.1,
     "note": "去槓桿金絲雀：維持率越低，融資部位離強制回補越近，故取負後計分。錨點取制度常數而非統計分位數——130% 是法定追繳線、166% 是市場慣用警戒水準；來源 BFIJ3U 只保留約一個月，沒有足夠樣本算分位數，用制度線比用 12 天樣本估出來的分位數誠實。這是本監控唯一直接量到台股強制賣壓的一項。",
     "src": "TWSE 整體信用交易 BFIJ3U",
-    "asof": "2026-12-16",
+    "asof": "2026-12-17",
     "url": "https://www.twse.com.tw/dashboard/zh/credit/margin.html",
-    "sub": "低於維持率 251 戶；130% 為追繳線"
+    "sub": "低於維持率 134 戶；130% 為追繳線"
    },
    {
     "id": "credit_turnover",
@@ -1016,20 +1016,20 @@
    {
     "id": "short_ratio",
     "name": "券資比（融券／融資張數）",
-    "value": 1.99,
-    "disp": "1.99%（融券張數／融資張數）",
-    "score": 81.0,
+    "value": 2.19,
+    "disp": "2.19%（融券張數／融資張數）",
+    "score": 76.9,
     "note": "反向情緒項：沒人放空代表一面倒看多，故取負後計分。⚠ 錨點待校準——MI_MARGN_TREND 與 BFIJ3U 都只給得出 60 個交易日，沒有長序列可算分位數，目前這組是依台股券資比長期落在 1–8% 的認知訂的，是本表信心最低的一根，累積滿一年序列後應重訂。",
     "src": "TWSE 臺股儀表板 MI_MARGN_TREND",
-    "asof": "2026-12-16",
+    "asof": "2026-12-17",
     "url": "https://www.twse.com.tw/dashboard/zh/credit/margin.html"
    }
   ],
   "subs": {
-   "動能": 18.7,
-   "估值": 18.4,
-   "籌碼": 59.0,
-   "槓桿": 30.5,
+   "動能": 22.1,
+   "估值": 21.1,
+   "籌碼": 55.0,
+   "槓桿": 25.8,
    "基本面": 10.8
   },
   "subWeights": {
@@ -1124,52 +1124,47 @@
   "revMonth": "2026-11",
   "officialPE": {
    "2330": {
-    "pe": 20.56,
-    "pb": 7.49
+    "pe": 21.27,
+    "pb": 7.75
    },
    "2317": {
-    "pe": 12.83,
-    "pb": 1.51
+    "pe": 13.07,
+    "pb": 1.54
    },
    "2382": {
-    "pe": 10.77,
-    "pb": 3.14
+    "pe": 11.04,
+    "pb": 3.22
    },
    "3231": {
-    "pe": 9.61,
-    "pb": 1.84
+    "pe": 9.68,
+    "pb": 1.85
    },
    "6669": {
-    "pe": 13.28,
-    "pb": 4.68
+    "pe": 13.81,
+    "pb": 4.86
    },
    "3017": {
-    "pe": 26.09,
-    "pb": 13.84
+    "pe": 28.52,
+    "pb": 15.13
    },
    "2308": {
-    "pe": 29.16,
-    "pb": 7.93
+    "pe": 31.08,
+    "pb": 8.45
    },
    "3661": {
-    "pe": 49.76,
-    "pb": 6.09
+    "pe": 49.59,
+    "pb": 6.07
    },
    "3443": {
-    "pe": 133.43,
-    "pb": 56.27
+    "pe": 139.29,
+    "pb": 58.74
    },
    "2345": {
-    "pe": 23.27,
-    "pb": 11.59
+    "pe": 25.05,
+    "pb": 12.47
    }
   },
   "idx_hist": [
-   {
-    "d": "2026-07-30",
-    "taiex": 39933.3,
-    "elec": 2505.48
-   },
    {
     "d": "2026-07-31",
     "taiex": 43119.75,
@@ -1614,13 +1609,14 @@
     "d": "2026-12-16",
     "taiex": 36866.52,
     "elec": 2289.16
+   },
+   {
+    "d": "2026-12-17",
+    "taiex": 38267.23,
+    "elec": 2381.2
    }
   ],
   "margin_hist": [
-   {
-    "d": "2026-08-05",
-    "bal": 523.5
-   },
    {
     "d": "2026-08-06",
     "bal": 532.8
@@ -1976,6 +1972,10 @@
    {
     "d": "2026-12-16",
     "bal": 419.6
+   },
+   {
+    "d": "2026-12-17",
+    "bal": 424.5
    }
   ],
   "keeprate_hist": [
@@ -2308,6 +2308,12 @@
     "k": 165.0,
     "call": 14,
     "exe": 15
+   },
+   {
+    "d": "2026-12-17",
+    "k": 172.79,
+    "call": 6,
+    "exe": 8
    }
   ],
   "creditHistory": [
@@ -2643,24 +2649,24 @@
   },
   "spreads": {
    "hy": {
-    "now": 3.91,
-    "m3": 2.76,
-    "y1": 2.91,
-    "asof": "2026-12-15"
+    "now": 3.89,
+    "m3": 2.7,
+    "y1": 2.98,
+    "asof": "2026-12-16"
    },
    "ig": {
     "now": 1.03,
-    "m3": 0.8,
-    "asof": "2026-12-15"
+    "m3": 0.78,
+    "asof": "2026-12-16"
    },
    "us10y": {
-    "now": 4.84,
-    "m3": 5.0,
-    "asof": "2026-12-15"
+    "now": 4.9,
+    "m3": 5.01,
+    "asof": "2026-12-16"
    },
    "vix": {
-    "now": 25.4,
-    "asof": "2026-12-15"
+    "now": 23.77,
+    "asof": "2026-12-16"
    },
    "fedfunds": {
     "now": 3.88,
@@ -2674,12 +2680,12 @@
    },
    "ccc": {
     "now": 13.7,
-    "m3": 10.85,
-    "asof": "2026-12-15"
+    "m3": 10.76,
+    "asof": "2026-12-16"
    },
    "orclbond": {
-    "now": 8.77,
-    "asof": "2026-12-17"
+    "now": 8.72,
+    "asof": "2026-12-18"
    }
   }
  },
@@ -2749,64 +2755,64 @@
  },
  "events": [
   {
-   "d": "12-17",
-   "t": "Anthropic’s Rally and OpenAI’s IPO Timing｜The Information",
-   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOcU1ZQ1Z6Vi04cGhCQ0JFa2tBdnNMVnhxdnZrYi1nSGg1a2diMEg5dk9HSURzcS1zUTM4dnpZQkNVcE9Xd0IyYWk5bGU3RExaTVVkaEM2NFVxNGJsNHdXUExYWHpqd21kYWpmUjJCRjhGSGVnQXdEd2wyanNWM194U3N1UVJfQkdlbEFrRWpwSWR5YndSd2c?oc=5"
+   "d": "12-18",
+   "t": "Micron Outlook Underwhelms Investors After AI-Fueled Stock Rally｜Bloomberg",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPbTVGSXNERTVZNDJTRnk1S2o1bnlBQWNUYWNMMDdEbjhLZVBhRDhEMVZvR2YtZWMteGVTMUh0MEd2VUF5TzVtbW9KaVgtQWJpd2Qza09EblBRUk1ydEJxbG1iQk1sYThQOUhGV3JvVEZSMVNuNFpDUXFZdUZBU2JFQ3lLQkdsTnhHTmpEZXlyOTBkdUNqTUwyWUVfaFVtS200Ny1iZ3AyUGhiSFZhVWtDbVpra2kzZw?oc=5"
+  },
+  {
+   "d": "12-18",
+   "t": "Stocks surge, Nasdaq leaps more than 4% as tech powers rally｜Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQRTg2ZmNGOVJIOHk1N1VlZ19kc0FnX2N4d0ozU0JQMUY1eHA3TDgwa2hTRjhLeDA1NE1lcXVaZmp4MGV5Tm5Ya0NoU0dsd3ZOSHZxNFZ6S1Vpc25oeEx3Qm05Z3FWWi0xYUR3Q0F3UU56OFY2azY0WFg1dlBaMHhnZExFSHZYVENMc204YnNLYnBaVHJUdTNSUWdBaW1hd3pibHFwTVYyWVNyTWs?oc=5"
+  },
+  {
+   "d": "12-18",
+   "t": "Cantor Fitzgerald defends Nvidia trades ahead of Lutnick hearing in US Senate｜Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxONUJ4QXBDRXlxUWllXzBYX21FempTWmM5SkFPYXB2amFHTGhzVXhJdHN5eFVmRGlEV3RVVTl1UVowNUFZYjFlY21rOHBwOG10X0JjZVBoTTJaNWc5a2p2SUx5dEphSnc2NXFxX2tpUGhaV3p6S1ZuWjc5U0NHUVFhaUVyMF90djdDbVJTdGZNaDlNT2JVVW52VWVBZFNXZ1hjUU41TlotV2JjcVpMV05CdU9ZaXRuazdhR1F2eFRtdWJXOWtrMGpPRUJB?oc=5"
+  },
+  {
+   "d": "12-18",
+   "t": "Nvidia Stock Gets a Boost From Lutnick’s Senate Grilling｜Barron's",
+   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOR001S2pGdGdaNHR4UzhKc1NEY0U1eHkyQVp3RGlyc2xDc1B4QkpoYUU5bHljNE9lbW5mdWZzZUVsdUozeXd5UVJmV2pfUjJKX0hrTF9GM0RxdXNRN0xsc2NrVmlZZ1ZQcmExaXlHOFg3bDZZLWZJQlZQQlVuQW5TM013?oc=5"
+  },
+  {
+   "d": "12-18",
+   "t": "Nvidia Touts $13 Billion Hugging Face Deal Amid Huang Scrutiny｜Bloomberg",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPdjd5dDEzaWpSbGYtNXNGQ1l2Z3poTjJFUE1qMGdOYmFrZGxxbWVENWhuaWdEZ09zb2FYNUlURWVsclMzR01QY1hvS3FVOWx4STRwTGFyc3JKaDZMRjRvVmhQbnR5NkZSQ0lZQ3BqRmhMTmVhQW1vZlo5RzRaM2VSQlU5Mm9aaVJ4emE2d09tWUhseXR2SmFwb1ZPUGxoRVlVeFRzWGFSYUNKaFVEOUFmaUxB?oc=5"
+  },
+  {
+   "d": "12-18",
+   "t": "Anthropic Stock: How It Kickstarted Another AI Rally as Sandisk and Marvell Rise｜Barron's",
+   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOYmpLNkxkdFFncjRJYzJPN0tQSkRHQ0dMRU9FU3c2Vk1QbUgwalpSbnlrTTRVRHhuM2hLRDFVVzdtS0o1S3NRaVVsVHFBeUU1RWp1bkFmUEhpanpRbmY2dDZ0TzBLRF93d0ZxekRUcFNVOUFCVUx4MEJwZXQyY0I0a3Z6c21XQno5SHc?oc=5"
+  },
+  {
+   "d": "12-18",
+   "t": "Anthropic rolls out dictation tool for desktop, expands language support｜Reuters",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOSjZFbFN3SkxqbFZLclZWam5sa3JaYmdJcWMxZGtYOE4xOTJxU2Uxb0hJYUdVUkxkUl9wMXhhV0FyNElyZldRb1JqNG1wYUx2WEh2YWRDMndicXlOazdsOGxma0Z4OTdvOWVCaHd4cXJXZHRkWGE4T292aGZVY1hJWmlHdXFEWXdvaTN5YktwTjVWTlZrcWQ1cnZuX1JYVWJXQllScmxNZWNNSkhodWU5b1k4bXQ?oc=5"
+  },
+  {
+   "d": "12-18",
+   "t": "OpenAI eyes retail investors in new job posting ahead of expected IPO｜CNBC",
+   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNdVA5aHltMVEzMV96M19oY2RDUm9fU0RtcDZrODRzRGJUWEU5SUhKNnc4aVJIOU1ZNE9xYTNCTlpKbHlYd3o1NTQ1bGVpY0dWRGFqY2xQVXYyYmxDdDVDQWJXWU1tSDNLZHl0NEJxQnlyWmhKVDgwR0hGMWdTU1cxdGtUa9IBiAFBVV95cUxPU0NRZnZ6NDhiR1BmS1FpV1E2WmJxbEtXUUxwQS1YcXRMdkQ4MEo3TVVXU0ZhOHotNF82NFVzWVk4WExkSlQ3VmpERG43a3ozT0xZWVduNnQ5a2Juc1N4QjNlRWd1bUlqVFV5V0lZN2lsLWpTMW5jejVxWVRhZU5GOUdCYWVfVUFP?oc=5"
   },
   {
    "d": "12-17",
-   "t": "Anthropic Engages in Creative Financing That Looks Circular｜Bloomberg",
-   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPMUt4RHpyQl93Sm9obTRTbmpaSkxUZVFZVlQxX0lsX0NWaFdZcmROc3RkWUx1bGRFbDhwOC1VTmhxV0xXU083STFrMFNrdUpYNngzUEhscU94bjJiNzRpbXBGTlRCM3VfU3Jlbmt1ZWw0Z1dyend4NkJEY3FCbHN0UUt1QWpQVFJmTEZxSzBJNXpkR3dYWUJCMFc1LXFsUlBCMjVaek9kcWNsTHdUMmhQN1ZpY1NERldfNVJwZ3VIZUhTaU9n?oc=5"
+   "t": "Nasdaq soars as traders pivot back into AI stocks in late-year rally｜Financial Times",
+   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNamhNbmVfVEtkcmhBNEhZRkdSLTc1YndDOVhDSW40RTZnUlV0THQxSWdCZlQwYTlVa0VsNXNJSjk1S2w5V2MwVFg1SEdKVElYbVZhQWVNNThia19QM0VJd2YwTXE0N01lX0I3Um9UU2daOFAtZTl3aENwZEJ4Qkt2aW42M2Q?oc=5"
   },
   {
    "d": "12-17",
-   "t": "US stocks rally, powered by tech shares｜Reuters",
-   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxObWJZSE1KUmZuVF9nclFsaDZkZHFESThiVjg5VXBseHIyVmVSTlFUd1ZSRHZ1V0RZaTYzRzFyYldxMEJiX1NjZE9RRXk3SFY3YmE4MUwtSGZfdVk5TmYxaG1qQ0VFNEJ4Y3FjMDlNNnRGNExFT1pFQWRqYkR1dGJZVVBMUl9ja3NyOVBvTy1IYVUzdVlFLVd0aA?oc=5"
+   "t": "The Trouble With Calling Out a Financial Bubble｜Bloomberg",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNaUJNOHZ5cG9uX2ZLZlhOR1J5a2xNZ3ZhU2x2azNpUnA2LVFWbXNyVWJjeExsT1hoNnJ5ZFJWMlo4ZWxUaGpaZ0xaUjE4QmdtbkQ0b2hkTkJzR1ljQUw1US1FRWpvbURnb2JreXhSeFU3ZWxlM012MlMyZ3N6Z294RDA1WWNkQjhTaU91NEw1ZU1wSGFNZDJLeg?oc=5"
   },
   {
    "d": "12-17",
-   "t": "Anthropic to Help TeraWulf Pay for Interest on Data Center-Related Bonds｜The Information",
-   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQS2Fla0hOWFdCV2N0dlRKeWNPd2dzZmhuTkdXa3NsLUlFZ25SX2xPd240Tnoyb3VnVTlSS0xRTmk1VkhEcG00YlNrc3c2QTNFRVNudmRjYUtnN2V4NGd5UFA0REEtQXEtbXZ1bTVlSXlNc0QzeHc3Smp1OWtJb25SeU5HbGRkMEt1SkFKQk8zbEM5Y1Q1amtyby02WC12c09ocmRYcGlR?oc=5"
+   "t": "Wall Street is growing wary of AI debt. Here’s what it will still finance｜CNBC",
+   "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1YX3EtdlpOSGlJRFNkekdIWEFtN3NQUlRpYTJxR1h0a2E4QTZaZ1ZFWWpTbzVZMm9xU0VBMUhLY1JzallSZC1RbGx4RkpKWmtBM2lxYUQwWjh1eXpGcVEtU3Y4ZjhYRVkyX2xaQ0Rfd1E2YlRKd2J3aDVWcWvSAYIBQVVfeXFMT3BMQ0hBQ0RvUTktc19YZGF4TlJUNUV1cjFrd0dOalYyYllQTS1ENWJSeGdpT0lwQktTRFZTeFRsdXllcGx5cndESjd1UDIwdXRHN0R4UExrRUI1SWwwX2ktT21mSEhoZkgySWl0YS1zY0xxM2czM3dZTlNwWFZtLXg1UQ?oc=5"
   },
   {
    "d": "12-17",
-   "t": "Anthropic in talks for $17 billion financing to buy Nvidia chips, source says｜Reuters",
-   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPY1VaeFg4RjUwaDBiQ3I1TTl2VGFXNzh0enBhbk03Vm1EUEFIcXkxazE5aG5xNnN2VmkxY19mOGh6MHVJdjU1T08wckpVek1sQ3ZHb1pWUG0xdDZPYTFMMWMyNU90MldvTHZsMFJ2b2k2VTQwc3pELUh5M3VyQTh4TWE2V2FMSjQ3a2RCYjRxTVR5UzZwU1lHYkJTNnFzNGxrTUR2SDBkTXZkekJoYnJ4MjF5aDZRUmJBaklWa2FZTnRFRjJrcHg4a3NGZS1FdDJrN1E?oc=5"
-  },
-  {
-   "d": "12-17",
-   "t": "How the AI Trade Became the ANT Trade｜Bloomberg",
-   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNSGM2UFI2UnFQRXpoNTRjSy14TmhtcXI3S3FuMUtzZi1MU1pNNmR5eFdLcmV2bEt3TW56TlpPR2NXc3JLcVhlYjRJUWFsQWFxbDdwLW1NbE5EQlRhX0ZHMmFzQmdCQ0dHNDBNS09KeUI5dzVsX1B1NW9tSU5rNHEtOVVMMFlHdlFaeGx1NWpTUE5YV2tzS1E?oc=5"
-  },
-  {
-   "d": "12-17",
-   "t": "OpenAI executives have discussed public IPO filing as early as February, The Information reports｜CNBC",
-   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPaS1fOWJCLUFNU1BfQUZmQ0JYU0VRMnhjZEc1all3RGM3VElKLWZISm5PUlZVS2JTb0hVRlV6ZlMtN2haT2h2alJOZW5GSW9ZQlVxazRCYU1IYmFjblJOaEJNM3pMQUI1MHlFQ2l5RXJtYUE2NWZBZVdHeWxOY21rVXhySzA3bUZqeVF4VGZ5aVdGeXVnQVE2VVJ6aUQ5eGpWYW9MQ2RMVHVpTmp1NVJUdXBpcXJBMHlQbGRYZ3ZIX0JEX2hERnNCRkk5STF1RnUyc1J5Ug?oc=5"
-  },
-  {
-   "d": "12-17",
-   "t": "Goldman, Apollo Weigh $17 Billion Chip Debt Deal for Anthropic｜Bloomberg",
-   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQbks0TkZ0cE5QYUxTcFVxbTNPSkU3OFdkYnBZRERNTzZfUnBnbzdCWmFFckRGcm5PeS1fV0k2TldDcjhXck9BNEpyVndGeDRmb2o4QzhrUHhyV1o3MmxPM2FmeDFNOGVqWU5sV3ZXU1NJdndsYjVveDcxNVRnMFZtVmNTdm5KTjEtNnZjTjdmcVhIdzJUZXBHQmZIODNvN2liRnE1QlpaMXZTTWRKdGxHag?oc=5"
-  },
-  {
-   "d": "12-17",
-   "t": "OpenAI Executives Discussed Springtime IPO｜The Information",
-   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPR0gxekF1OXMta3c5Q1lBa2tyQmNEaF95aWQ1ZXowSC1yWHloQW9xSk1UamN2YkxkUUtzQjRRS2RfcEVGWlpwdldlTlhhQXVkaGctUU9OODBQbFNKSm9leXh0VG44Y0NRc3B4TmRKZHQza2F4YUZpQ3VGeVVGMktPSTczaDZZRGxleUE?oc=5"
-  },
-  {
-   "d": "12-16",
-   "t": "China risk, AI bubble to weigh on markets in 2027: Rockefeller Capital's Sharma｜CNBC",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNb2lBMHV2WUVPbkZZMTlYRmprVTBLSTBEVm0xUVVWUm01dTZCUmlUZmpxeTY2S25tTGFkV1pyR2J5VGhGNHlnWFlQQ0pIUUpPai1QR1hnYWdkQ0I4Q3ppMVQ5ZGlHVXp6MW4yZERsZ041XzBDcmo3V2k0N0RKNUtMVDFic2xsV21ERjBEYzcyU2FKbmFfTUs3WHNjbE96c1BTVkhQR0thNjVickQwU1p3b0JXS1FwSEk0VERN?oc=5"
-  },
-  {
-   "d": "12-15",
-   "t": "Anthropic signs 15-year lease for another Australian data centre in $1.9 billion deal｜Reuters",
-   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQdldvVlo0WDlINFNmZWc1bzhXSmlNUndCNW9DNFEwTC1mU2phd2wtMkR4cE9Ba2JRYUZZWE43UmdCMGRDSGw0dmx1TEJCY1pfaUNrTThjVGpydDBHVGplemtqSmVITXNLTm0yMnp2anM3SVp5U19YTzBKdmpQa2tSc0R0TEtzWFNRa25fTFJnOFZkaXdabGpXQ2Y1ODRNa2VnMlJIWm85aXlBaFgtb2hiejgxNmpQSFdpQm9UUXE1YUp3Y21BRTBnRkF0NDk1UQ?oc=5"
-  },
-  {
-   "d": "12-14",
-   "t": "Hyperscaler valuations are not OK｜Financial Times",
-   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5ybXNFOWhZcnJIbjA4SDVnSGp3UGtESUNTUUhnVHpDYWRxZXFnWGlaODdGRXdBZWwxRFE3XzRDMUdNTkF4QnNRUVJzUWYxckd5UGVMNTZzbHpJd3hQMGdsODZWalc5YjJ4QnNnbzdrREc?oc=5"
+   "t": "Nvidia nears $17bn chip sale to Anthropic in Wall Street financing deal｜Financial Times",
+   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNWUFlT3oxZnJRS0lXc1pwdEcybm5kZ203a2ktODJTWWJzNzB1ZjlfQS1IM0ZVcngyeXdtN3dYdElOYl9zYkdEX1dLdnVDVE5McGJMSGx5OWNPQUVYZ25fZXYwS0Jlc2FuZ3VYZ1lSaW5QdjR3ZkJSQXJIbzAtN3NGWE8xVW4?oc=5"
   }
  ],
  "history": [
@@ -4739,6 +4745,21 @@
     66.9
    ],
    "trig": 3
+  },
+  {
+   "date": "2026-12-18",
+   "composite": 62.3,
+   "dims": {
+    "L1": 48.8,
+    "L2": 85.5,
+    "L3": 51.1
+   },
+   "tw": 25.1,
+   "quad": [
+    48.9,
+    67.2
+   ],
+   "trig": 3
   }
  ],
  "params": {
@@ -4751,9 +4772,9 @@
    "id": "hy80",
    "name": "HY 利差 3個月走闊 ≥80bp",
    "state": 1,
-   "value": "+115bp/3M",
+   "value": "+119bp/3M",
    "note": "信用市場確認轉向（GS／歷史典型）",
-   "asof": "2026-12-15",
+   "asof": "2026-12-16",
    "prog": 100
   },
   {
@@ -4762,7 +4783,7 @@
    "state": 1,
    "value": "13.70%",
    "note": "最弱信用層壓力達 2022 熊市級",
-   "asof": "2026-12-15",
+   "asof": "2026-12-16",
    "prog": 100
   },
   {
@@ -4796,10 +4817,10 @@
    "id": "y10_5",
    "name": "美債10年 ≥5%",
    "state": 0,
-   "value": "4.84%",
+   "value": "4.90%",
    "note": "長久期 AI 資產的折現硬約束",
-   "asof": "2026-12-15",
-   "prog": 97
+   "asof": "2026-12-16",
+   "prog": 98
   },
   {
    "id": "megaipo",
@@ -4807,7 +4828,7 @@
    "state": 1,
    "value": "已完成",
    "note": "Hartnett：大頂前的最後供給事件（每週人工覆核）",
-   "asof": "2026-12-17",
+   "asof": "2026-12-18",
    "prog": null
   },
   {
@@ -4821,8 +4842,8 @@
   }
  ],
  "quadrant": {
-  "heat": 66.9,
-  "support": 48.7,
+  "heat": 67.2,
+  "support": 48.9,
   "regime": "過熱但有撐（melt-up 風險）"
  }
 }

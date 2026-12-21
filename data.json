@@ -1,8 +1,8 @@
 {
  "meta": {
   "version": 2,
-  "built": "2026-12-19",
-  "builtTime": "2026-12-19（GitHub Actions 自動更新）",
+  "built": "2026-12-21",
+  "builtTime": "2026-12-21（每週質化覆核）",
   "nextUpdate": "每交易日自動更新（GitHub Actions）｜質化指標每週覆核｜v2 三層架構",
   "artifactId": "ai-bubble-monitor",
   "lastAutoRun": {
@@ -106,10 +106,10 @@
    }
   }
  },
- "composite": 64.4,
+ "composite": 64.5,
  "dims": {
   "L1": 54.8,
-  "L2": 85.3,
+  "L2": 85.6,
   "L3": 51.1
  },
  "dimMeta": {
@@ -433,16 +433,16 @@
    "dim": "L1",
    "name": "泡沫敘事熱度",
    "value": 5.0,
-   "disp": "第 5 級（由 4.5 上調）",
+   "disp": "第 5 級（維持）",
    "score": 90,
    "zone": "red",
    "anchors": null,
    "dir": "質化評分（1-5級→10/30/50/70/90）",
-   "asof": "2026-12-11",
+   "asof": "2026-12-18",
    "fresh": "ok",
    "src": "綜合媒體監測",
-   "url": "https://www.npr.org/2026/11/21/nx-s1-6048729/ai-stock-markets-anthropic-nvidia",
-   "note": "本週由橙轉紅（score 80 → 90，第 4.5 級上調至第 5 級）：上週預先寫下的條件成立——12-09 FOMC 升息一碼至 4.00–4.25%、點陣圖示意 2027 年再升至少兩碼（TD Economics 2026-12-09），隔日 Nscale 暫停 Anthropic 資料中心工程引爆全球 AI 賣壓，道瓊 12-10 重挫 1,586 點、Nasdaq 100 單日 −3%，標普與 Nasdaq 距抹去年內漲幅不到 3%（Bloomberg 2026-12-11）；科技類股自 10 月以來累跌近 20%，「AI 泡沫正在破」從評論區走上主流標題（Robert Reich 2026-12-11、WSJ「Nscale’s Data-Center Pause Sparks AI Selloff」2026-12-11）。市場的語彙從上週的「篩選贏家輸家」換成「誰付得起繼續花錢」（Bloomberg via swissinfo 2026-12-11）。保留的反向訊號：12-11 週五美股止跌、AI 股穩住（AP 2026-12-11），Anthropic 掛牌後疑慮消退（Bloomberg 2026-12-11）。若連續兩週止跌且主流語彙回到「重新定價」，回第 4.5 級。",
+   "url": "https://www.fool.com/investing/2026/12/16/ai-stocks-have-plunged-did-the-ai-bubble-already-pop-here-s-what-it-means-for-investors/",
+   "note": "維持紅燈 90（score 90 → 90，第 5 級不變）：上週寫下的回 4.5 級條件是「連續兩週止跌且主流語彙回到重新定價」，本週只成立一半。價格面明顯反彈——Oracle 12-14 財報優於預期後 AI 交易轉強，Nasdaq-100 單週約 +6%（Nasdaq Chartstopper 2026-12-18），費半 12-18 單日 +8.65%（Neo Reports 2026-12-18），VIX 回落到 17.39（Closing Look 2026-12-18）；TS Lombard 發出〈AI Sentiment Has Become Too Bearish〉並把美股調回加碼（Motley Fool 2026-12-18）。但主流標題仍是破裂敘事：〈AI Stocks Have Plunged. Did the AI Bubble Already Pop?〉（Motley Fool 2026-12-16）、〈What to Invest in if the AI Bubble Bursts〉（US News 2026-12-18）、AI 相關成分股中位數跌 19%（Bloomberg via Advisor Perspectives 2026-12-17）。「太悲觀」的反向呼聲本身就是恐慌共識成形的訊號，不下修。若下週續漲且主流語彙轉成「超跌／重新定價」，回第 4.5 級。",
    "qual": true
   },
   {
@@ -601,33 +601,33 @@
    "dim": "L2",
    "name": "循環融資強度（供應商融資）",
    "value": 108.5,
-   "disp": "NVIDIA 對 neocloud 擔保成為瓶頸：Nscale 停工、Zankore 聯貸卡關（12 月）・neocloud 承諾上限約 $320 億・總承諾約 $6,700 億",
-   "score": 83,
-   "zone": "orange",
+   "disp": "NVIDIA 給 Amazon 最長 364 天付款期、Meta 90 天（FT 12-15）・Amazon 10-Q 揭露 $800 億供應商融資額度・NVIDIA 應收帳款增倍至 $810 億、DSO 51→64 天",
+   "score": 85,
+   "zone": "red",
    "anchors": null,
    "dir": "質化評分（0-100）",
-   "asof": "2026-12-10",
+   "asof": "2026-12-16",
    "fresh": "ok",
    "src": "SEC S-1 / Bloomberg / Reuters / CNBC",
-   "url": "https://capacityglobal.com/news/nvidia-trims-neocloud-commitments/",
-   "note": "維持橙燈 83（score 83 → 83）：本週的證據反向印證了 rubric 84+ 的那句話，但方向是收縮不是氾濫。Nscale 停工的直接原因是 NVIDIA 信用擔保遲遲未簽（Bloomberg 2026-12-09），Zankore 的 $31 億 GPU 貸款同樣卡在 NVIDIA 擔保條款未定（Bloomberg 2026-12-02）——也就是這批 neocloud 的需求沒有供應商融資就跑不動。NVIDIA 12-09 補件的 10-Q 未提及 Nscale 或 Monarch（investingLive 2026-12-10），並揭露 SEC、DOJ、商務部調查客戶關係與出口管制，但重大缺失未造成財報重編（CNBC 2026-12-09）。不進紅區：存量沒有再擴大，擔保反而在收緊；三大雲 Q3 需求主體仍是自有現金流。若 NVIDIA 擔保放寬並大量簽出、或縮減既有承諾，重評。",
+   "url": "https://finance.yahoo.com/technology/ai/articles/nvidia-extends-ai-chip-payment-105237085.html",
+   "note": "本週由橙轉紅（score 83 → 85）：供應商融資從 neocloud 擴散到最大的超大規模客戶。FT 12-15 報導 NVIDIA 今年稍早的合約讓 Amazon 最長 364 天才付款購買最先進 GPU、Meta 取得 90 天（Yahoo Finance 引 FT 2026-12-15）；NVIDIA 應收帳款年初至 10 月增倍到約 $810 億、DSO 由 51 天升到 64 天；Amazon Q3 10-Q 揭露的 $800 億供應商融資額度與 NVIDIA 8 月宣布的 200 萬顆 GPU 採購規模相當（BigGo Finance 引 Culper Research 2026-12-17，屬放空機構指控）；Semafor 指 NVIDIA 可能就是 Oracle 揭露的 $157 億有擔保供應商融資的出借方（Particle 2026-12-15）。加上 NVIDIA 對 neocloud 最高約 $1,180 億的擔保與承諾（TIKR 引 CNBC 2026-12-19），供應商資產負債表已是 AI 需求的關鍵資金來源之一。只進紅區下緣、不到 90：rubric 84+ 是「供應商融資成為需求主要來源」，目前證據是最大單筆採購靠賣方授信，還不是多數需求；NVIDIA 方面未證實 Culper 的放空指控。若 NVIDIA 下一份 10-Q 的應收或授信再擴大、或證實直接放款給客戶付款，上調。",
    "qual": true
   },
   {
    "id": "weakcredit",
    "dim": "L2",
    "name": "弱資質信用單點（金絲雀）",
-   "value": 1208,
-   "disp": "Nscale 因融資未到位暫停 Anthropic 園區工程、延後付款給供應商、IPO 延至 2027（12-09）・Zankore $31 億 NVIDIA 擔保貸款聯貸卡關・Oracle 5 年 CDS 約 392bp（12-04）",
+   "value": 1180,
+   "disp": "CoreWeave 5 年 CDS 12-15 達 1,294bp 後 12-17 回落至 1,180bp・Oracle 360bp・Nscale Monarch 停工、融資預計 2027 Q1・尚無 neocloud GPU 貸款違約",
    "score": 85,
    "zone": "red",
    "anchors": null,
    "dir": "質化評分（0-100）",
-   "asof": "2026-12-10",
+   "asof": "2026-12-17",
    "fresh": "ok",
    "src": "Bloomberg / CNBC / 24/7 Wall St.",
-   "url": "https://leprivatebanker.com/2026/11/20/ai-credit-gauges-worsen-as-coreweave-default-swaps-widen-toward-1233-basis-points-and-oracle-hits-a-one-month-high/",
-   "note": "本週由橙轉紅（score 83 → 85）：第一個弱資質主體的融資斷鏈。Nscale 12-09 宣布西維吉尼亞 Monarch 園區（Anthropic 六年 $450 億合約的第一期）「有序降載、暫停施工」，專案融資預計 2027 Q1 才能到位（StockAnalysis 2026-12-10 引公司聲明）；原因是 NVIDIA 的信用擔保談判拖延數週未果、IPO 延至 2027，同日撤回 $16.5 億 Anyscale 全股票收購，並因 CFO 加強發票審核而延後部分付款、有供應商揚言停工（Bloomberg 2026-12-09）。同一型態的第二例：NVIDIA 擔保的 Zankore $31 億 GPU 貸款聯貸錯過 10 月底目標、至 12 月仍未完成（Bloomberg 2026-12-02）。金絲雀仍在高檔：Oracle 5 年 CDS 12-04 約 392bp、CoreWeave 約 1,208bp（Luminix 引 DTCC 2026-12），Oracle 12-14 美股盤後公布 FQ2。只進紅區下緣、不到 90：rubric 84+ 是「再融資失敗／違約事件」，Nscale 是新專案融資未能關帳而非既有債務違約，也還沒有跳票或契約違約的報導。若 Nscale 2 月期限前仍未融到資、或出現付款違約，上調至 90 以上。",
+   "url": "https://flipit.money/flips/coreweave-cds-drops-105-bps-as-ai-debt-worries-fade-oracle-nvidia-spreads-fall",
+   "note": "維持紅燈 85（score 85 → 85）：金絲雀與週初相比先惡化後回落，沒有新的斷鏈事件。CoreWeave 5 年 CDS 12-15 一度到 1,294bp、單週走闊 123bp，同期 Oracle 收窄到 376bp（moneycontrol via News Minimalist 2026-12-16、Kotak Neo 引 Bloomberg 2026-12-16）；12-17 AI 反彈後 CoreWeave 回落 105bp 至 1,180bp、Oracle 360bp（flipit 2026-12-17）。CoreWeave 12-14 關帳 $43 億延遲提領定期貸款並取得投資級評等。Oracle FQ2（12-14）自由現金流 −$244 億、單季資本開支 $308 億，但已完成約 $200 億股債融資並稱 FY2027–2030 資金到位（Benzinga 2026-12-14）。Nscale 無新進展，仍稱 Monarch 融資 2027 Q1 到位（TIRIAS 2026-12-18）；截至 12 月尚無 neocloud 公開違約 GPU 擔保貸款的紀錄（AM Compute 2026-12）。不上調：仍無違約或既有債務再融資失敗。若 Nscale 2 月前未融到資或出現付款違約，上調至 90 以上。",
    "qual": true
   },
   {
@@ -2738,35 +2738,35 @@
    {
     "item": "負現金流主體大額發債常態化",
     "state": 0.5,
-    "evi": "維持半格（2026-12-13 重看）：負現金流主體仍靠舉債續行，但本週的新證據是借不到——Nscale 因 NVIDIA 擔保未簽、IPO 延後而暫停 Anthropic 園區工程（Bloomberg 2026-12-09），Zankore 的 $31 億 GPU 貸款聯貸卡關（Bloomberg 2026-12-02）。Oracle FQ2 於 12-14 美股盤後公布，FY2027 資本開支指引 $900–950 億。常態化的發債在收縮，維持半格"
+    "evi": "維持半格（2026-12-20 重看）：負現金流主體仍借得到錢，但條件變了——Oracle FQ2 自由現金流 −$244 億，同季完成約 $100 億股票＋$100 億優先票券（Benzinga 2026-12-14）；CoreWeave 12-14 關帳 $43 億延遲提領定期貸款（Kotak Neo 2026-12-16）；Nscale 仍卡在 Monarch 專案融資（TIRIAS 2026-12-18）。大型主體靠股債並用撐住，弱主體借不到，「常態化」不成立，維持半格"
    },
    {
     "item": "供應商融資（循環交易）規模化",
     "state": 1,
-    "evi": "維持點亮（2026-12-13 重看）：NVIDIA 擔保已成為 neocloud 融資的關鍵件——Nscale 與 Zankore 都卡在擔保條款（Bloomberg 2026-12-09、2026-12-02）。規模化仍成立，新增量在收斂"
+    "evi": "維持點亮（2026-12-20 重看）：規模化的證據本週擴大到超大規模客戶——NVIDIA 給 Amazon 最長 364 天付款期、Meta 90 天，應收帳款增倍到約 $810 億（Yahoo Finance 引 FT 2026-12-15）；NVIDIA 對 neocloud 擔保與承諾最高約 $1,180 億（TIKR 引 CNBC 2026-12-19）"
    },
    {
     "item": "信用利差趨勢性走闊（HY 3個月 +80bp）",
     "state": 1,
-    "evi": "維持點亮（2026-12-13 重看）：引擎讀數 HY 3 個月走闊回升到 +106bp（2026-12-10），上週距門檻僅 3bp 的疑慮解除；ccc12 持續點亮。12-09 FOMC 升息一碼後利差再擴"
+    "evi": "維持點亮（2026-12-20 重看）：引擎最近一次讀數 HY OAS 3.89%（2026-12-16）、hy80 與 ccc12 觸發器都還亮著。注意 12-19 那次自動更新 FRED 各序列首次抓取失敗、沿用舊值，下一次自動更新的讀數要再確認"
    },
    {
     "item": "AI 巨頭 IPO 潮與首日暴漲",
     "state": 1,
-    "evi": "本週點亮：Anthropic 11-18 以 $83 定價（高於區間 $70–78）、募資約 $813 億，為史上最大 IPO；11-19 Nasdaq 掛牌（ANT），開盤 +34%、收 $97.17（+17.1%）（Forbes 2026-11-19），符合上週寫下的「掛牌且首日大漲即點亮」。params.megaipo_done 同步改 true。保留的註記：次日即跌 8.5% 收 $88.91（Yahoo Finance 2026-11-20），OpenAI IPO 延至 2027（Bloomberg 2026-11-06），這一格是「巨頭 IPO 完成」而非 IPO 潮延續。SpaceX 2026-06-12 的掛牌依 §3.5 不計入本項（非 AI 標的）。2026-12-06 重看維持點亮：ANT 12-03 收 $121.04、高於發行價約 46%（StockAnalysis 2026-12-04），並取得 Nasdaq-100 席位（Reuters 2026-12-04）；OpenAI 的 $200 億新一輪在估值下調至 $1.25 兆後仍難收齊，IPO 仍指向 2027（StockAnalysis 同篇引 WSJ）。2026-12-13 重看維持點亮：Anthropic 掛牌後疑慮消退、分析師開始覆蓋（Bloomberg 2026-12-11）；OpenAI 的 $200 億新一輪仍未收齊，IPO 指向 2027 上半年（CoinDesk 2026-12-01 引 FT）；Nscale 的 IPO 也延至 2027（Bloomberg 2026-12-09）"
+    "evi": "本週點亮：Anthropic 11-18 以 $83 定價（高於區間 $70–78）、募資約 $813 億，為史上最大 IPO；11-19 Nasdaq 掛牌（ANT），開盤 +34%、收 $97.17（+17.1%）（Forbes 2026-11-19），符合上週寫下的「掛牌且首日大漲即點亮」。params.megaipo_done 同步改 true。保留的註記：次日即跌 8.5% 收 $88.91（Yahoo Finance 2026-11-20），OpenAI IPO 延至 2027（Bloomberg 2026-11-06），這一格是「巨頭 IPO 完成」而非 IPO 潮延續。SpaceX 2026-06-12 的掛牌依 §3.5 不計入本項（非 AI 標的）。2026-12-06 重看維持點亮：ANT 12-03 收 $121.04、高於發行價約 46%（StockAnalysis 2026-12-04），並取得 Nasdaq-100 席位（Reuters 2026-12-04）；OpenAI 的 $200 億新一輪在估值下調至 $1.25 兆後仍難收齊，IPO 仍指向 2027（StockAnalysis 同篇引 WSJ）。2026-12-13 重看維持點亮：Anthropic 掛牌後疑慮消退、分析師開始覆蓋（Bloomberg 2026-12-11）；OpenAI 的 $200 億新一輪仍未收齊，IPO 指向 2027 上半年（CoinDesk 2026-12-01 引 FT）；Nscale 的 IPO 也延至 2027（Bloomberg 2026-12-09）2026-12-20 重看維持點亮：ANT 12-18 收盤市值首度突破 $2 兆、12-21 起納入 Nasdaq-100（Closing Look 2026-12-18）；OpenAI 的 $200 億新一輪仍只收到 $110 億，估值已由 $1.4 兆下修到 $1.25 兆（Fortune 2026-12-16）"
    },
    {
     "item": "私募信貸/表外融資佔比激增",
     "state": 1,
-    "evi": "維持點亮（2026-12-13 重看）：存量仍是激增後的水位——Anthropic 晶片 SPV $630 億（Broadcom IR 2026-10-26）；Nscale 尋求至少 $300 億融資以續建 Monarch（investingLive 2026-12-10）。新增量受阻"
+    "evi": "維持點亮（2026-12-20 重看）：存量仍高——Anthropic 晶片 SPV $630 億（Broadcom IR 2026-10-26）；Goldman 預估 2027 年資料中心外殼融資約 $2,250 億（TIKR 引 CNBC 2026-12-19），晶片好借、建物要靠租戶信用或擔保"
    },
    {
     "item": "弱資質主體信用事件",
     "state": 0.5,
-    "evi": "本週升為半格：Nscale（負現金流、高槓桿的 neocloud）因專案融資未能關帳而暫停 Anthropic 園區工程、延後付款給部分供應商、有供應商揚言停工（Bloomberg 2026-12-09），是本監控以來第一件弱資質主體的融資斷鏈事件。不給整格：仍不是違約、跳票或既有債務再融資失敗，公司稱停工是暫時的、融資預計 2027 Q1 到位。若 2 月期限前未融到資或出現付款違約，點亮"
+    "evi": "維持半格（2026-12-20 重看）：Nscale 停工（Bloomberg 2026-12-09）之後本週沒有新的弱資質信用事件，公司仍稱融資 2027 Q1 到位（TIRIAS 2026-12-18）；截至 12 月沒有 neocloud 公開違約 GPU 擔保貸款（AM Compute 2026-12）。CoreWeave CDS 12-15 到 1,294bp 後回落到 1,180bp（flipit 2026-12-17）。若 2 月期限前未融到資或出現付款違約，點亮"
    }
   ],
-  "note": "點亮 5／6（上週 4.5，第 6 項由 0 升為半格）：六項皆重看。本週第一次看到弱資質端的融資真的斷掉——Nscale 因 NVIDIA 擔保未簽、IPO 延後，暫停 Anthropic $450 億合約的園區工程並延後付款給供應商（Bloomberg 2026-12-09），Zankore 的 NVIDIA 擔保貸款也卡在聯貸（Bloomberg 2026-12-02）。上週寫下的進第三階段條件是第 6 項不再是 0，本週成立，current 由 2.9 調為 3.0。不往第四階段靠：利差走闊（HY +106bp）與融資斷鏈都已出現，但還沒有違約或既有債務的再融資失敗。下一步看三件事：12-14 Oracle FQ2 的資本開支與融資計畫、Nscale 2 月前能否完成 Monarch 融資、NVIDIA 擔保是否放寬或收回。"
+  "note": "點亮 5／6（與上週相同）：六項皆重看，state 都沒變，current 維持 3.0。本週新增的是第 2 項的廣度——NVIDIA 的賣方授信從 neocloud 擔保延伸到 Amazon 的 364 天付款期（FT 2026-12-15），循環融資一項本週轉紅。信用端則略緩：CoreWeave CDS 12-15 到 1,294bp 後回落到 1,180bp（2026-12-17），Oracle 完成約 $200 億股債融資。不往第四階段靠：仍無違約或既有債務再融資失敗。下一步看：Nscale 2 月前能否完成 Monarch 融資、NVIDIA 下一份財報的應收帳款與授信規模、OpenAI 新一輪是否降價收齊。"
  },
  "events": [
   {
@@ -4790,6 +4790,21 @@
     70.0
    ],
    "trig": 3
+  },
+  {
+   "date": "2026-12-21",
+   "composite": 64.5,
+   "dims": {
+    "L1": 54.8,
+    "L2": 85.6,
+    "L3": 51.1
+   },
+   "tw": 25.4,
+   "quad": [
+    48.9,
+    70.2
+   ],
+   "trig": 3
   }
  ],
  "params": {
@@ -4872,7 +4887,7 @@
   }
  ],
  "quadrant": {
-  "heat": 70.0,
+  "heat": 70.2,
   "support": 48.9,
   "regime": "過熱但有撐（melt-up 風險）"
  }

@@ -47,15 +47,16 @@ def attempt(name, fn):
 | 區塊 | 函式 | 備註 |
 |---|---|---|
 | 基礎 | `http_get` `pw` `vix_score` `zone` `asof_date` `set_fresh` | `zone(None)` 回 `"pending"`；`http_get` 對 timeout／連線失敗／5xx 重試 2 次（間隔 2 秒），4xx 不重試；`asof_date` 吃 `YYYY-MM-DD`／`YYYY-MM`／`YYYYQn` 三種格式，**看不懂或日期不合法（`2026-13`）一律回 `None`、不拋例外**；`set_fresh` 在寫檔前依 `IND_MAXAGE` 重標全部 `fresh`，解析再包一層 `try`——**它在原子寫檔的前一行，拋例外等於當天整份資料寫不進去，而壞掉的 `asof` 還留在檔案裡讓之後每次執行都死在同一行** |
-| 總經 | `fred(series, days=620)` `fred_back(obs, back_days)` `fred_latest_and_back(series, back_days, days=620)` | `fredgraph.csv`；要同時取多個回看期時用 `fred()` 抓一次再 `fred_back()` 取值，不要重複抓（`fred_latest_and_back` 現在也只是這兩者的組合）。**`BAMLH0A0HYM2` 與 `BAMLH0A3HYC` 自 2026-04 起在 FRED 只保留 3 年觀測值**（2026-08-17 實測 metadata：`2023-08-15` 起）——620 天的預設回看期還在範圍內，但**任何想拉長回看期或做歷史校準的念頭都會在這裡撞牆**，要更長的歷史得回 ICE 原始來源（付費） |
+| 總經 | `fred(series, days=620)` `fred_direct(series, days=620)` `fred_feed_obs(j, series, days, now=None)` `fred_back(obs, back_days)` `fred_latest_and_back(series, back_days, days=620)` | `fredgraph.csv`。**`fred()` 先 `fred_direct()` 直連、失敗才讀 `feeds/fred.json`**（v2.5.2，FRED 擋 Actions 的 IP，`MAINTENANCE.md` §6.32）：feed 逐條記 `fetched_at`，超過 `FRED_FEED_MAXAGE_H`＝96 小時拒用；用到 feed 的序列記進模組層 `FRED_VIA_FEED` → `meta.lastAutoRun.feed`；引擎經 `fred()` 用到的序列列在 `FRED_SERIES`（selftest 掃原始碼比對；`VIXCLS` 不在內，`f_vixv` 直連失敗走 yfinance）。feed 格式：`{written_at, src, series:{序列:{fetched_at, obs:[["YYYY-MM-DD", 值], …]}}}`，由 `scripts/fetch_feeds.py` 寫。要同時取多個回看期時用 `fred()` 抓一次再 `fred_back()` 取值，不要重複抓（`fred_latest_and_back` 現在也只是這兩者的組合）。**`BAMLH0A0HYM2` 與 `BAMLH0A3HYC` 自 2026-04 起在 FRED 只保留 3 年觀測值**（2026-08-17 實測 metadata：`2023-08-15` 起）——620 天的預設回看期還在範圍內，但**任何想拉長回看期或做歷史校準的念頭都會在這裡撞牆**，要更長的歷史得回 ICE 原始來源（付費） |
 | 價格 | `px_rows(ysym, ssym=None, rng="4y")` → **三層備援** `yf_chart`(yfinance) → `yahoo_chart`(raw API) → `stooq` | Stooq 在 Actions runner 被擋，只當最後備援。命中哪一層記進模組層的 `PX_HIT`，供台股卡片的 `sub` 顯示當次來源 |
 | 統計 | `series_stats` `gsy_stats` | `gsy_stats` 需 ≥505 筆算 `ret24`、≥758 筆算 `accel`、≥505 筆算 `vol1y`（`volchg` 用） |
 | 估值/情緒 | `multpl_cape`（失敗時 `cape_rollforward` 以 SPY 價格推估，最多 `CAPE_ROLL_MAXDAYS`＝45 天，v2.3.3） `slickcharts_mag7` `aaii_sentiment` `cboe_putcall` `cnn_fear_greed` | `aaii_sentiment` 持續在 Actions 端被擋（§9 白名單）；`cboe_putcall` 2026-08-17、`cnn_fear_greed` 2026-08-22 已達 streak 門檻退出白名單，現在是正常來源、壞掉會照 §9 的失敗分級處理 |
 | 信用 | `orcl_bond_yield` | Public.com 報價頁。`hyoas`／`ccc` 取不到 91 天基期時**直接 fail 沿用舊值**，不用 0bp 的假變化計分 |
 | 季報 | `edgar_rows` `to_quarters` `bucket` `refresh_edgar` `rpo_backlog` | 見 5.3。另有幾個藏在實作裡的門檻：`rpo_backlog` 若前期端點與目標日相差 >75 天就跳過該公司；`debt` 年增要求回看 ≥330 天；**`fcf` 的 YoY 在基期 TTM FCF ≤0 時沿用舊值**（負基期會把 −10B→+5B 這種改善算成 −150% 的滿熱分） |
-| 台灣 | `tw_monthly_rev` `tw_bwibbu` `_margin_on` `tw_margin_balance` `tw_margin_trend` `tw_credit_risk` `tw_credit_turnover` `backfill_margin_hist` `tw_day_trade_ratio` `tw_index_on` `tw_index_today` `backfill_idx_hist` `taifex_tsmc_weight` `tw_customs_export_yoy` | 見 5.4。`tw_margin_trend` 與 `tw_credit_risk` 都會往回找最近一個有資料的日期（前者 v2.3.2 起、最多回看 10 天以涵蓋農曆年長假，只對 `stat` 非 OK／空資料往回退，連線例外直接往上丟）；**`tw_margin_trend` 一次餵兩項**（`margin_mktcap` 與 `short_ratio` 同在 `attempt("TW 融資占市值")` 裡），它失敗時兩項一起沿用舊值 |
+| 台灣 | `tw_monthly_rev` `tw_bwibbu` `_margin_on` `tw_margin_balance` `tw_margin_trend` `tw_credit_risk` `tw_credit_turnover` `backfill_margin_hist` `tw_day_trade_ratio` `tw_index_on` `tw_index_today` `backfill_idx_hist` `taifex_tsmc_weight` `tw_customs_export_yoy` `tw_export_from_feed` `us_imports_taiwan_yoy` | 見 5.4。`tw_margin_trend` 與 `tw_credit_risk` 都會往回找最近一個有資料的日期（前者 v2.3.2 起、最多回看 10 天以涵蓋農曆年長假，只對 `stat` 非 OK／空資料往回退，連線例外直接往上丟）；**`tw_margin_trend` 一次餵兩項**（`margin_mktcap` 與 `short_ratio` 同在 `attempt("TW 融資占市值")` 裡），它失敗時兩項一起沿用舊值 |
+| 需求端 | `btos_ai_pace` | Census BTOS 雙週調查的 AI 使用率題組 → `adopt_pace`（v2.4.0，brief §4.3） |
 | 新聞 | `_parse_news_items` `fetch_news` | 見 5.5 |
-| 主流程 | `main()` `selftest()` | `python3 scripts/update_data.py --selftest`。`data.json` 走**原子寫檔**（`.tmp` → rename），半寫檔會讓之後每次執行在 `json.loads` 就死 |
+| 主流程 | `main()` `selftest()` `refresh_fallback_snapshot(data, path=None)` | `refresh_fallback_snapshot` 在寫完 `data.json` 後檢查 `index.html` 的內嵌退路快照，落後或 `regime` 不同才重灌（history 裁 60 筆）。`python3 scripts/update_data.py --selftest`。`data.json` 走**原子寫檔**（`.tmp` → rename），半寫檔會讓之後每次執行在 `json.loads` 就死 |
 
 ### 5.3 SEC EDGAR 引擎
 
@@ -80,7 +81,7 @@ def attempt(name, fn):
 | 當沖交易統計 | `https://www.twse.com.tw/rwd/zh/dayTrading/TWTB4U` ← 回應第一張表是市場統計，第二張是逐檔明細；**欄位位置不寫死**，照 `fields` 找「買進成交金額占市場比重」的索引 |
 | 大盤／電子指數 | `https://openapi.twse.com.tw/v1/exchangeReport/MI_INDEX` |
 | 台積電指數權重 | `https://www.taifex.com.tw/cht/9/futuresQADetail` ← **擋機器人，只能人工每月更新** |
-| 海關出口 | `https://opendata.customs.gov.tw/data/6053/csv.csv` |
+| 海關出口 | 三層（v2.4.1）：① `feeds/tw_export.json`（Mac 端 `scripts/fetch_feeds.py` 抓 `https://opendata.customs.gov.tw/data/6053/csv.csv` 後推上來）② Actions 直連同一個 CSV（IP 被擋）③ FRED `IMP5830`（口徑不同，見 brief §4.6） |
 
 兩條**來源格式防呆**：海關 CSV **自行排序、不信任列序**；TWSE 電子指數用**精確名匹配**（保留子字串備援）。兩者都是來源改版時會靜默給錯值的地方。
 
@@ -103,7 +104,8 @@ def attempt(name, fn):
 ```
 meta      { version:2, built, builtTime, nextUpdate, artifactId,
             lastAutoRun:{date, ok:[...], fail:[...], streak:{來源:連續成功次數},
-                         failrun:{來源:連續失敗次數}} }
+                         failrun:{來源:連續失敗次數}, feed:[本次由 feeds/fred.json 供應的 FRED 序列]} }
+             feed（v2.5.2）非空時 healthcheck WARN：直連仍被擋（MAINTENANCE §6.32）。
              failrun（v2.3.2）只列本次失敗的來源：上次的值 +1；成功過一次就從表裡消失。
              healthcheck 用它把白名單外的新失敗分級（1 次 WARN、≥2 次 FAIL，§9）；
              舊版引擎寫的檔沒有這個欄位，healthcheck 一律從嚴當 FAIL。
@@ -117,7 +119,7 @@ dims       { L1, L2, L3 }               層分數；整層指標全部無效時�
                                        composite 以剩餘層的權重重新歸一（v2.1.8）
 dimMeta    { L1:{name,w,note}, L2:{...}, L3:{...} }   w 加總必須 = 1.0
 zones      [ {max,label,color} × 5 ]
-indicators [ 22 × {id, dim, name, value, disp, score, zone, anchors, dir,
+indicators [ 23 × {id, dim, name, value, disp, score, zone, anchors, dir,
                    asof, fresh, src, url, note, qual, sub?, base?} ]
              base 只有 cape 有（v2.3.3）：{date, value}＝最後一筆 multpl 實測值，
              multpl 失敗時 cape_rollforward() 以它為基準依 SPY 價格推估（§4.1）。
@@ -146,7 +148,7 @@ tw         { heat, subs:{動能,估值,籌碼,槓桿,基本面}, subWeights:{同
              items 每筆 {id,name,value,disp,score,note,src,url,asof,sub?}——**沒有 zone**，
              燈號由前端 zoneOf(score) 現算（讀 i.zone 會拿到 undefined）。
              sub 由引擎依當次實際情形生成、沒東西可寫就不寫這個鍵（v2.1.4 起，
-             目前用到的是走三層備援的三個價格項與 margin_keeprate）；前端缺鍵就不畫
+             目前用到的是走三層備援的三個價格項、margin_keeprate 與 tw_export）；前端缺鍵就不畫
 charts     { aggQ[], ttm[], debt{labels,values,note}, spreads{hy,ig,us10y,vix,
              fedfunds,usinfo,ccc,orclbond} }
              aggQ/ttm 每筆 {q,capex,ocf,fcf,ratio}，初步季另有 {prov,have,missing}
@@ -175,9 +177,9 @@ params     { nvda_eps, ngdp_nominal, megaipo_done }
 
 **快照有一個結構性例外：它的 `fresh` 是凍住的。** `fresh` 自 v2.1.4 起是活徽章，但快照裡那份永遠停在重灌當天的值——所以 fetch 失敗、頁面退到離線快照的那一天，不管快照多舊都不會出現「⚠ 資料延遲」。這是接受的取捨（快照本來就是應急拷貝，`meta.built` 會誠實顯示它有多舊），機器不驗這一項。
 
-**第五處，而且最常被漏掉：`healthcheck.py` 自己。** 它為了能獨立驗算，硬寫了幾組常數——`LAYER_N`（各層指標項數）、`QUAL`（質化指標集合）、`TRIG`（觸發器 id）、`KNOWN_FAIL`（已知失效來源白名單）、`QUAL_MAXAGE`（質化 `asof` 的過期門檻，見 §4.5）。**引擎那邊還有兩張表**：`IND_MAXAGE`（全部 22 個指標的 `fresh` 門檻）與 **`TRIG_NOTE`**（全部 8 個觸發器的卡片說明，v2.2.10 起由引擎無條件覆寫）——兩張都不在 `healthcheck.py` 裡，但加減指標或觸發器時一樣要跟著改：`IND_MAXAGE` 漏了會靜默套 45 天預設，`TRIG_NOTE` 漏了會靜默沿用種子值（那正是 `gsy150` 那顆的成因）。`healthcheck.py` 兩張都會比對 key 集合，不符即 FAIL。**加減指標、改層歸屬、換觸發器、或某個來源恢復／新壞掉時，這個檔案也要改。** 它是把關每週交付的工具（FAIL 必須是 0），所以漏改它的下場不是靜靜少畫一塊，而是整條每週流程被自己的檢查擋住。
+**第五處，而且最常被漏掉：`healthcheck.py` 自己。** 它為了能獨立驗算，硬寫了幾組常數——`LAYER_N`（各層指標項數）、`QUAL`（質化指標集合）、`TRIG`（觸發器 id）、`KNOWN_FAIL`（已知失效來源白名單）、`QUAL_MAXAGE`（質化 `asof` 的過期門檻，見 §4.5）。**引擎那邊還有兩張表**：`IND_MAXAGE`（全部 23 個指標的 `fresh` 門檻）與 **`TRIG_NOTE`**（全部 8 個觸發器的卡片說明，v2.2.10 起由引擎無條件覆寫）——兩張都不在 `healthcheck.py` 裡，但加減指標或觸發器時一樣要跟著改：`IND_MAXAGE` 漏了會靜默套 45 天預設，`TRIG_NOTE` 漏了會靜默沿用種子值（那正是 `gsy150` 那顆的成因）。`healthcheck.py` 兩張都會比對 key 集合，不符即 FAIL。**加減指標、改層歸屬、換觸發器、或某個來源恢復／新壞掉時，這個檔案也要改。** 它是把關每週交付的工具（FAIL 必須是 0），所以漏改它的下場不是靜靜少畫一塊，而是整條每週流程被自己的檢查擋住。
 
-不過**這幾組常數的嚴厲程度不一樣**，別記成一律 FAIL：`QUAL`、`TRIG`、`KNOWN_FAIL` 對不上是 **FAIL**（擋住交付），`QUAL_MAXAGE` 與 `index.html` 的 `QUALF` 分級對不上也是 **FAIL**（`asof` 單純超過門檻則是 WARN），`LAYER_N` 與 `data.json` 對不上只是 **WARN**。這個差別是刻意的——FAIL 那幾組不一致必然代表有人漏改，而層人數本來就會因為「刻意增減指標」而變動，那時該提醒的是「記得回頭改 §4 各層表與 §4.5 的 28.9%」，不是把人擋在門外。
+不過**這幾組常數的嚴厲程度不一樣**，別記成一律 FAIL：`QUAL`、`TRIG`、`KNOWN_FAIL` 對不上是 **FAIL**（擋住交付），`QUAL_MAXAGE` 與 `index.html` 的 `QUALF` 分級對不上也是 **FAIL**（`asof` 單純超過門檻則是 WARN），`LAYER_N` 與 `data.json` 對不上只是 **WARN**。這個差別是刻意的——FAIL 那幾組不一致必然代表有人漏改，而層人數本來就會因為「刻意增減指標」而變動，那時該提醒的是「記得回頭改 §4 各層表與 §4.5 的質化佔比（目前 27.5%）」，不是把人擋在門外。
 
 **但 `LAYER_N` 有第二個用途，那個是 FAIL**：`index.html` 那句「N 項指標依三層頻率分組」也拿它對帳，數字對不上直接擋住交付。理由是那句話是**寫給使用者看的**，錯了就是在頁面上說謊，跟「內部常數暫時落後」不是同一件事。所以增減指標時，`index.html` 那個數字是**必改**的，不是提醒。
 
@@ -189,7 +191,11 @@ params     { nvda_eps, ngdp_nominal, megaipo_done }
 
 | 版本 | 日期 | 改了什麼 | 為什麼／事故經過 |
 |---|---|---|---|
+| **v2.5.2** | 2026-12-21 | **FRED 改由 Mac 端 feed 備援**＋流程與文件對齊：① `fred()` 拆出 `fred_direct()`，直連失敗讀 `feeds/fred.json`（逐條 96 小時上限），`meta.lastAutoRun.feed` 記用到 feed 的序列，`FRED_SERIES`／`FRED_FEED_DAYS` 由 selftest 掃原始碼守住；② `scripts/fetch_tw_export.py` 的邏輯搬到 `scripts/fetch_feeds.py` 並加 FRED 那步，舊檔只轉呼叫（plist 不動）；③ `healthcheck.py` 加三條 WARN（用到 feed、feed 超過 72 小時、FRED 失敗而 feed 不存在；後兩條只在 FRED 有狀況時才看）；`f_vixv` 改用 `fred_direct()`，VIX 維持「FRED 直連 → yfinance」不吃 feed；④ `index.html` 併入 12-19 未提交的前端修正（寬表格捲動提示、chip 不斷行、`note` 粗體），來源表 `adopt_pace` 由「每交易日」改「雙週」，第三階段名改由 `stages[]` 現算；⑤ brief §8.3 加 exit 4／`dirty` 的覆核處置與第二個夾帶資料夾、交付補 md5 比對、§3.2 取負號清單補 `adopt_pace`、§7 `paths-ignore`、§1 檔案表；⑥ 22→23 項與質化佔比 28.9%→27.5% 的殘留（本檔 §6、`MAINTENANCE.md` §5）；本檔 §5.2 函式地圖補齊 | `MAINTENANCE.md` §6.32、§6.33 |
 | **v2.5.1** | 2026-12-10 | **「AI 採用」分頁新增「新人進場門檻」**（不計分）：`adoption.json` 第五段 `entry`（`update_adoption.py` 的 `entry_block()`／`entry_calc()`，selftest 補 `interp_gaps`／`roll`／`zstat`）；`index.html` 加方塊一個、圖三張、讀數說明；`healthcheck.py` 的 `check_adoption()` 檢查段落加 `entry`；brief §「AI 採用」改五段 | `MAINTENANCE.md` §6.31 |
+| **v2.5.0** | 2026-12-02 | **「AI 採用」分頁**（不計分）：`adoption.json`＋`scripts/update_adoption.py`＋`.github/workflows/adoption.yml`（每週六），四段 `btos`／`invest`／`labor`／`demand`；`healthcheck.py` 加 `check_adoption()`（只 WARN） | `MAINTENANCE.md` §6.30 |
+| **v2.4.1** | 2026-12-02 | **`tw_export` 三層來源**：Mac 端 `scripts/fetch_tw_export.py`＋launchd `com.kenny.bubble.twexport` 寫 `feeds/tw_export.json`、Actions 直連、FRED `IMP5830` 備援口徑；workflow `paths-ignore` 加 `feeds/**` | `MAINTENANCE.md` §6.29 |
+| **v2.4.0** | 2026-12-02 | **L3 新增 `adopt_pace`**（Census BTOS AI 使用率，取負號），指標 22→23；`LAYER_N`、`IND_MAXAGE`、`index.html`「23 項」一起改；質化佔比 28.9%→27.5% | `MAINTENANCE.md` §6.28 |
 | **v2.3.4** | 2026-11-30 | 文件與註解對齊（不動邏輯）：brief §3.2 取負號清單補 `margin_keeprate`／`short_ratio`、§3.3 拷貝份數、§9 台積電權重不再抄現值；本檔 §5.4 `backfill_margin_hist` 先走 `MI_MARGN_TREND`、§6 `tw` 改五組／15 項並補 `keeprate_hist`／`creditHistory`；`MAINTENANCE.md` §2 排程名與正本位置、§4 `idx_hist` 已可回補；README 台股 15 項；healthcheck／引擎註解的「brief §6」改指本檔；`index.html` 兩句過期敘述（已點亮的 HY／OpenAI IPO 仍寫成前瞻哨點、Ramp「面臨斷檔」） | 2026-11-30 維護漂移稽核 |
 | **v2.3.3** | 2026-11-30 | **`cape` 加價格推估備援**：`multpl_cape()` 失敗時以 `cape.base`（最後一筆 multpl 實測值）依 SPY 收盤等比例滾動，最多 45 天（`CAPE_ROLL_MAXDAYS`），`sub` 標「推估」；`healthcheck.py` 推估期間 WARN；`--selftest` 加 `cape_rollforward` 兩條；brief §4.1／§9、本檔 §5／§6 | `MAINTENANCE.md` §6.27 |
 | **v2.3.2** | 2026-11-11 | **一次性抓取失敗不再擋住每週覆核**＋文件對齊：① 引擎在 `meta.lastAutoRun` 加 `failrun`（連續失敗次數），`healthcheck.py` 對白名單外的新失敗改為分級——連續 1 次 WARN、≥2 次（`NEW_FAIL_HARD`）FAIL；② `tw_margin_trend()` 往回找最近一個有資料的日期（原本只送台北執行日）；③ `megaipo` 口徑由 OpenAI／SpaceX 改為 OpenAI／Anthropic，名稱改由引擎 `TRIG_NAME` 寫入（brief §3.5）；④ brief §8 補「FAIL 來自引擎端」的覆核分支；⑤ 文件漂移：brief 的五組子群、台積電權重、推播設定、`history` 欄位，`index.html` 一句寫死的 OpenAI ARR 敘述，本檔 §5.2／§5.4／§6，`MAINTENANCE.md` §5 兩條已結案待辦 | `MAINTENANCE.md` §6.26 |

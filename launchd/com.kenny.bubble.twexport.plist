@@ -10,7 +10,10 @@
        那個環境的版本與 Actions 釘的一致（requests 2.34.2、yfinance 1.6.0）。
 
        推送走 repo 既有的 SSH remote，跟 com.kenny.kbpublish.bubble 同一條路。
-       repo 不在 main 分支時這支會跳過（退出碼 2），不會提交到工作中的分支。 -->
+       repo 不在 main 分支時這支會跳過（退出碼 2），不會提交到工作中的分支。
+
+       2026-12-21（v2.5.2）：FRED 也擋 Actions 的 IP，同一支排程順便寫 feeds/fred.json（MAINTENANCE §6.32）。
+       邏輯在 scripts/fetch_feeds.py；這裡指的 fetch_tw_export.py 只轉呼叫它，所以 Label 與路徑都不改、不必重新 load。 -->
   <key>Label</key>
   <string>com.kenny.bubble.twexport</string>
 

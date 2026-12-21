@@ -127,7 +127,8 @@ def set_fresh(inds):
 
 
 # ---------------- generic fetchers（v1 驗證過） ----------------
-def fred(series, days=620):
+def fred_direct(series, days=620):
+    """直連 fredgraph.csv。Actions 的 IP 自 2026-12-19 起被 FRED（Akamai）回 403，見 MAINTENANCE §6.32。"""
     start = (TODAY - dt.timedelta(days=days)).isoformat()
     txt = http_get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series}&cosd={start}").text
     out = []
@@ -138,6 +139,52 @@ def fred(series, days=620):
             except ValueError: pass
     if not out: raise RuntimeError(f"FRED {series}: empty")
     return out
+
+
+# FRED 擋 GitHub Actions 的 IP（2026-12-19、12-21 連兩次九條全失敗，雲端容器同樣回 403）。
+# 比照關務署（§6.29）：Mac 端 scripts/fetch_feeds.py 用上面那支 fred_direct() 抓，
+# 寫進 feeds/fred.json 推上來；引擎先直連、失敗才讀檔——同一把尺，只是換一條路拿。
+# **feed 裡的每一筆觀測都帶 FRED 自己的日期**，所以 asof 照樣誠實；
+# 這裡只多擋一件事：feed 本身太久沒更新就不用（Mac 端停了），讓呼叫端照常失敗、沿用舊值。
+FRED_FEED = ROOT / "feeds" / "fred.json"
+FRED_FEED_MAXAGE_H = 96          # 抓取時間起算。涵蓋週末＋一天容錯；再舊就是 Mac 端停了
+FRED_FEED_DAYS = 1200            # Mac 端每條抓的窗；必須 ≥ 引擎任何一處 fred(..., days) 的最大值
+# 引擎經 fred() 用到的全部序列（VIXCLS 不在內：f_vixv 直連失敗改走 yfinance，不吃 feed）。新增一處 fred 呼叫而沒把序列加進來，那條在 Actions 上就只能直連——
+# selftest 會掃原始碼比對這張表，漏了直接失敗。
+FRED_SERIES = ("BAMLH0A0HYM2", "BAMLH0A3HYC", "BAMLC0A0CM", "FEDFUNDS", "USINFO",
+               "CPIAUCSL", "DGS10", "SAHMREALTIME", "IMP5830")
+FRED_VIA_FEED = set()            # 這一輪實際由 feed 供應的序列，寫進 meta.lastAutoRun.feed
+
+def fred_feed_obs(j, series, days, now=None):
+    """從 feed 內容取一條序列（純函式，selftest 用）。過期、缺序列、空窗一律丟例外。
+
+    feed 形狀：{"series": {"DGS10": {"fetched_at": ISO 時間, "obs": [["YYYY-MM-DD", 值], ...]}, ...}}。
+    抓取時間逐條記——Mac 端某一條抓失敗時沿用那條的舊資料，整份共用一個時間就會替它謊報新鮮度。
+    """
+    now = now or dt.datetime.now(dt.timezone.utc)
+    ent = (j.get("series") or {}).get(series)
+    if not ent or not ent.get("obs"): raise RuntimeError(f"feed 沒有 {series}")
+    got = dt.datetime.fromisoformat(str(ent["fetched_at"]))
+    if got.tzinfo is None: got = got.replace(tzinfo=dt.timezone.utc)
+    age_h = (now - got).total_seconds() / 3600
+    if age_h > FRED_FEED_MAXAGE_H:
+        raise RuntimeError(f"feed 的 {series} 過期（抓取後 {age_h:.0f} 小時，上限 {FRED_FEED_MAXAGE_H}）")
+    start = TODAY - dt.timedelta(days=days)
+    out = [(dt.date.fromisoformat(d), float(v)) for d, v in ent["obs"] if dt.date.fromisoformat(d) >= start]
+    if not out: raise RuntimeError(f"feed 的 {series} 在窗內沒有資料")
+    return out
+
+def fred(series, days=620):
+    try:
+        return fred_direct(series, days)
+    except Exception as e_direct:
+        try:
+            obs = fred_feed_obs(json.loads(FRED_FEED.read_text(encoding="utf-8")), series, days)
+        except Exception as e_feed:
+            raise RuntimeError(f"FRED {series}：直連失敗（{str(e_direct)[:60]}）；feed 也不能用（{str(e_feed)[:80]}）")
+        FRED_VIA_FEED.add(series)
+        log(f"[FRED] {series} 直連失敗（{str(e_direct)[:60]}），改用 Mac 端 feed（末筆 {obs[-1][0]}）")
+        return obs
 
 def fred_back(obs, back_days):
     """從已取得的 FRED 觀測序列取 back_days 天前的值；序列不夠長回 None。"""
@@ -815,7 +862,7 @@ def tw_customs_export_yoy():
 
 
 # 關務署擋 GitHub Actions 的 IP（2026-12-02 確認：同一支函式在 Mac 上成功、在 Actions 上失敗），
-# 所以改由 Mac 端 scripts/fetch_tw_export.py 用上面這支同一個函式抓，寫進這個檔再推上來。
+# 所以改由 Mac 端 scripts/fetch_feeds.py（v2.5.2 前叫 fetch_tw_export.py） 用上面這支同一個函式抓，寫進這個檔再推上來。
 # 引擎讀它，不重抓——同一把尺。MAINTENANCE §6.29。
 TW_EXPORT_FEED = ROOT / "feeds" / "tw_export.json"
 TW_EXPORT_FEED_MAXAGE = 105  # 從資料月份的月底起算。開放資料集 6053 落後約兩個月（12-02 最新仍是 9 月），所以不能設 75
@@ -1224,8 +1271,11 @@ def main():
         # 有 1990 起、36.6 年的完整序列，2026-08 實測落後 1 天，當第二層剛好。
         # **哪一層命中要記錄下來**：兩個來源的日期會差一天，asof 必須跟著實際來源走，
         # 否則就是拿 FRED 的日期標 yfinance 的值（§8.4 的 asof 通則）。
+        # 刻意用 fred_direct 而不是 fred()：Mac 端 feed（v2.5.2）05:40 抓，比 06:30 的 yfinance 至少舊一天，
+        # VIX 已經有更新鮮的第二層，不該先吃 feed。順序維持「FRED 直連 → yfinance」（MAINTENANCE §6.32）。
         try:
-            d, v, _ = fred_latest_and_back("VIXCLS", 0)
+            obs = fred_direct("VIXCLS", 30)
+            d, v = obs[-1]
             src = "FRED"
         except Exception as e_fred:
             rows = yf_chart("^VIX", "1y")
@@ -1767,8 +1817,12 @@ def main():
     # 連續 1 次 WARN、≥2 次 FAIL（NEW_FAIL_HARD）。理由見 MAINTENANCE §6.26。
     _pfr = (data["meta"].get("lastAutoRun") or {}).get("failrun") or {}
     failrun = {n: int(_pfr.get(n, 0)) + 1 for n in fail}
+    # feed：這一輪由 Mac 端 feeds/fred.json 供應的 FRED 序列（v2.5.2，§6.32）。
+    # attempt 照樣算成功——資料是 FRED 原值、日期也是 FRED 的——但不能安靜地變成常態，
+    # 所以記下來讓 healthcheck WARN。
     data["meta"]["lastAutoRun"] = {"date": str(TODAY), "ok": ok, "fail": fail,
-                                   "streak": streak, "failrun": failrun}
+                                   "streak": streak, "failrun": failrun,
+                                   "feed": sorted(FRED_VIA_FEED)}
 
     set_fresh(data["indicators"])
 
@@ -1872,6 +1926,19 @@ def selftest():
     est, days, sd = cape_rollforward(36.44, dt.date(2026, 11, 23), spy)
     assert abs(est - 40.084) < 0.01 and days == 4 and sd == dt.date(2026, 11, 27)
     assert cape_rollforward(36.44, dt.date(2026, 11, 1), spy)[0] is None
+    # FRED feed（v2.5.2）：過期要擋、窗外要裁、缺序列要丟；引擎每一處 fred() 的序列都要在 FRED_SERIES 裡。
+    _now = dt.datetime(2026, 12, 21, 0, 0, tzinfo=dt.timezone.utc)
+    _e = {"fetched_at": "2026-12-20T05:40:00+08:00",
+          "obs": [[str(TODAY - dt.timedelta(days=900)), 4.0], [str(TODAY - dt.timedelta(days=1)), 4.5]]}
+    _j = {"series": {"DGS10": _e}}
+    assert fred_feed_obs(_j, "DGS10", 620, _now) == [(TODAY - dt.timedelta(days=1), 4.5)]
+    for _bad in ({"series": {"DGS10": {**_e, "fetched_at": "2026-12-10T05:40:00+08:00"}}}, {"series": {}}):
+        try: fred_feed_obs(_bad, "DGS10", 620, _now); raise AssertionError("fred feed guard")
+        except RuntimeError: pass
+    _src = Path(__file__).read_text(encoding="utf-8")
+    _used = set(re.findall(r'fred(?:_latest_and_back)?\("([A-Z0-9]+)"', _src))
+    assert _used <= set(FRED_SERIES), f"FRED_SERIES 漏了：{sorted(_used - set(FRED_SERIES))}"
+    assert FRED_FEED_DAYS >= max(int(x) for x in re.findall(r'fred(?:_latest_and_back)?\("[A-Z0-9]+"[^)]*days=(\d+)', _src) or [0])
     print("selftest OK")
 
 if __name__ == "__main__":

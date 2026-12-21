@@ -2,7 +2,7 @@
 
 > 這份是**現在的規格與判斷規則**，是本系統的唯一真相來源。
 > 每週質化覆核排程每次執行前完整讀一次。事故經過與被否決的選項寫在 `MAINTENANCE.md` 第 6 節，不要寫進這裡。
-> 版本：**v2.3.4（三層頻率架構）**｜最後修訂 2026-11-30
+> 版本：**v2.5.2（三層頻率架構）**｜最後修訂 2026-12-21
 
 ---
 
@@ -28,7 +28,7 @@
 
 | 位置 | 內容 | 更新者 |
 |---|---|---|
-| GitHub repo `GunDamnBoy/ai-bubble-monitor` | `index.html`、`data.json`、`scripts/update_data.py`、`.github/workflows/update.yml`、本檔、`INTERNALS.md`、`MAINTENANCE.md`、`healthcheck.py`、`scripts/gate.py`、`scripts/auto_publish.py`、`launchd/`、`skills/`、`scripts/backtest.py`（回測，只手動觸發） | GitHub Actions（自動）＋發布器 `com.kenny.kbpublish.bubble`＋維護者 |
+| GitHub repo `GunDamnBoy/ai-bubble-monitor` | `index.html`、`data.json`、`scripts/update_data.py`、`.github/workflows/update.yml`、本檔、`INTERNALS.md`、`MAINTENANCE.md`、`healthcheck.py`、`scripts/gate.py`、`scripts/auto_publish.py`、`launchd/`、`skills/`、`scripts/backtest.py`（回測，只手動觸發）、`feeds/`（Mac 端 `scripts/fetch_feeds.py` 推上來的外部資料，§9）、`adoption.json`＋`scripts/update_adoption.py`＋`.github/workflows/adoption.yml`（「AI 採用」分頁，不計分） | GitHub Actions（自動）＋發布器 `com.kenny.kbpublish.bubble`＋Mac 端 feed `com.kenny.bubble.twexport`＋維護者 |
 | 網站 <https://gundamnboy.github.io/ai-bubble-monitor/> | GitHub Pages，從 `main` 分支根目錄直出 | Actions 推送後由 API 明確要求重建 |
 | Cowork 桌面 artifact `ai-bubble-monitor` | 內嵌 `data.json` 的單檔 HTML 快照 | 維護工作階段（桌面連線時）。**覆核排程不更新它**——排程走的是 `~/outbox/bubble/` 那條（§8.3），不經過 artifact |
 
@@ -77,13 +77,13 @@
          三層全 null 時 = null
 ```
 
-**指標之間刻意不設個別權重。** 加減指標就等於改權重，這是有意的設計：權重集中在層級（3 個數字），比 22 個數字容易審查也不容易漂移。要調某個主題的份量，正確做法是在那一層增減指標，不是加權重欄位。
+**指標之間刻意不設個別權重。** 加減指標就等於改權重，這是有意的設計：權重集中在層級（3 個數字），比 23 個數字容易審查也不容易漂移。要調某個主題的份量，正確做法是在那一層增減指標，不是加權重欄位。
 
 分數一律 0–100，**越高越熱**。方向相反的原始值有**兩套慣例並存**，`dir` 欄位一律不參與計分：
 
 | 慣例 | 適用指標 | 做法 |
 |---|---|---|
-| **取負號** | `rpo`、`tw_rev`、`tw_export`、`margin_keeprate`、`short_ratio`、`senti` 的個股 P/C 子輸入 | 錨點的 x 遞增、y 遞增，餵進去的值先加負號（`pw(-yoy, ...)`） |
+| **取負號** | `rpo`、`adopt_pace`、`tw_rev`、`tw_export`、`margin_keeprate`、`short_ratio`、`senti` 的個股 P/C 子輸入 | 錨點的 x 遞增、y 遞增，餵進去的值先加負號（`pw(-yoy, ...)`） |
 | **遞減錨點** | `fcf`、`cloudrev` | 值照原樣餵，錨點自己的 y 由高到低（`[[-80,100],…,[10,0]]`），第 4 節標「（反向）」的就是這種 |
 
 **手改分數前先看該指標屬於哪一套**，弄錯會得到完全相反的分數。判斷方法：`anchors` 的 y 是遞減的就是第二套，遞增的就是第一套。新增反向指標時**優先用取負號**——遞減錨點會讓 §3.4 的燈號界不直觀，這兩個是歷史遺留。
@@ -317,7 +317,7 @@ support = 100 − L3             ← 基本面還有多少支撐（L3 越高＝�
 | `tw_rev` | **月營收年增取負** `-comp` | `[[-90,5],[-45,20],[-12,45],[0,65],[15,90]]` |
 | `tw_export` | **海關出口年增取負** `-yoy` | `[[-50,10],[-20,30],[0,60],[10,85]]` |
 
-**`tw_export` 的來源分三層（v2.4.1，2026-12-02）**：① Mac 端 `scripts/fetch_tw_export.py`（launchd `com.kenny.bubble.twexport`，每天 05:40）抓關務署、寫 `feeds/tw_export.json` 推上來，引擎讀檔不重抓；② Actions 直連關務署（IP 被擋，幾乎都失敗）；③ FRED `IMP5830` 美國自台灣進口年增。**第 ③ 層口徑不同**（只算對美、美方記帳，2026-09 為 +89.2%，關務署 +68.2%），只在 feed 從資料月份月底起超過 105 天、且直連也失敗時使用（這個開放資料集落後約兩個月：2026-12-02 最新仍是 9 月，所以門檻不能設在 75 天）；使用時卡片 `sub` 以「備援口徑」開頭、`src` 改寫，`healthcheck.py` 會 WARN。看到這條 WARN 就是 Mac 端停了，先查 `~/Library/Logs/bubble-twexport.log`。理由見 `MAINTENANCE.md` §6.29。
+**`tw_export` 的來源分三層（v2.4.1，2026-12-02）**：① Mac 端 `scripts/fetch_feeds.py`（launchd `com.kenny.bubble.twexport`，每天 05:40；plist 指的入口 `fetch_tw_export.py` 自 v2.5.2 起只轉呼叫它）抓關務署、寫 `feeds/tw_export.json` 推上來，引擎讀檔不重抓；② Actions 直連關務署（IP 被擋，幾乎都失敗）；③ FRED `IMP5830` 美國自台灣進口年增（FRED 本身在 Actions 上也被擋，這一層實際上同樣靠 `feeds/fred.json`，見 §9）。**第 ③ 層口徑不同**（只算對美、美方記帳，2026-09 為 +89.2%，關務署 +68.2%），只在 feed 從資料月份月底起超過 105 天、且直連也失敗時使用（這個開放資料集落後約兩個月：2026-12-02 最新仍是 9 月，所以門檻不能設在 75 天）；使用時卡片 `sub` 以「備援口徑」開頭、`src` 改寫，`healthcheck.py` 會 WARN。看到這條 WARN 就是 Mac 端停了，先查 `~/Library/Logs/bubble-twexport.log`。理由見 `MAINTENANCE.md` §6.29。
 
 `tw_rev`／`tw_export` 是反證指標（成長越快越不像泡沫破裂），依 §3.2 的通則**取負號後**再餵錨點——手算時最容易在這裡把符號弄反。
 
@@ -388,7 +388,7 @@ support = 100 − L3             ← 基本面還有多少支撐（L3 越高＝�
 
 `.github/workflows/update.yml`
 
-- 排程 `cron: '30 22 * * 1-5'`（UTC）＝ **台北 06:30 週二～週六**（美股收盤後）。另有 `workflow_dispatch` 手動觸發，以及 `push` 到 `main`（`paths-ignore: ['data.json', 'backtest/**']`）——推程式碼會跑一次，只推 `data.json` 或回測產出不會，避免自我觸發迴圈。**但每週覆核的發布會觸發它**：`auto_publish.py` 每次都把 `index-<日期>.html` 一起套成 `index.html` 推上去，而 `index.html` 不在 `paths-ignore` 裡，所以覆核上線後約 1 分鐘 Actions 就會跑一輪（見 §8.3「覆核與當日自動更新的先後」）。
+- 排程 `cron: '30 22 * * 1-5'`（UTC）＝ **台北 06:30 週二～週六**（美股收盤後）。另有 `workflow_dispatch` 手動觸發，以及 `push` 到 `main`（`paths-ignore: ['data.json', 'backtest/**', 'feeds/**', 'adoption.json']`）——推程式碼會跑一次，只推 `data.json`、回測產出、Mac 端 feed 或 `adoption.json` 不會，避免自我觸發迴圈。**但每週覆核的發布會觸發它**：`auto_publish.py` 每次都把 `index-<日期>.html` 一起套成 `index.html` 推上去，而 `index.html` 不在 `paths-ignore` 裡，所以覆核上線後約 1 分鐘 Actions 就會跑一輪（見 §8.3「覆核與當日自動更新的先後」）。
 - `permissions: contents: write, pages: write`
 - 步驟：checkout → Python 3.12 → `pip install "requests==2.34.2" "yfinance==1.6.0"`（**釘版本**，免得上游改版在無人看管的排程裡炸掉）→ 跑更新 → `scripts/gate.py`（擋發布）→ `healthcheck.py --repo .`（report only，寫進 step summary）→ commit **`data.json` 與 `index.html`**（後者因 `refresh_fallback_snapshot()` 可能被重灌）→ **明確要求 Pages 重建**
 - **最後一步不可刪**：
@@ -407,12 +407,13 @@ support = 100 − L3             ← 基本面還有多少支撐（L3 越高＝�
 
 排程任務「**Bubble weekly 0900**」（舊 id `bubble-weekly-0900`），cron `CRON_TZ=Asia/Taipei 0 9 * * 1`＝ **台北每週一 09:00**。推播由那一輪自己呼叫 `PushNotification` 送出（2026-11-09 實測送達）；排程本身的 `notifications` 欄位**沒有明設**、走伺服器預設（2026-11-11 由 `list_triggers` 查證）——排程 API 的更新端點改不到這個欄位，要明設得在 App 的排程設定裡開。
 
-**它是雲端排程任務，夾帶了資料夾 `/Users/macmini/outbox`**（2026-09-24 重建；2026-09-28 由排程 API 查證）。所以這一輪跑在**雲端容器**裡，而不是 Mac 本機：
+**它是雲端排程任務，夾帶了資料夾 `/Users/macmini/outbox`**（2026-09-24 重建；2026-09-28 由排程 API 查證）。2026-12-21 起也取得發布器工作區 `/Users/macmini/Projects/ai-bubble-monitor` 的存取（橋上 `$HOME/mnt/ai-bubble-monitor`），**只用於 §8.3 的 dirty 處置**——草稿照舊只走 outbox。所以這一輪跑在**雲端容器**裡，而不是 Mac 本機：
 
 | 在哪 | 做什麼 | 用什麼 |
 |---|---|---|
 | 雲端容器（`Bash`） | clone、研究、改 `data.json`、跑 `healthcheck.py` | `/tmp/bubble-<日期>` |
-| 使用者的 Mac（經夾帶的資料夾） | 把兩個草稿寫進 `/Users/macmini/outbox/bubble/`、讀回執 | `mcp__remote-devices__device_commit_files`（寫）、`device_bash`（讀，路徑 `$HOME/mnt/outbox/bubble/`） |
+| 使用者的 Mac（經夾帶的資料夾） | 把兩個草稿寫進 `/Users/macmini/outbox/bubble/`、比對 md5、讀回執 | `mcp__remote-devices__device_commit_files`（寫）、`device_bash`（讀，路徑 `$HOME/mnt/outbox/bubble/`） |
+| 使用者的 Mac（發布器工作區） | 只在回執 exit 4／`dirty` 時：留底 patch、原地還原（§8.3） | `device_bash`（路徑 `$HOME/mnt/ai-bubble-monitor`） |
 
 **容器自己的 `~/outbox` 不是 Mac 的 `~/outbox`。** 寫進前者，`wc -c` 照樣通過，但發布器永遠看不到——回執不會來、`publish.log` 不會動，形狀跟 2026-08-17 那次「摘要正常、網站沒更新」一模一樣。**唯一通往發布器的路是夾帶資料夾＋`device_commit_files`**；排程沒夾帶資料夾（或 Mac 的桌面 app 離線）時，`mcp__remote-devices__*` 不會出現，那一輪就交不出去：照樣做完研究與收尾，用 `SendUserFile` 把兩個檔送進對話當退路，並在推播開頭直接警示，而不是寫進容器了事。
 
@@ -485,6 +486,17 @@ L1 除 `narrative` 外全部、L2 除三項質化外全部、L3 除 `cloudrev`�
 
 ⚠️ 改動 plist 時確認**沒有** `KeepAlive`／`SuccessfulExit`——有的話 13 會被當成失敗而不斷重生。`StartInterval` 單獨使用不看退出碼。
 
+##### 回執 exit 4、`phase: dirty`：工作區有未提交改動（2026-12-21 起覆核自己處理）
+
+`auto_publish.py` 套用草稿前先確認 `~/Projects/ai-bubble-monitor` 是乾淨的；不乾淨就**不動它**、寫 exit 4 回執，**每分鐘重試、不 park**——所以它永遠不會自己好，也不會自己放棄。那份改動通常是維護工作階段做完沒 commit 的程式修改（2026-12-21 那次是 12-19 留下的前端修正），**不是垃圾**。覆核的處置（Kenny 2026-12-21 核准；步驟寫在排程 prompt 第 6 步）：
+
+1. 看 `git --no-optional-locks status --short` 與 `git diff`（`--no-optional-locks` 免得查看本身在橋上留下 `index.lock`）。**只處理 `M`（已追蹤檔被修改）**；**只有 `feeds/*.json` 是 M** 代表 Mac 端 feed 推送失敗（`fetch_feeds.py` 失敗時會自己還原，所以這是少見情況）——直接原地還原、不必留底，推播寫「Mac 端 feed 推送失敗，查 `~/Library/Logs/bubble-twexport.log`」；有未追蹤檔、刪除、`.git` 裡的 lock／rebase／merge，一律不動、推播請 Kenny 處理。
+2. 每個改動先留底到 outbox：`wip-<檔名>-<改動日期>.patch`（`git apply --check -R` 確認套得回）＋整份檔案副本。發布器只認 `data-*.json`，不會動它們。
+3. 用 `git show HEAD:<檔> > <檔>` **原地覆寫**還原，不用 `git checkout`／`restore`——橋上預設不能刪檔，git 換檔要先刪，會留下 `.lock` 把發布器一起卡住。還原後確認 `git status --short` 為空、沒有 `.git/*.lock`。
+4. 繼續等回執到 exit 0。推播標流程警示，寫明留底檔名，並提醒那份改動**目前不在線上**——要上線走下面的 patch 路，直接放回工作區只會再擋住發布器。
+
+這是「覆核與維護一律在 `/tmp` 的複本上做」唯一的例外，而且只做還原、不做任何別的修改。
+
 ##### 兩條路：資料走 outbox，程式與文件走 patch
 
 - **只改 `data.json` 的覆核走 outbox 那條**（上面那兩個檔，經 `device_commit_files` 寫入 `/Users/macmini/outbox/bubble/`）。
@@ -494,7 +506,7 @@ L1 除 `narrative` 外全部、L2 除三項質化外全部、L3 除 `cloudrev`�
 
 > **雲端工作階段（每週覆核自 2026-09-24 起就是）推不動這個 repo**：2026-07 起平台的 git proxy 擋掉授權清單外的推送，回 403「not in this session's authorized repository set」，自備 PAT 也無效（上游回報 anthropics/claude-code#76248，未修）。這不是故障，不要重試、不要找繞路。
 
-`bubble-publish`（zsh 函數，正本 `~/.bubble-publish.zsh`）保留為**手動覆寫**，抓 `~/Downloads` 的草稿。clone 在 `~/Projects/ai-bubble-monitor`，**刻意在 iCloud 之外**——iCloud 會同步 `.git` 底下的檔案，「最佳化儲存空間」會把物件抽成佔位符。**那個工作區歸發布器所有**（每 60 秒在裡面做 git 操作），覆核與維護一律在 `/tmp` 的複本上做；在別人的工作區裡改東西，症狀會出現在發布那一邊。
+`bubble-publish`（zsh 函數，正本 `~/.bubble-publish.zsh`）保留為**手動覆寫**，抓 `~/Downloads` 的草稿。clone 在 `~/Projects/ai-bubble-monitor`，**刻意在 iCloud 之外**——iCloud 會同步 `.git` 底下的檔案，「最佳化儲存空間」會把物件抽成佔位符。**那個工作區歸發布器所有**（每 60 秒在裡面做 git 操作；Mac 端 feed `com.kenny.bubble.twexport` 每天 05:40 也在裡面 commit／push `feeds/`），覆核與維護一律在 `/tmp` 的複本上做；在別人的工作區裡改東西，症狀會出現在發布那一邊。**唯一的例外是上面的 dirty 處置**（只還原、留底，不改任何東西）。
 
 ##### 覆核與當日自動更新的先後
 
@@ -531,11 +543,11 @@ L1 除 `narrative` 外全部、L2 除三項質化外全部、L3 除 `cloudrev`�
 
 **FAIL 來自引擎端時，覆核修不了、也不該修**（v2.3.2）。覆核動不到的欄位——典型是 `meta.lastAutoRun`（一個白名單外的來源連續失敗 ≥2 次）——造成的 FAIL，在動手前的第一次 healthcheck 就已經在了。判斷法：**覆核改動之前的 clone 就有這條 FAIL，而且它指的欄位不在 §8.3 的白名單裡**。這時：照樣做完研究與收尾，**不要投遞**（閘門必擋、草稿會被 park 且不重試），兩個檔用 `SendUserFile` 送進對話留底，推播開頭標「⚠ 警示：引擎端 FAIL，覆核未發布」，寫明是哪一條、請使用者到 Actions 對 `update-and-deploy` 按 **Run workflow**（workflow_dispatch）。**引擎重跑後要從新的 clone 重做一次收尾再投遞**——舊草稿帶著 clone 當時的 `lastAutoRun`，閘門照樣會擋（2026-11-09 實測）。**不要為了讓它過而去改 `lastAutoRun`、`KNOWN_FAIL` 或 `failrun`**。
 
-交付流程見 §8.3「發布」：把 `data-YYYY-MM-DD.json` 與 `index-YYYY-MM-DD.html`（內嵌快照的 `history` 裁到最後 60 筆，見 `INTERNALS.md` §6 的快照段）經 `device_commit_files` 寫進 Mac 的 `/Users/macmini/outbox/bubble/`，然後用 `device_bash` **等回執**。`auto_publish.py` 自己 commit，訊息格式在它裡面，覆核不必也不該自己 commit。**不使用、不索取任何 token。**
+交付流程見 §8.3「發布」：把 `data-YYYY-MM-DD.json` 與 `index-YYYY-MM-DD.html`（內嵌快照的 `history` 裁到最後 60 筆，見 `INTERNALS.md` §6 的快照段）經 `device_commit_files` 寫進 Mac 的 `/Users/macmini/outbox/bubble/`，用 `device_bash` 在 Mac 那一邊跑 `wc -c` 與 `md5sum`、跟容器裡那兩份比對（比的是 Mac 上那份），然後**等回執**。`auto_publish.py` 自己 commit，訊息格式在它裡面，覆核不必也不該自己 commit。**不使用、不索取任何 token。**
 
 推播摘要格式：綜合溫度與上週比較、`regime` 變化、觸發器點亮數變化、跨區指標、檢查清單變化、本週焦點 2–3 條、網站連結（讀數標明是自動更新前的，見 §8.3），**末行寫發布狀態**——回執 `exit 0` 就寫「已上線」並附 commit。
 
-開頭標「⚠ 警示」的條件分兩類。**資料面**（一律對「日期 ≤ 今天−7 的最後一筆」比，見 §8.2）：溫度週變動 ≥5、任一指標轉紅、或觸發器新點亮。**流程面**：`healthcheck.py` 的 FAIL 不是 0（收尾卡住）、**沒有回執**，或這一輪沒有 `mcp__remote-devices__*` 工具（排程沒夾帶資料夾或裝置離線，草稿交不出去）。
+開頭標「⚠ 警示」的條件分兩類。**資料面**（一律對「日期 ≤ 今天−7 的最後一筆」比，見 §8.2）：溫度週變動 ≥5、任一指標轉紅、或觸發器新點亮。**流程面**：`healthcheck.py` 的 FAIL 不是 0（收尾卡住）、**沒有回執**、回執 exit 4／`dirty`（發布器工作區有未提交改動，處置見 §8.3），或這一輪沒有 `mcp__remote-devices__*` 工具（排程沒夾帶資料夾或裝置離線，草稿交不出去）。
 
 > 舊版寫「『還沒發布』是流程常態，不算警示」——那在人工下載＋手動執行的年代是對的。**改成 60 秒自動發布之後，沒有回執已經不是常態而是異常訊號**，該去看 `.heartbeat` 與 `publish.log`（§8.3）。
 
@@ -551,6 +563,8 @@ L1 除 `narrative` 外全部、L2 除三項質化外全部、L3 除 `cloudrev`�
 | 美國商務部資料中心營建支出 | **無**（不會有） | **這條序列不存在** | 已結案（2026-08-23 用金鑰實測）：VIP 的 38 個 `category_code` 裡沒有資料中心這一格，C30 非住宅列也沒有「Data center」——「2024 起從 Office 拆出獨立列示」是二手說法，API 上不成立。**不要再嘗試接入**，理由見 `MAINTENANCE.md` §6.22 |
 
 **`multpl CAPE` 不在這張表上，但它有引擎內建的降級**：失敗時以 SPY 價格推估最多 45 天（§4.1），推估期間 attempt 照樣算成功、由 `healthcheck.py` 的 WARN 提醒。超過 45 天它就回到一般的失敗分級。
+
+**FRED 也不在這張表上，但有 Mac 端 feed 備援**（v2.5.2，2026-12-21）：FRED 自 2026-12-19 起對 Actions 的 IP 回 403（Akamai），十條序列（`FRED_SERIES`）全斷。比照 `tw_export`，Mac 端 `scripts/fetch_feeds.py`（launchd `com.kenny.bubble.twexport` 每天 05:40，入口仍是 `fetch_tw_export.py`）用引擎的 `fred_direct()` 抓、寫 `feeds/fred.json` 推上來；引擎的 `fred()` **先直連、失敗才讀檔**，觀測值與日期都是 FRED 原樣，所以 `asof` 照樣誠實、attempt 算成功。feed 逐條記抓取時間，**超過 96 小時（`FRED_FEED_MAXAGE_H`）就拒用**，那條照常失敗、沿用舊值、走一般的失敗分級。`healthcheck.py` 有三條相關 WARN（年紀那兩條只在 FRED 用到 feed 或有失敗時才看）：① 用到 feed 的序列（記在 `meta.lastAutoRun.feed`）——預期內，直連仍被擋；② feed 有序列超過 72 小時沒更新——Mac 端停了，先查 `~/Library/Logs/bubble-twexport.log`；③ FRED 有失敗而 `feeds/fred.json` 不存在——Mac 端還沒跑過。VIX 例外：`f_vixv` 刻意用 `fred_direct()`、失敗走 yfinance，不吃 feed（feed 比 yfinance 舊一天）。理由見 `MAINTENANCE.md` §6.32。
 
 「追蹤」欄位是刻意加的：**後兩列在定義上永遠不會出現在 `ok` 或 `fail` 任一邊**，因為 `meta.lastAutoRun` 的字串來自 `attempt()` 的標籤。下面那條退場規則對它們不適用，別去 `ok` 裡找它們然後困惑。
 

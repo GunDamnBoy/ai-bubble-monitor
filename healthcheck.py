@@ -645,6 +645,32 @@ def check_data(repo):
                  f"{sorted(soft)}")
     if fails & KNOWN:
         warn(f"已知失敗來源（設計上可降級）：{sorted(fails & KNOWN)}")
+    # FRED 經 Mac 端 feed 供應（v2.5.2，MAINTENANCE §6.32）：資料是 FRED 原值、日期也是 FRED 的，
+    # 所以 attempt 算成功、不擋發布；但它代表 Actions 直連仍被擋，不能安靜地變成常態——同 cape 推估的理由。
+    if lar.get("feed"):
+        warn(f"FRED 直連失敗、改由 Mac 端 feeds/fred.json 供應：{lar['feed']}（直連仍被擋；feed 停了就會變成上面的失敗分級）")
+    # feed 檔本身的年紀：Mac 端停了，引擎會在 96 小時後拒用（FRED_FEED_MAXAGE_H）。提早一天提醒。
+    # 只在 FRED 真的用到 feed、或 FRED 有失敗時才看年紀：哪天直連解封、Mac 端停掉，feed 檔留著也不該天天叫。
+    fp = os.path.join(repo, "feeds", "fred.json")
+    fred_trouble = bool(lar.get("feed")) or any(str(x).startswith("FRED") for x in lar.get("fail", []))
+    if fred_trouble and os.path.exists(fp):
+        try:
+            fj = json.load(open(fp, encoding="utf-8"))
+            now = dt.datetime.now(dt.timezone.utc)
+            old_s = []
+            for sid, ent in (fj.get("series") or {}).items():
+                t = dt.datetime.fromisoformat(str(ent.get("fetched_at")))
+                if t.tzinfo is None: t = t.replace(tzinfo=dt.timezone.utc)
+                h = (now - t).total_seconds() / 3600
+                if h > 72: old_s.append(f"{sid}（{h:.0f}h）")
+            if old_s:
+                warn(f"feeds/fred.json 有序列超過 72 小時沒更新（引擎 96 小時後拒用）：{old_s}；查 ~/Library/Logs/bubble-twexport.log")
+            else:
+                ok(f"feeds/fred.json {len(fj.get('series') or {})} 條序列都在 72 小時內")
+        except Exception as ex:
+            warn(f"feeds/fred.json 解析失敗：{ex}")
+    elif fred_trouble and not os.path.exists(fp):
+        warn("FRED 有失敗、而 feeds/fred.json 不存在：Mac 端 scripts/fetch_feeds.py 還沒跑過（MAINTENANCE §6.32）")
     # §9 的反向規則：白名單裡的來源若已連續成功夠久，就該退場，否則它會安靜地留著，
     # 下次真的壞掉只會是 WARN 而不是 FAIL。沒有 streak 欄位代表引擎還沒跑過新版，不報錯。
     # 抓不到就 WARN，不是靜默跳過照印 PASS——後者可以無聲關掉整個比對，

@@ -1,7 +1,7 @@
 # AI 泡沫監控儀表板 · 維護說明
 
 > 規格看 `AGENT_BRIEF.md`。這一份放**怎麼改、踩過什麼坑、為什麼是現在這樣**。
-> 最後修訂 2026-11-30
+> 最後修訂 2026-12-21
 
 ---
 
@@ -46,7 +46,7 @@
 ## 3. 部署與發布（v2.2.9 改制，2026-08-23；前身見 §6.11）
 
 - 日常資料更新走 GitHub Actions，**不需要人介入**。
-- **每週覆核是雲端排程任務、夾帶 `/Users/macmini/outbox`**（排程「Bubble weekly 0900」，台北週一 09:00；2026-09-24 重建，09-28 查證）。它在雲端容器裡研究與改檔，再用 `mcp__remote-devices__device_commit_files` 把兩個草稿寫進 Mac 的 outbox、用 `device_bash` 讀回執；**寫進容器自己的 `~/outbox` 等於沒交**。發布由 launchd 的 `com.kenny.kbpublish.bubble` 每 60 秒跑 `scripts/auto_publish.py` 接手。工作區在 `~/Projects/ai-bubble-monitor`（**刻意在 iCloud 之外**）。
+- **每週覆核是雲端排程任務、夾帶 `/Users/macmini/outbox`**（排程「Bubble weekly 0900」，台北週一 09:00；2026-09-24 重建，09-28 查證）。它在雲端容器裡研究與改檔，再用 `mcp__remote-devices__device_commit_files` 把兩個草稿寫進 Mac 的 outbox、用 `device_bash` 讀回執；**寫進容器自己的 `~/outbox` 等於沒交**。發布由 launchd 的 `com.kenny.kbpublish.bubble` 每 60 秒跑 `scripts/auto_publish.py` 接手。工作區在 `~/Projects/ai-bubble-monitor`（**刻意在 iCloud 之外**）；2026-12-21 起覆核也取得它的存取，**只用於回執 exit 4／`dirty` 時留底並原地還原**（brief §8.3、本檔 §6.33）。
 - **兩條交付路徑，用途不同**：
 
   | 改了什麼 | 怎麼交 | 誰發 |
@@ -56,7 +56,7 @@
 
   **`auto_publish.py` 只認 `data-*.json` 的 glob**，patch 放進 outbox 不會有人理它。
 - **兩道閘門在發布器裡**：`gate.py` 與 `healthcheck.py`，任一 FAIL 就還原工作區、把草稿改名 `.parked` 且不再重試（內容問題不會自己好）。推送類失敗留著草稿下一輪再試，累計 30 次才 park。**所以「healthcheck FAIL 必須是 0」沒有例外**——包含 `fresh`。
-- **回執與心跳**：每次發布寫 `~/outbox/bubble/<日期>.receipt.json`，`exit 0` 才算上線。空輪次不印任何東西，但會**覆寫** `~/outbox/bubble/.heartbeat` 並回 **13**（`EMPTY_ROUND`）——那是判斷「發布器還活著嗎」的唯一觀測點，**沒有回執時先看心跳再下結論**（2026-08-23 曾因此被連續兩次誤判成「從沒跑過」）。改 plist 時確認沒有 `KeepAlive`／`SuccessfulExit`，否則 13 會被當失敗而不斷重生。
+- **回執與心跳**：每次發布寫 `~/outbox/bubble/<日期>.receipt.json`，`exit 0` 才算上線。空輪次不印任何東西，但會**覆寫** `~/outbox/bubble/.heartbeat` 並回 **13**（`EMPTY_ROUND`）——那是判斷「發布器還活著嗎」的唯一觀測點，**沒有回執時先看心跳再下結論**（2026-08-23 曾因此被連續兩次誤判成「從沒跑過」）。改 plist 時確認沒有 `KeepAlive`／`SuccessfulExit`，否則 13 會被當失敗而不斷重生。**exit 4／`dirty`**＝工作區有未提交改動，發布器每分鐘重試、永遠不會自己好，處置見 brief §8.3。
 - **不要自己 `git push`。** 雲端推不動（下一條）；就算在本機推得動，閘門也在 `auto_publish.py` 裡；繞過它就是繞過閘門。**不索取、不使用、不顯示任何 token。**
 - **雲端工作階段（每週覆核與維護都是）對本 repo 只有讀、沒有寫**：clone／fetch 走公開 URL，push 一律被平台的 git proxy 擋（403「not in this session's authorized repository set」），自備 PAT 也無效（2026-07 平台變更，上游回報 anthropics/claude-code#76248）。**不要重試、不要繞路。** 原存於排程 prompt 的 PAT 已於 2026-08-10 移除。
 - `bubble-publish`（zsh 函數，正本 `~/.bubble-publish.zsh`）保留為**手動覆寫**，抓 `~/Downloads` 的草稿。
@@ -135,18 +135,18 @@
 
   | 想驗到 | 實際起點 | 涵蓋事件 |
   |---|---|---|
-  | 非質化 16 項全部同時有值 | **2018 下半年**（卡在 `rpo`，ASC 606 生效） | 2020、2022 |
+  | 非質化 17 項全部同時有值 | **2018 下半年**（卡在 `rpo`，ASC 606 生效） | 2020、2022 |
   | 剔除 `rpo`／`orclbond`／`mag7`／`ccc` | **2010**（XBRL 強制申報起點） | 2011、2015-16、2018、2020、2022 |
   | 只跑 L1 價格／動能組 | **2003**（SOXX 2001 成立＋24 月窗） | 2008 起 |
   | 2000＋2008＋2020＋2022 全涵蓋 | **只有 `cape`**（1881 起） | 全部 |
 
-  **永遠驗不動的有 9 項**：質化六項，加上 `mag7`（免金鑰拿不到歷史 S&P 500 總市值，分母不存在）、`orclbond`（該債 2025 才發行，且 FINRA 連 2025-04 前的成交歷史都下架）、`ccc`（FRED 只剩 3 年，CCC 這一層沒有免費長歷史代理品）。`senti` 也重建不了——AAII 完整歷史要付費、CBOE 免費歷史停在 2019-10、CNN F&G 只有滾動一年，**四個成分沒有任何一段時間齊備**。
+  **永遠驗不動的有 10 項**：質化六項，加上 `adopt_pace`（Census BTOS 的 AI 題組 2025-12 才有）、`mag7`（免金鑰拿不到歷史 S&P 500 總市值，分母不存在）、`orclbond`（該債 2025 才發行，且 FINRA 連 2025-04 前的成交歷史都下架）、`ccc`（FRED 只剩 3 年，CCC 這一層沒有免費長歷史代理品）。`senti` 也重建不了——AAII 完整歷史要付費、CBOE 免費歷史停在 2019-10、CNN F&G 只有滾動一年，**四個成分沒有任何一段時間齊備**。
 
   **最刺的一條**：`gsy_runup` 是唯一有文獻校準的錨點，而 SOXX 這檔 ETF 2001 年才成立——**它自己也回不到 2000**。用它的門檻談 2000 年網通泡沫，永遠只能是專家判斷。
 
-  **第一階段的工具（已跑完）**：`scripts/backtest.py` ＋ `.github/workflows/backtest.yml`（**只手動觸發**），產出在 `backtest/`。抓取固定在 Actions runner 上跑——理由是可重現、不佔本機、且與每日管線同一個環境，**不是因為連不到**（覆核的執行環境換過兩次、網路能力每次不同；為什麼仍然不自己抓見 `AGENT_BRIEF.md` §8.3）。它只驗 `gsy_runup` 那一項：**如果連唯一有機率意義的那個錨點都驗不出來，其餘 21 項的專家判斷就更沒有立足點**。產出進 `backtest/`，該路徑已排除在每日 workflow 的 push 觸發之外，也不碰 `data.json`。
+  **第一階段的工具（已跑完）**：`scripts/backtest.py` ＋ `.github/workflows/backtest.yml`（**只手動觸發**），產出在 `backtest/`。抓取固定在 Actions runner 上跑——理由是可重現、不佔本機、且與每日管線同一個環境，**不是因為連不到**（覆核的執行環境換過兩次、網路能力每次不同；為什麼仍然不自己抓見 `AGENT_BRIEF.md` §8.3）。它只驗 `gsy_runup` 那一項：**如果連唯一有機率意義的那個錨點都驗不出來，其餘 22 項的專家判斷就更沒有立足點**。產出進 `backtest/`，該路徑已排除在每日 workflow 的 push 觸發之外，也不碰 `data.json`。
   **樣本數會是個位數**，所以結論只能是「與文獻方向一致／不一致」，不可能是統計顯著性——這一點要先寫進報告，不要事後假裝樣本夠。
-- **質化指標佔 28.9% 權重**（L1 3.9%＋L2 15.0%＋L3 10.0%），漂移風險真實存在。防線只有「`note` 必須記錄上週分數與變動理由」這一條。加減指標會改變這個數字，改完要回頭更正 `AGENT_BRIEF.md` 第 4.5 節與這一行。
+- **質化指標佔 27.5% 權重**（L1 3.9%＋L2 15.0%＋L3 8.6%；2026-12-02 L3 加入 `adopt_pace` 前為 28.9%），漂移風險真實存在。防線只有「`note` 必須記錄上週分數與變動理由」這一條。加減指標會改變這個數字，改完要回頭更正 `AGENT_BRIEF.md` 第 4.5 節與這一行。
 
 ---
 
@@ -920,7 +920,7 @@ shillerdata.com，後者連不到）；currentmarketvaluation.com 是季更新�
 同一天稍後 Actions 那一輪又失敗。雲端容器也連不到 `opendata.customs.gov.tw`。結論：**關務署擋雲端 IP，不是網站壞了**。
 
 **做法（v2.4.1）**：三層來源，寫在 `f_twexport()`。
-① **Mac 端抓**：`scripts/fetch_tw_export.py` 直接 import 引擎的 `tw_customs_export_yoy()`（同一把尺），
+① **Mac 端抓**：`scripts/fetch_tw_export.py`（v2.5.2 起邏輯在 `fetch_feeds.py`，§6.32）直接 import 引擎的 `tw_customs_export_yoy()`（同一把尺），
 寫 `feeds/tw_export.json` 推上 main；launchd `com.kenny.bubble.twexport` 每天 05:40 跑，比 Actions 早 50 分鐘。
 只在月份或數值改變時才推（一個月一次），而 `feeds/**` 加進 workflow 的 `paths-ignore`，推了不會連帶跑一輪。
 ② **Actions 直連**：留著，以防哪天解封。
@@ -1001,3 +1001,40 @@ GitHub Actions 的 runner IP 也是共用的，同樣的事會發生。平面檔
 
 **同一個指數的另一份**：Kenny 的 Claude 儀表板「入門門檻指數」（claude.ai artifact，雲端排程每月 12 日更新），
 計算與本段相同。兩邊各自抓資料，不互相讀；如果其中一邊改了方法，另一邊要一起改。
+
+### 6.32 2026-12-21：FRED 擋 Actions——十條序列全斷，改由 Mac 端 feed
+
+**經過**：12-19 那次自動更新，FRED 九個 attempt（HY、CCC、IG、CPI、FEDFUNDS、DGS10、Sahm，加兩個磚塊）同時失敗；
+12-21 再失敗一次，`failrun`＝2，healthcheck 判 FAIL——下一次每週覆核（12-28）會被閘門擋住。
+`FRED VIX` 看起來是成功，其實是落到 yfinance 第二層。雲端容器抓 `fredgraph.csv` 回 **403 Access Denied（Akamai）**。
+九條全走同一個端點、同一天一起壞，結論與 §6.29 同型：**FRED 擋雲端 IP，不是序列下架**。
+
+**做法（v2.5.2）**：
+- 引擎：`fred()` 拆成 `fred_direct()`（原本的直連）＋讀 `feeds/fred.json` 的備援。**先直連、失敗才讀檔**，觀測值與日期都是 FRED 原樣，`asof` 照樣誠實，attempt 算成功。
+- feed 逐條記 `fetched_at`，**超過 96 小時（`FRED_FEED_MAXAGE_H`）就拒用**——那條照常失敗、沿用舊值、走 §6.26 的分級。逐條而不是整份一個時間：Mac 端某一條抓失敗時會沿用那條的舊資料，共用時間就會替它謊報新鮮度。
+- 引擎用到的序列列在 `FRED_SERIES`；`--selftest` 掃原始碼，有 `fred("X")` 不在表上就失敗，也檢查 `FRED_FEED_DAYS` ≥ 任何一處的 `days=`。
+- Mac 端：§6.29 的 `fetch_tw_export.py` 邏輯搬到 `scripts/fetch_feeds.py`，加上 FRED 那一步；`fetch_tw_export.py` 只轉呼叫它，**plist 不用改、不用重新 load**。FRED 每天改寫、每天推一次（`feeds/**` 在 `paths-ignore` 裡，不會連帶跑 Actions）。
+- 可見性：用到 feed 的序列寫進 `meta.lastAutoRun.feed`，healthcheck WARN；feed 有序列超過 72 小時沒更新也 WARN（比引擎拒用早一天）；feed 不存在而 FRED 有失敗時 WARN「還沒跑過」。後兩條只在 FRED 有狀況時才看，直連解封、Mac 端停掉時不會天天叫。
+
+**未驗證的前提**：Mac 本機（住宅 IP）抓 FRED 會成功。§6.29 的關務署是實測過的，這次沒辦法在交付前實測——套 patch 後在工作區**不帶 `--no-push`** 跑一次 `fetch_feeds.py` 就是驗證（`--no-push` 會在發布器的工作區留下沒 commit 的 feed 檔，發布器回 exit 4，要試跑得換個 clone）。輸出裡 FRED 那行是 `0/9` 就是 Mac 也被擋，退回下面被否決的 ①。
+
+**VIX 刻意不吃 feed**：`f_vixv` 原本是「FRED 失敗 → yfinance」，feed 05:40 抓、比 06:30 的 yfinance 至少舊一天，所以它改用 `fred_direct()`，順序不變。
+
+**feed 推送失敗不留 dirty**：`fetch_feeds.py` 的 commit 失敗會把 feed 檔還原（`git checkout HEAD --`，新檔則退出索引再刪），push 失敗則 commit 留在本地、工作區乾淨，下次推送帶上——否則發布器會回 exit 4、每週覆核跟著卡住（§6.33）。
+
+**被否決的**：① FRED 官方 API（`api.stlouisfed.org`）＋金鑰 secret——要另外申請金鑰、改「全部來源免金鑰」的說法，而且不確定那個端點不在同一道 Akamai 後面；留作 Mac 也被擋時的下一步。② 每條找替代來源——十條各換一把尺（§6.27 同一條理由）。③ 把 FRED 加進 `KNOWN_FAIL`——信用層與六個觸發器會安靜地停在舊值（§6.26）。
+
+### 6.33 2026-12-21：發布器工作區有未提交改動，覆核連卡四次 exit 4
+
+**經過**：12-21 覆核的草稿 09:04 送進 outbox，發布器每分鐘回 exit 4（`phase: dirty`）：`~/Projects/ai-bubble-monitor` 的 `index.html`
+有一份 12-19 21:40 留下、沒有 commit 的前端修改（寬表格捲動提示、chip 不斷行、`note` 的 `**粗體**`）。發布器碰到髒工作區**不 park、每分鐘重試**，
+所以它不會自己好也不會自己放棄；推播照樣出去，網站沒更新。
+
+**處置**：取得該資料夾的存取，先把 diff 存成 `~/outbox/bubble/wip-index-2026-12-19.patch`（＋整檔副本），
+再用 `git show HEAD:index.html > index.html` 原地還原——**不用 `git checkout`**，因為橋上不能刪檔、git 換檔要先刪，會留 `.lock`。
+09:13 回執 exit 0（`cf7dee8`）。那份前端修改隨 v2.5.2 的 patch 正式進版控。
+
+**改成規則**：Kenny 核准覆核以後照這個做（brief §8.3、排程 prompt 第 6 步），只處理已追蹤檔的修改；未追蹤檔、刪除、git 進行中的操作一律不動、推播請人處理。
+
+**根因沒有修**：維護工作階段改完沒 commit 就離開。工作區同時是發布器與 feed 的地盤，**維護不該在那裡改東西**（§3）——這次的改動很可能是在那裡直接做的。
+

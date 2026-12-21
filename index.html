@@ -60,6 +60,8 @@ h3{font-size:15px;font-weight:800}
 .tabs::-webkit-scrollbar{display:none}
 /* 分頁按鈕不壓縮（flex:none）：窄螢幕改為橫向滑動，不再互相重疊（2026-12-16 修，原本 390px 下六顆擠進 358px）。
    .more 由 JS 判斷：右邊還有分頁時淡出邊緣，提示可以滑。 */
+/* 寬表格的捲動框（.hs）：右邊還有欄位時同樣淡出（2026-12-16） */
+.hs.more{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent)}
 .tabs.more{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent)}
 .tab{flex:none;border:0;border-bottom:4px solid transparent;background:transparent;color:#0b0b0b;padding:10px 14px 8px;min-height:46px;
   font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap;opacity:.75}
@@ -70,7 +72,7 @@ section.pane{display:none} section.pane.on{display:block}
 .heroRow{display:flex;gap:26px;align-items:flex-start;flex-wrap:wrap}
 .heroNum{font-size:60px;font-weight:800;line-height:1.05}
 .heroNum small{font-size:20px;color:var(--muted);font-weight:500}
-.chip{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:600;border:1px solid var(--border)}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:600;border:1px solid var(--border);white-space:nowrap;flex:none}   /* 狀態標籤不斷行（原本窄卡片會擠成「黃・警／戒」） */
 .chip .dot{width:8px;height:8px;border-radius:50%}
 .meterWrap{flex:1;min-width:280px}
 .zoneBar{position:relative;height:14px;border-radius:7px;overflow:hidden;display:flex;margin:8px 0 4px}
@@ -262,7 +264,7 @@ ul.tight{padding-left:18px;font-size:13px} ul.tight li{margin:4px 0}
     <div class="card">
       <details open>
         <summary>指標總表（表格檢視）</summary>
-        <div style="overflow-x:auto;margin-top:8px"><table id="indTable"></table></div>
+        <div class="hs" style="overflow-x:auto;margin-top:8px"><table id="indTable"></table></div>
       </details>
     </div>
   </section>
@@ -289,7 +291,7 @@ ul.tight{padding-left:18px;font-size:13px} ul.tight li{margin:4px 0}
     </div>
     <div class="card">
       <h2>AI 供應鏈月營收引擎<span class="mut" style="font-weight:400" id="twRevMonth"></span></h2>
-      <div style="overflow-x:auto"><table id="twRevTable"></table></div>
+      <div class="hs" style="overflow-x:auto"><table id="twRevTable"></table></div>
       <div class="mut" style="margin-top:6px">資料：TWSE 公開資訊觀測站月營收（官方年增率欄位），每月 10 日後自動更新。台灣供應鏈的月營收是全球 AI 硬體資本開支的「出貨速度計」——比美股財報快一到兩個月反映需求轉折。</div>
     </div>
     <div class="dimSection"><div class="cards" id="twCards"></div></div>
@@ -453,12 +455,12 @@ ul.tight{padding-left:18px;font-size:13px} ul.tight li{margin:4px 0}
     <div class="card">
       <h2>計分方法</h2>
       <p style="font-size:13px">每項指標以<b>分段線性函數</b>將原始值映射為 0-100 溫度分（錨點對照 2000 年網路泡沫類比值與歷史分位），質化指標（<span id="mQualNames">—</span>）依公開評分準則人工評定並附證據。<b>層分數＝該層有分數的指標等權平均</b>（指標刻意沒有個別權重——那等於多開幾十個可以偷偷調的旋鈕；加減指標本身就是在調權重）；<b>綜合溫度＝Σ 層權重 × 層分數</b>。另外把「有沒有撐」拆成第二軸：熱度＝(L1+L2)/2、支撐＝100−L3，兩者交叉成象限。溫度區間：<span id="mZones">—</span>。</p>
-      <div style="overflow-x:auto;margin-top:10px"><table id="wTable"></table></div>
+      <div class="hs" style="overflow-x:auto;margin-top:10px"><table id="wTable"></table></div>
     </div>
     <div class="card">
       <h2>資料來源與自動更新</h2>
       <p style="font-size:13px">量化欄位由 GitHub Actions <b>每交易日（台北時間週二至週六清晨）</b>自動更新：重新抓取下表全部來源 → 重算指標、層分數、綜合溫度與象限 → 附加歷史快照 → 重建網站。質化與低頻欄位另由排程任務<b>每週一（台北時間）</b>人工覆核一次。全部來源皆為公開、免費、無需 API 金鑰。</p>
-      <div style="overflow-x:auto;margin-top:10px"><table id="srcTable"></table></div>
+      <div class="hs" style="overflow-x:auto;margin-top:10px"><table id="srcTable"></table></div>
       <h3 style="margin-top:14px">誠實聲明（已知局限）</h3>
       <ul class="tight">
         <li>市場報價來自公開網頁快照，可能延遲一至數個交易日；財報數據（EDGAR XBRL）為精確值但存在申報時滯（季報後常態 6–10 週）。</li>
@@ -468,7 +470,7 @@ ul.tight{padding-left:18px;font-size:13px} ul.tight li{margin:4px 0}
         <li>泡沫無法被精準預測。本儀表板的目標是「監測結構惡化的速度與順序」，不是擇時工具。</li>
       </ul>
       <h3 style="margin-top:14px">歷史快照</h3>
-      <div style="overflow-x:auto;margin-top:6px"><table id="histTable"></table></div>
+      <div class="hs" style="overflow-x:auto;margin-top:6px"><table id="histTable"></table></div>
     </div>
     <div class="foot">
       框架依據：中金《如何監測AI泡沫？》（華爾街見聞 2026-07-14）之四維體系，經本儀表板評估修正為<b>三層頻率架構</b>（L1 市場與情緒／L2 資金與信用／L3 基本面兌現），共 <span id="mIndCount">—</span> 項指標，另加<span class="trigN">—</span>項不進分數的引爆觸發器。
@@ -500,6 +502,9 @@ const ZL = {green:"綠・低溫", yellow:"黃・警戒", orange:"橘・偏熱", 
 const zlText = z => (ZL[z] || "").replace(/^..・/, "");
 const zoneOf = s => (s==null?"pending":(s<33?"green":(s<67?"yellow":(s<84?"orange":"red"))));
 const esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+/* 指標說明裡的 **粗體**：先跳脫再轉 <strong>（2026-12-16：data.json 有一則 note 帶 **，原本原樣露出）。
+   粗體內可以有單一個 *（例如「80% 是引用*」），所以內文只排除換行。 */
+const md = t => esc(t ?? "").replace(/\*\*([^\n]+?)\*\*/g, "<strong>$1</strong>");
 const fmt1 = v => Number(v).toLocaleString("en-US",{maximumFractionDigits:1});
 
 /* ---------- meta / theme / tabs ---------- */
@@ -521,6 +526,12 @@ document.querySelectorAll(".tab").forEach(b => b.onclick = () => {
   t.addEventListener("scroll", hint, {passive:true}); addEventListener("resize", hint); hint();
   t.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () =>
     b.scrollIntoView({block:"nearest", inline:"nearest", behavior:"smooth"})));
+  /* 寬表格的捲動框同一套提示。表格是之後才畫的、分頁切換前寬度是 0，所以載入完與每次切分頁都重算。 */
+  const hs = () => document.querySelectorAll(".hs").forEach(w =>
+    w.classList.toggle("more", w.scrollLeft + w.clientWidth < w.scrollWidth - 2));
+  document.querySelectorAll(".hs").forEach(w => w.addEventListener("scroll", hs, {passive:true}));
+  addEventListener("resize", hs); addEventListener("load", hs);
+  t.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => setTimeout(hs, 0)));
 })();
 
 /* ---------- chips / meters ---------- */
@@ -744,7 +755,7 @@ document.querySelectorAll("[data-ind-sub]").forEach(el => {
   setTxt("evalStagePhase", cur == null ? "—"
     : cur >= 4 ? `早已走完，目前在第四階段（${stageName(4)}）`
     : cur >= 3.5 ? `早已走完，第三階段（${stageName(3)}）已進入後段`
-    : cur >= 3 ? "已走完，正進入第三階段（擴散至弱資質）"
+    : cur >= 3 ? `已走完，正進入第三階段（${stageName(3)}）`
     : cur >= 2.5 ? "不是「即將進入」，而是已全面展開（後段）"
     : cur >= 2 ? "已經展開"
     : "尚未展開");
@@ -966,7 +977,7 @@ $("indSections").innerHTML = DIMS.map(dk => {
         <div class="top"><span class="nm">${esc(i.name)}</span>${chip(i.zone || zoneOf(i.score))}</div>
         <div><span class="val">${esc(i.disp)}</span>${i.sub?`<span class="mut">　${esc(i.sub)}</span>`:""}</div>
         ${stripHTML(i.score)}
-        <div class="note">${esc(i.note)}</div>
+        <div class="note">${md(i.note)}</div>
         <div class="meta">
           <span>${esc(i.dir)}${i.qual?"（質化）":""}</span>
           <span>${i.fresh==="stale"?`<span class="stale">⚠ 資料延遲</span>　`:""}${esc(i.asof)}・<a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.src)}</a></span>
@@ -994,7 +1005,7 @@ $("twCards").innerHTML = (DATA.tw.items || []).map(i => `
     <div class="top"><span class="nm">${esc(i.name)}</span>${chip(zoneOf(i.score))}</div>
     <div><span class="val">${esc(i.disp)}</span>${i.sub?`<span class="mut">　${esc(i.sub)}</span>`:""}</div>
     ${stripHTML(i.score)}
-    <div class="note">${esc(i.note)}</div>
+    <div class="note">${md(i.note)}</div>
     <div class="meta"><span></span><span>${esc(i.asof)}・${i.url?`<a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.src)}</a>`:esc(i.src)}</span></div>
   </div>`).join("");
 
@@ -1073,11 +1084,14 @@ $("wTable").innerHTML = `<tr><th>維度</th><th>權重</th><th>指標數</th><th
    質化指標的頻率不是一律「週」——對照 AGENT_BRIEF §4.5 的 QUAL_MAXAGE 分級：
    narrative／circular／weakcredit 每週覆核、tokens 月度第三方彙整、vc／cloudrev 季度。 */
 const QF = new Set(["capexocf","fcf","dnagap","debt","rpo"]);
+/* 非財報、也不是每交易日的自動項。adopt_pace 是 Census BTOS 雙週調查（IND_MAXAGE 45 天），
+   原本落到「每交易日」那一格（2026-12-21 漂移稽核）。 */
+const AUTOF = {adopt_pace:"雙週（Census BTOS）"};
 const QUALF = {narrative:"週（質化評估）", circular:"週（質化評估）", weakcredit:"週（質化評估）",
                tokens:"月（第三方彙整）", vc:"季（質化評估）", cloudrev:"季（財報季更新）"};
 $("srcTable").innerHTML = `<tr><th>指標</th><th>來源</th><th>更新頻率</th><th>方式</th></tr>` +
   DATA.indicators.map(i => `<tr><td>${esc(i.name)}</td><td><a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.src)}</a></td>
-    <td>${QF.has(i.id)?"季（財報）":i.qual?(QUALF[i.id]||"月（質化評估）"):"每交易日"}</td>
+    <td>${QF.has(i.id)?"季（財報）":i.qual?(QUALF[i.id]||"月（質化評估）"):(AUTOF[i.id]||"每交易日")}</td>
     <td>${i.qual?"WebSearch＋評分準則":"自動抓取"}</td></tr>`).join("");
 $("histTable").innerHTML = `<tr><th>日期</th><th>綜合</th>${DIMS.map(d=>`<th>${esc(DATA.dimMeta[d].name.slice(0,2))}</th>`).join("")}<th>台股</th></tr>` +
   DATA.history.map(h => `<tr><td>${esc(h.date)}</td><td class="num"><b>${h.composite ?? "—"}</b></td>

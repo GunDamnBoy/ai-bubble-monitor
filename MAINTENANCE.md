@@ -1016,13 +1016,15 @@ GitHub Actions 的 runner IP 也是共用的，同樣的事會發生。平面檔
 - Mac 端：§6.29 的 `fetch_tw_export.py` 邏輯搬到 `scripts/fetch_feeds.py`，加上 FRED 那一步；`fetch_tw_export.py` 只轉呼叫它，**plist 不用改、不用重新 load**。FRED 每天改寫、每天推一次（`feeds/**` 在 `paths-ignore` 裡，不會連帶跑 Actions）。
 - 可見性：用到 feed 的序列寫進 `meta.lastAutoRun.feed`，healthcheck WARN；feed 有序列超過 72 小時沒更新也 WARN（比引擎拒用早一天）；feed 不存在而 FRED 有失敗時 WARN「還沒跑過」。後兩條只在 FRED 有狀況時才看，直連解封、Mac 端停掉時不會天天叫。
 
-**未驗證的前提**：Mac 本機（住宅 IP）抓 FRED 會成功。§6.29 的關務署是實測過的，這次沒辦法在交付前實測——套 patch 後在工作區**不帶 `--no-push`** 跑一次 `fetch_feeds.py` 就是驗證（`--no-push` 會在發布器的工作區留下沒 commit 的 feed 檔，發布器回 exit 4，要試跑得換個 clone）。輸出裡 FRED 那行是 `0/9` 就是 Mac 也被擋，退回下面被否決的 ①。
+**這個前提錯了（同日實測）**：Mac 本機（住宅 IP）抓 FRED 會成功。§6.29 的關務署是實測過的，這次沒辦法在交付前實測——套 patch 後在工作區**不帶 `--no-push`** 跑一次 `fetch_feeds.py` 就是驗證（`--no-push` 會在發布器的工作區留下沒 commit 的 feed 檔，發布器回 exit 4，要試跑得換個 clone）。輸出裡 FRED 那行是 `0/9` 就是 Mac 也被擋，退回下面被否決的 ①。
+
+**實測結果（v2.5.3）**：Kenny 在 Mac 上跑，九條全部 `403 Client Error: Forbidden`——**擋的不是雲端 IP，是 `fredgraph.csv` 這個端點對程式存取**。所以 ① 從「被否決」變成主路：`fred_api()` 走官方 API，金鑰放 repo secret `FRED_API_KEY`（比照 `BLS_API_KEY`、`CENSUS_API_KEY` 的先例），由 workflow 的 update 步驟以環境變數傳入。**金鑰外洩的坑**：`requests` 的 `HTTPError` 會把整個 URL（含 `api_key=`）放進訊息，而 `attempt()` 把例外原樣寫進公開的 Actions 日誌——所以 `fred_api()` 自己發請求、例外只帶狀態碼與例外類別名，selftest 用假金鑰驗兩種失敗路徑都不會漏。csv 與 Mac 端 feed 留著當後兩層：feed 要在 Mac 上也有金鑰才會有東西（目前 plist 沒帶，所以實際上是空層），不想放金鑰進 plist 就讓它空著。網站上「全部來源無需 API 金鑰」那句一併改掉（BLS 早就要金鑰了，那句本來就過期）。
 
 **VIX 刻意不吃 feed**：`f_vixv` 原本是「FRED 失敗 → yfinance」，feed 05:40 抓、比 06:30 的 yfinance 至少舊一天，所以它改用 `fred_direct()`，順序不變。
 
 **feed 推送失敗不留 dirty**：`fetch_feeds.py` 的 commit 失敗會把 feed 檔還原（`git checkout HEAD --`，新檔則退出索引再刪），push 失敗則 commit 留在本地、工作區乾淨，下次推送帶上——否則發布器會回 exit 4、每週覆核跟著卡住（§6.33）。
 
-**被否決的**：① FRED 官方 API（`api.stlouisfed.org`）＋金鑰 secret——要另外申請金鑰、改「全部來源免金鑰」的說法，而且不確定那個端點不在同一道 Akamai 後面；留作 Mac 也被擋時的下一步。② 每條找替代來源——十條各換一把尺（§6.27 同一條理由）。③ 把 FRED 加進 `KNOWN_FAIL`——信用層與六個觸發器會安靜地停在舊值（§6.26）。
+**當初被否決、後來採用的**：① FRED 官方 API（`api.stlouisfed.org`）＋金鑰 secret——原本嫌要另外申請金鑰、改「全部來源免金鑰」的說法；Mac 實測也被擋後改為主路（見上）。**還沒驗證的是 API 端點本身會不會也被擋**：push 後第一輪 Actions 的 `meta.lastAutoRun` 就是答案。② 每條找替代來源——十條各換一把尺（§6.27 同一條理由）。③ 把 FRED 加進 `KNOWN_FAIL`——信用層與六個觸發器會安靜地停在舊值（§6.26）。
 
 ### 6.33 2026-12-21：發布器工作區有未提交改動，覆核連卡四次 exit 4
 

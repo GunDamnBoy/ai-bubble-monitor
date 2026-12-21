@@ -900,6 +900,11 @@ def check_brief(repo, d):
             ok("workflow 具備 pages: write 權限")
         else:
             bad("workflow 缺少 pages: write 權限")
+        # FRED 的 csv 端點擋自動抓取（§6.32），只剩官方 API 會成功；workflow 沒把 secret 傳進去，十條序列就只能靠 Mac 端 feed
+        if "FRED_API_KEY: ${{ secrets.FRED_API_KEY }}" in y:
+            ok("workflow 把 FRED_API_KEY secret 傳給引擎")
+        else:
+            warn("workflow 沒把 FRED_API_KEY 傳給引擎：FRED 只能退回 csv（被擋）與 Mac 端 feed（MAINTENANCE §6.32）")
     else:
         bad("找不到 .github/workflows/update.yml")
 

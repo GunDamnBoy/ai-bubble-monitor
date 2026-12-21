@@ -25,6 +25,10 @@ jobs:
       # 自己跨過去的。釘住版本，要升就是一次刻意的 commit。
       - run: pip install "requests==2.34.2" "yfinance==1.6.0"
       - name: update data (failures keep old values)
+        # FRED 的 fredgraph.csv 自 2026-12-19 起對 Actions 回 403，改走官方 API（MAINTENANCE §6.32）。
+        # 沒設這個 secret 時引擎退回 csv → Mac 端 feed，照常降級，不會讓整輪失敗。
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: python scripts/update_data.py
       # 閘門在 commit 之前。降級的產出不准蓋掉線上那份好資料。
       # **`set -o pipefail` 是必要的，不是裝飾。** Actions 的預設 shell 是 `bash -e`

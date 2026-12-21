@@ -2,7 +2,7 @@
 
 > 這份是**現在的規格與判斷規則**，是本系統的唯一真相來源。
 > 每週質化覆核排程每次執行前完整讀一次。事故經過與被否決的選項寫在 `MAINTENANCE.md` 第 6 節，不要寫進這裡。
-> 版本：**v2.5.2（三層頻率架構）**｜最後修訂 2026-12-21
+> 版本：**v2.5.3（三層頻率架構）**｜最後修訂 2026-12-21
 
 ---
 
@@ -564,7 +564,7 @@ L1 除 `narrative` 外全部、L2 除三項質化外全部、L3 除 `cloudrev`�
 
 **`multpl CAPE` 不在這張表上，但它有引擎內建的降級**：失敗時以 SPY 價格推估最多 45 天（§4.1），推估期間 attempt 照樣算成功、由 `healthcheck.py` 的 WARN 提醒。超過 45 天它就回到一般的失敗分級。
 
-**FRED 也不在這張表上，但有 Mac 端 feed 備援**（v2.5.2，2026-12-21）：FRED 自 2026-12-19 起對 Actions 的 IP 回 403（Akamai），十條序列（`FRED_SERIES`）全斷。比照 `tw_export`，Mac 端 `scripts/fetch_feeds.py`（launchd `com.kenny.bubble.twexport` 每天 05:40，入口仍是 `fetch_tw_export.py`）用引擎的 `fred_direct()` 抓、寫 `feeds/fred.json` 推上來；引擎的 `fred()` **先直連、失敗才讀檔**，觀測值與日期都是 FRED 原樣，所以 `asof` 照樣誠實、attempt 算成功。feed 逐條記抓取時間，**超過 96 小時（`FRED_FEED_MAXAGE_H`）就拒用**，那條照常失敗、沿用舊值、走一般的失敗分級。`healthcheck.py` 有三條相關 WARN（年紀那兩條只在 FRED 用到 feed 或有失敗時才看）：① 用到 feed 的序列（記在 `meta.lastAutoRun.feed`）——預期內，直連仍被擋；② feed 有序列超過 72 小時沒更新——Mac 端停了，先查 `~/Library/Logs/bubble-twexport.log`；③ FRED 有失敗而 `feeds/fred.json` 不存在——Mac 端還沒跑過。VIX 例外：`f_vixv` 刻意用 `fred_direct()`、失敗走 yfinance，不吃 feed（feed 比 yfinance 舊一天）。理由見 `MAINTENANCE.md` §6.32。
+**FRED 也不在這張表上，走官方 API，另有 Mac 端 feed 備援**（v2.5.2／v2.5.3，2026-12-21）：FRED 的 `fredgraph.csv` 自 2026-12-19 起回 403（Akamai），**Actions、雲端容器、連 Mac 本機都被擋**，十條序列全斷。現在 `fred_direct()` 先走官方 API（`api.stlouisfed.org`，repo secret `FRED_API_KEY`，workflow 的 update 步驟傳入；**金鑰不會出現在 log**——`fred_api()` 自己發請求、例外只帶狀態碼，selftest 守著），沒金鑰或失敗才試 csv。再往下一層，比照 `tw_export`，Mac 端 `scripts/fetch_feeds.py`（launchd `com.kenny.bubble.twexport` 每天 05:40，入口仍是 `fetch_tw_export.py`）用引擎的 `fred_direct()` 抓、寫 `feeds/fred.json` 推上來；引擎的 `fred()` **先直連、失敗才讀檔**，觀測值與日期都是 FRED 原樣，所以 `asof` 照樣誠實、attempt 算成功。feed 逐條記抓取時間，**超過 96 小時（`FRED_FEED_MAXAGE_H`）就拒用**，那條照常失敗、沿用舊值、走一般的失敗分級。`healthcheck.py` 有三條相關 WARN（年紀那兩條只在 FRED 用到 feed 或有失敗時才看）：① 用到 feed 的序列（記在 `meta.lastAutoRun.feed`）——預期內，直連仍被擋；② feed 有序列超過 72 小時沒更新——Mac 端停了，先查 `~/Library/Logs/bubble-twexport.log`；③ FRED 有失敗而 `feeds/fred.json` 不存在——Mac 端還沒跑過。VIX 例外：`f_vixv` 刻意用 `fred_direct()`、失敗走 yfinance，不吃 feed（feed 比 yfinance 舊一天）。理由見 `MAINTENANCE.md` §6.32。
 
 「追蹤」欄位是刻意加的：**後兩列在定義上永遠不會出現在 `ok` 或 `fail` 任一邊**，因為 `meta.lastAutoRun` 的字串來自 `attempt()` 的標籤。下面那條退場規則對它們不適用，別去 `ok` 裡找它們然後困惑。
 

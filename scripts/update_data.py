@@ -127,9 +127,49 @@ def set_fresh(inds):
 
 
 # ---------------- generic fetchers（v1 驗證過） ----------------
+def fred_api(series, start):
+    """FRED 官方 API（api.stlouisfed.org），要環境變數 FRED_API_KEY（repo secret，免費申請）。
+
+    **金鑰絕不能出現在任何 log 或例外訊息裡**：requests 的 HTTPError 會把整個 URL（含 api_key=）
+    印進訊息，而 attempt() 會把例外原樣寫進 Actions 日誌。所以這裡自己發請求、只回報狀態碼。
+    """
+    import os, requests
+    key = os.environ.get("FRED_API_KEY", "").strip()
+    if not key: raise RuntimeError("沒有 FRED_API_KEY")
+    if OFFLINE: raise RuntimeError("offline mode")
+    try:
+        r = requests.get("https://api.stlouisfed.org/fred/series/observations",
+                         params={"series_id": series, "api_key": key, "file_type": "json",
+                                 "observation_start": start},
+                         headers={"User-Agent": UA_DEFAULT}, timeout=45)
+    except Exception as e:
+        raise RuntimeError(f"FRED API {series}：連線失敗（{type(e).__name__}）") from None
+    if r.status_code != 200:
+        raise RuntimeError(f"FRED API {series}：http {r.status_code}")
+    out = []
+    for o in r.json().get("observations", []):
+        try: out.append((dt.date.fromisoformat(o["date"]), float(o["value"])))
+        except (KeyError, ValueError): pass      # FRED 用 "." 表示缺值
+    if not out: raise RuntimeError(f"FRED API {series}: empty")
+    return out
+
 def fred_direct(series, days=620):
-    """直連 fredgraph.csv。Actions 的 IP 自 2026-12-19 起被 FRED（Akamai）回 403，見 MAINTENANCE §6.32。"""
+    """直接向 FRED 要資料：有 FRED_API_KEY 走官方 API，沒有或失敗再試 fredgraph.csv。
+
+    fredgraph.csv 自 2026-12-19 起對 Actions、雲端容器、連 Mac 本機都回 403（Akamai），
+    所以官方 API 是現在真正會成功的那一條（v2.5.3，MAINTENANCE §6.32）。csv 留著以防哪天解封。
+    """
     start = (TODAY - dt.timedelta(days=days)).isoformat()
+    try:
+        return fred_api(series, start)
+    except Exception as e_api:
+        api_err = str(e_api)
+    try:
+        return fred_csv(series, start)
+    except Exception as e_csv:
+        raise RuntimeError(f"{api_err}；fredgraph.csv：{str(e_csv)[:80]}") from None
+
+def fred_csv(series, start):
     txt = http_get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series}&cosd={start}").text
     out = []
     for line in txt.strip().splitlines()[1:]:
@@ -1939,6 +1979,23 @@ def selftest():
     _used = set(re.findall(r'fred(?:_latest_and_back)?\("([A-Z0-9]+)"', _src))
     assert _used <= set(FRED_SERIES), f"FRED_SERIES 漏了：{sorted(_used - set(FRED_SERIES))}"
     assert FRED_FEED_DAYS >= max(int(x) for x in re.findall(r'fred(?:_latest_and_back)?\("[A-Z0-9]+"[^)]*days=(\d+)', _src) or [0])
+    # FRED API（v2.5.3）：金鑰絕不能出現在例外訊息裡（attempt 會把訊息原樣寫進 Actions 日誌）
+    import os, requests
+    _get, _env = requests.get, os.environ.get("FRED_API_KEY")
+    class _R: status_code = 403
+    try:
+        os.environ["FRED_API_KEY"] = "SELFTESTKEY0123"
+        requests.get = lambda *a, **k: _R()
+        try: fred_api("DGS10", "2026-01-01"); raise AssertionError("fred_api should fail")
+        except RuntimeError as e: assert "SELFTESTKEY0123" not in str(e), "FRED 金鑰外洩到例外訊息"
+        def _boom(*a, **k): raise requests.ConnectionError("https://api.stlouisfed.org/...?api_key=SELFTESTKEY0123")
+        requests.get = _boom
+        try: fred_api("DGS10", "2026-01-01"); raise AssertionError("fred_api should fail")
+        except RuntimeError as e: assert "SELFTESTKEY0123" not in str(e), "FRED 金鑰外洩到例外訊息"
+    finally:
+        requests.get = _get
+        if _env is None: os.environ.pop("FRED_API_KEY", None)
+        else: os.environ["FRED_API_KEY"] = _env
     print("selftest OK")
 
 if __name__ == "__main__":

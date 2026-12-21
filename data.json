@@ -2,11 +2,11 @@
  "meta": {
   "version": 2,
   "built": "2026-12-21",
-  "builtTime": "2026-12-21（每週質化覆核）",
+  "builtTime": "2026-12-21（GitHub Actions 自動更新）",
   "nextUpdate": "每交易日自動更新（GitHub Actions）｜質化指標每週覆核｜v2 三層架構",
   "artifactId": "ai-bubble-monitor",
   "lastAutoRun": {
-   "date": "2026-12-19",
+   "date": "2026-12-21",
    "ok": [
     "px SOXX",
     "px SPY",
@@ -62,53 +62,53 @@
     "FRED FEDFUNDS": 0,
     "FRED DGS10": 0,
     "FRED Sahm": 0,
-    "px SOXX": 12,
-    "px SPY": 149,
-    "px NVDA": 149,
-    "px 2330": 149,
-    "calc GSY": 12,
-    "calc soxmom": 12,
-    "calc nvdape": 149,
-    "multpl CAPE": 27,
-    "slickcharts Mag7": 149,
-    "CBOE putcall": 149,
-    "FRED VIX": 149,
-    "CNN FearGreed": 141,
-    "calc senti": 149,
-    "ORCL bond": 105,
-    "EDGAR RPO": 149,
-    "Census BTOS": 22,
-    "EDGAR quarterly": 149,
-    "TW 月營收": 95,
-    "TW 官方PE": 95,
-    "calc TW 2330": 149,
-    "TW 電子指數": 149,
-    "TW 融資餘額": 149,
-    "TW 當沖比重": 95,
-    "TW 融資占市值": 47,
-    "TW 融資維持率": 87,
-    "TW 信用交易占比": 87,
-    "TW 海關出口": 20,
-    "Google News": 64
+    "px SOXX": 13,
+    "px SPY": 150,
+    "px NVDA": 150,
+    "px 2330": 150,
+    "calc GSY": 13,
+    "calc soxmom": 13,
+    "calc nvdape": 150,
+    "multpl CAPE": 28,
+    "slickcharts Mag7": 150,
+    "CBOE putcall": 150,
+    "FRED VIX": 150,
+    "CNN FearGreed": 142,
+    "calc senti": 150,
+    "ORCL bond": 106,
+    "EDGAR RPO": 150,
+    "Census BTOS": 23,
+    "EDGAR quarterly": 150,
+    "TW 月營收": 96,
+    "TW 官方PE": 96,
+    "calc TW 2330": 150,
+    "TW 電子指數": 150,
+    "TW 融資餘額": 150,
+    "TW 當沖比重": 96,
+    "TW 融資占市值": 48,
+    "TW 融資維持率": 88,
+    "TW 信用交易占比": 88,
+    "TW 海關出口": 21,
+    "Google News": 65
    },
    "failrun": {
-    "AAII": 43,
-    "FRED HY": 1,
-    "FRED CCC": 1,
-    "FRED IG": 1,
-    "FRED FEDFUNDS 磚塊": 1,
-    "FRED USINFO 磚塊": 1,
-    "TW 台積電權重": 43,
-    "FRED CPI": 1,
-    "FRED FEDFUNDS": 1,
-    "FRED DGS10": 1,
-    "FRED Sahm": 1
+    "AAII": 44,
+    "FRED HY": 2,
+    "FRED CCC": 2,
+    "FRED IG": 2,
+    "FRED FEDFUNDS 磚塊": 2,
+    "FRED USINFO 磚塊": 2,
+    "TW 台積電權重": 44,
+    "FRED CPI": 2,
+    "FRED FEDFUNDS": 2,
+    "FRED DGS10": 2,
+    "FRED Sahm": 2
    }
   }
  },
- "composite": 64.5,
+ "composite": 64.6,
  "dims": {
-  "L1": 54.8,
+  "L1": 55.2,
   "L2": 85.6,
   "L3": 51.1
  },
@@ -161,9 +161,9 @@
    "id": "cape",
    "dim": "L1",
    "name": "Shiller CAPE（標普500）",
-   "value": 36.28,
-   "disp": "36.3×",
-   "score": 51.2,
+   "value": 36.7,
+   "disp": "36.7×",
+   "score": 53.0,
    "zone": "yellow",
    "anchors": [
     [
@@ -184,7 +184,7 @@
     ]
    ],
    "dir": "越高越熱",
-   "asof": "2026-12-17",
+   "asof": "2026-12-18",
    "fresh": "ok",
    "src": "multpl.com",
    "url": "https://www.multpl.com/shiller-pe",
@@ -194,7 +194,7 @@
     "date": "2026-11-23",
     "value": 36.44
    },
-   "sub": "推估：multpl 失敗，以 2026-11-23 的 36.4× 依 SPY 價格滾動（24 天，上限 45）"
+   "sub": "推估：multpl 失敗，以 2026-11-23 的 36.4× 依 SPY 價格滾動（25 天，上限 45）"
   },
   {
    "id": "mag7",
@@ -223,7 +223,7 @@
     ]
    ],
    "dir": "越高越熱",
-   "asof": "2026-12-19",
+   "asof": "2026-12-21",
    "fresh": "ok",
    "src": "SlickCharts",
    "url": "https://www.slickcharts.com/sp500",
@@ -234,8 +234,8 @@
    "id": "nvdape",
    "dim": "L1",
    "name": "NVIDIA 本益比（即時價÷TTM EPS）",
-   "value": 14.8,
-   "disp": "14.8×",
+   "value": 15.17,
+   "disp": "15.2×",
    "score": 0.0,
    "zone": "green",
    "anchors": [
@@ -257,21 +257,21 @@
     ]
    ],
    "dir": "越高越熱",
-   "asof": "2026-12-17",
+   "asof": "2026-12-18",
    "fresh": "ok",
    "src": "Yahoo/Stooq＋財報 EPS",
    "url": "https://stockanalysis.com/stocks/nvda/",
    "note": "對照 2000 年 Cisco 130×+。龍頭是否仍由盈利支撐的即時檢驗；GS 2026-08 改口「盈利泡沫」後，這裡要與 LTG 預期一起看。",
    "qual": false,
-   "sub": "距200日線 -30.8%"
+   "sub": "距200日線 -29.0%"
   },
   {
    "id": "gsy_runup",
    "dim": "L1",
    "name": "GSY 泡沫判準：24個月漲幅（SOXX）",
-   "value": 105.5,
-   "disp": "+105%（24個月）",
-   "score": 62.7,
+   "value": 99.8,
+   "disp": "+100%（24個月）",
+   "score": 59.9,
    "zone": "yellow",
    "anchors": [
     [
@@ -296,7 +296,7 @@
     ]
    ],
    "dir": "越高越熱",
-   "asof": "2026-12-17",
+   "asof": "2026-12-18",
    "fresh": "ok",
    "src": "Greenwood-Shleifer (JFE 2019)",
    "url": "https://www.nber.org/papers/w23191",
@@ -308,10 +308,10 @@
    "id": "gsy_accel",
    "dim": "L1",
    "name": "GSY 加速度（當下24月漲幅 − 一年前24月漲幅）",
-   "value": 40.8,
-   "disp": "+41pp",
-   "score": 66.5,
-   "zone": "yellow",
+   "value": 42.4,
+   "disp": "+42pp",
+   "score": 67.4,
+   "zone": "orange",
    "anchors": [
     [
      -30,
@@ -335,7 +335,7 @@
     ]
    ],
    "dir": "凸性越強越熱",
-   "asof": "2026-12-17",
+   "asof": "2026-12-18",
    "fresh": "ok",
    "src": "Greenwood-Shleifer (JFE 2019)",
    "url": "https://www.nber.org/papers/w23191",
@@ -346,8 +346,8 @@
    "id": "volchg",
    "dim": "L1",
    "name": "已實現波動率一年變化（SOXX）",
-   "value": 16.5,
-   "disp": "+16.5pp（年化 56%）",
+   "value": 16.2,
+   "disp": "+16.2pp（年化 56%）",
    "score": 100.0,
    "zone": "red",
    "anchors": [
@@ -369,7 +369,7 @@
     ]
    ],
    "dir": "上升越多越熱",
-   "asof": "2026-12-17",
+   "asof": "2026-12-18",
    "fresh": "ok",
    "src": "Greenwood-Shleifer / State Street",
    "url": "https://www.nber.org/papers/w23191",
@@ -380,8 +380,8 @@
    "id": "soxmom",
    "dim": "L1",
    "name": "半導體相對動能（SOXX−SPY，3個月）",
-   "value": -10.7,
-   "disp": "-11pp",
+   "value": -14.3,
+   "disp": "-14pp",
    "score": 0.0,
    "zone": "green",
    "anchors": [
@@ -403,7 +403,7 @@
     ]
    ],
    "dir": "越高越熱",
-   "asof": "2026-12-17",
+   "asof": "2026-12-18",
    "fresh": "ok",
    "src": "Yahoo/Stooq",
    "url": "https://stockanalysis.com/etf/soxx/",
@@ -414,13 +414,13 @@
    "id": "senti",
    "dim": "L1",
    "name": "情緒與投機溫度（合成）",
-   "value": 55.1,
-   "disp": "個股P/C 0.58｜VIX 17.4｜F&G 40",
-   "score": 55.1,
+   "value": 58.9,
+   "disp": "個股P/C 0.52｜VIX 17.4｜F&G 40",
+   "score": 58.9,
    "zone": "yellow",
    "anchors": null,
    "dir": "合成規則（本次：CBOE 個股 Put/Call＋VIX＋CNN F&G）",
-   "asof": "2026-12-19",
+   "asof": "2026-12-21",
    "fresh": "ok",
    "src": "CBOE 個股 Put/Call / VIX / CNN F&G",
    "url": "https://www.cboe.com/us/options/market_statistics/",
@@ -589,7 +589,7 @@
     ]
    ],
    "dir": "越高越熱",
-   "asof": "2026-12-19",
+   "asof": "2026-12-21",
    "fresh": "ok",
    "src": "Public.com 債券報價",
    "url": "https://public.com/bonds/corporate/oracle-corp/orcl-4.375-05-15-2055-68389xbg9",
@@ -2700,7 +2700,7 @@
    },
    "orclbond": {
     "now": 8.6,
-    "asof": "2026-12-19"
+    "asof": "2026-12-21"
    }
   }
  },
@@ -2770,19 +2770,49 @@
  },
  "events": [
   {
+   "d": "12-21",
+   "t": "General-Purpose DRAM Powers Samsung Earnings｜Businesskorea",
+   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5TVXRfZGhsVXRZeE5NMkdrZHBuYmx2QVFSYmNISWx0MkVUVkduRVV5ZzRQSnRFclNXb2ZmWlZGN2xYWFMwUVZ3cGIxdkhIV2c2QTdFNGIxT1ByWkxBWXpEQmdsa0lXQ09ZOWRjR1owMFR2b1Bo?oc=5"
+  },
+  {
+   "d": "12-21",
+   "t": "'Holiday lights after all': Wall Street eyes odds of a Santa Claus rally amid recent AI trade shakiness｜Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQOEhtR0ZSNFVla1Y1RlB6Zkk5cXJVMHBzUDNMNUVfUGhDUTdPZm40YjVicXA0OC12a0xiVzlLRk1VVXZGQkNXRXM2bTNlUVkxdjhkcmlWT2hLQ0tlV3dTNzNhS0pCRFdpZkFjRGRQUW9WTVFRNER0Wi1DUDUxckY3TlRnbHI1ZWtkal9rN0J6TmZnZm0tUlVoU1lhbF94Y2ZBU1AxaXpFeUNfSV9fdS1tVjg0aC1RWC1tRVBxczU3VFlTYU9mRDNKTDdvSXhvTG1hTDlhV3NDQjV1QTNtM0NudFdnOFVnWnJycGJv?oc=5"
+  },
+  {
+   "d": "12-20",
+   "t": "TSMC's $22.6 Billion Texas Bet Could Reshape America's Chipmaking Landscape｜Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQOUxWczNLQWRhUzJURDlJTGlpT2Z6VHdRelRsWXN0d3ZLSzFYZGFFUE92WmVHUDA1WTZKX0dsNzllRDF4MGY4dV9JZkt5bnhHRG9hMXJXNVlfdy1IVFpEVW5RTG9uVERXN01rSlg3V2NhNGF6MEg0YlRNbDBxb1hSd1M3U0ZadXJ6ajdscnF3?oc=5"
+  },
+  {
+   "d": "12-20",
+   "t": "Trump Calls TSMC’s Taiwan Chips “Made in China”｜Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQcG9NNkJUeWNRQm1KNUhjZE9nRmJWX2dIa1FMUnVMQm5DM2twT1pjeU9kRzlLR0s0OWl3YndISjdPQV9BQ0dLYjRydlRXaHpETXVIWlRhUkdYMm56MEVhcG84ZGF2SXlRc3VtbEQ4UUNKS0h0d3E4R1llelhRLTVBNHh5NmhreTRXYVMzdVhEaUxxSFd1Y180OWtB?oc=5"
+  },
+  {
    "d": "12-19",
+   "t": "How Nvidia’s stock faded from the market’s hottest AI trade to one of its biggest laggards｜MarketWatch",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPY3ZWbXgya0VaV0hkOTRCYVNpMGxmZFdwdno4c1kxM2xxMG5HSHNtbF9QU0ZqTktCa1pwUlZ0MWw1NU1vN2g5alY5VGdONnhNUVBob3hkM1F5aWhZOEowLTNsWGt3QUctdjVtZWJMcFJkVWZXMlNRSG1CYjNRaHVvVEFvdk1hMEdiWlhYWTNwN1FQdGxxa3JpS3g2cmxReFhkTEhHeS1nbENvTDJESnF1M0lybVNsbF80QTFJVENmTTJIRGV2dGZZNTNNVQ?oc=5"
+  },
+  {
+   "d": "12-18",
+   "t": "Why Micron’s stock is sliding after earnings — and weighing down the broader AI trade｜MarketWatch",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOZW1qaWdxLWFDa2gyQ3FDZXpWeFVvMVFjUlJBY04wc1lVZEozSGJxYmJWd1BXeFF2SFh0d1p2Q0g4S1I0QzZVcjRaVWhNclVqLU5mWVQ0NVRZVWFCSVhMYUZBR19VRlNsX1pyeE9QekE4UHo5dWI2ZjBITjktS1d3MVJqaUdLUnlVZFdoTi12UTRxWWdqOS1pS1VTVmVEOXg5UXVXSTRqcTN4TUxFSTdTV3pyRUNEeURDUFpfNnZGTTF5VWdR?oc=5"
+  },
+  {
+   "d": "12-18",
    "t": "Stocks close higher for third day but Micron weighs on chip rally｜Reuters",
    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOZk4tZkxOY3IxdlFSRjk5M2w2ZnlYRzY1ZGlhUkZmajFLcTV5bjFwcnZCYmlLUmduWjZoUUY2Rm9teVBMZXFBdi1FdnNvNkdCZkc1bUt3R2w1NXBPRVVhaUh0T1AyVW9SV2N5MjRlV2pGODlTNjB1eGtEbEVGalpLOUduLXBBTGZoTlpTajhESlNsTVYzYXRSWnZZR3JWYWFpM21naS1UakZOdGc1eUtMeGFpQURyUQ?oc=5"
   },
   {
-   "d": "12-19",
-   "t": "Anthropic soars 12% to close above $2 trillion market cap for the first time｜CNBC",
-   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE4tWG9oVzVLcnBtT1oyU21QODhCcUZJMHJuek9jQ251ZlBDTDlsbkRRQmVtUGJhV1JRM2dpdW5wRHM2YWlkaU9yb0FzLWNNX3pXeUd2OUwtVmE2d3hXNmk2SmtyY1lTc2hHcXlkaTdqNTAzb2xXVGfSAXtBVV95cUxPbUVteGM0ZWswcXYyWkNmaEVnZENyc2FhT1FaWk85SUZ0QzB6QjhGbjU2SUtFekdGcURVOFoxcWNka0toX2tnZHJaQ2xkRjhCdjhkOWlESWVpUlRWN3ZfOUxlajhXLUJncVdadkFSMlZ2aGVycy1YWms1a1k?oc=5"
+   "d": "12-18",
+   "t": "The Year That AI Tanked the Corporate Bond Market｜WSJ",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNV0lydTZYd1JnOGJXWXl1YXBDNEhFOTJpN3pLMW45cE02YjBCWlNzOWRSRGV5Q2o5UjhRTVY5Vm91Vm5jX2pPbzlhV2htSHpqRC00R1hrRjZhdngxazVIQWRpWmxNZGc2ZFhULUFXZTZCbkEwdUthWTBRdF9JZzFfb2FNc2Zsa0VwdVU4QUJzMDRUaDhVZWdXbnVWb1k?oc=5"
   },
   {
    "d": "12-18",
-   "t": "Anthropic is set to join the Nasdaq-100. The shares should be in demand｜CNBC",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNdEFpZnNaUFg2VkhQajVfX3hINVFIeVV6MkV2T252NWFsNVJqYUVDc0RGNEpzMV9pNnREdW9SUFlSVGFDbFRjbl96SEJXdWRDcVc3R1dmVDRpb1Q4VFBEUFhFbnhJY3ZnU1dCRTdGLXozQ21pQ3Vnc1g2VGtuMjVJLS1oS3g2X2IwOEJNU01kaEY4X1Y5RlItdl83WU9COHg2NGJ6b3ppNVhTc0QzVTNGMDNBS2pFbHdN0gG-AUFVX3lxTE5TaVZGTlJrTDJPNFg3S3JoLW9YU0syQ1JzaUttbUxTbzJwal9FNXdxd1Z2NHN5MGRXbkxEY0RPYkZzd3luaHFZQndHOU5MS3liRUEtNTBib1h1TlJMU29sbGd5MU53cUEyamFQTzhDRENXZUhTekdNTHZWNVVFbVV2SU95a2xrcVB3RnVQcUp5eXRtckJoTy02R2FLUU14VnJKYmZ4amdUZUZEXzJKQ254bGt1UjlHYWU5QzhRbkE?oc=5"
+   "t": "US retail investors’ exposure to AI stocks grows to more than a third｜Financial Times",
+   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNQ0M0aDJpRGFLNERUZzM3azFTT2J0VDVvamZoNGRLS21mSXVWWFlKZ2xwbmlpeTJQQUNKeDJkbXphR1hTRk43U21YOWtSbXdpQUxwSXpRdVRWbkRUeGx2QVhGLUp4c2RDRWFmaV9iUHhJaVZPeVBtaWpGU0ZJcnQ5Yjg1dGw?oc=5"
   },
   {
    "d": "12-18",
@@ -2791,43 +2821,13 @@
   },
   {
    "d": "12-18",
-   "t": "Nasdaq Inclusion Won’t Spark an Anthropic Rally. Here’s Why.｜Barron's",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOOGs4UGF0NG1FM1JzZjhJd3d6cV9DVkNOZjl3Z004aGRvM2pmemZ6SXFQcVdGMTNTdklTQ1c0VVdIb0lVZFpEVDFwRFBvYm5wdVhGdDBzQmJhVE9PclNtVmpVX3pIYWoza2l1ZEF3akFJeXB2UDE0aFBwcUtDRmtoUzROX3lmMnBhRzJZU05PVjBFblNacE1lU1VfaEd6enM?oc=5"
-  },
-  {
-   "d": "12-18",
-   "t": "Why Anthropic Wants $17 Billion in Debt When It Has a $250 Billion Cash Stockpile｜Barron's",
-   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBxU09MWFNQZXRjY0RxVTFOakZ0N2dRVEJqeWlLNk55VHoyNXRHd1I1OVhIQjYtMWJ4TGtURkFkYXdfUFoyOEdMMzhkZkllZDBqUnNQNnFtZmlpVzNUdjZMSXhOT2gwdFlyaFBXMkJpNXFjNGxDUUE?oc=5"
-  },
-  {
-   "d": "12-18",
-   "t": "Anthropic rolls out dictation tool for desktop, expands language support｜Reuters",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOSjZFbFN3SkxqbFZLclZWam5sa3JaYmdJcWMxZGtYOE4xOTJxU2Uxb0hJYUdVUkxkUl9wMXhhV0FyNElyZldRb1JqNG1wYUx2WEh2YWRDMndicXlOazdsOGxma0Z4OTdvOWVCaHd4cXJXZHRkWGE4T292aGZVY1hJWmlHdXFEWXdvaTN5YktwTjVWTlZrcWQ1cnZuX1JYVWJXQllScmxNZWNNSkhodWU5b1k4bXQ?oc=5"
+   "t": "Anthropic Stock: How It Kickstarted Another AI Rally as Sandisk and Marvell Rise｜Barron's",
+   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOYmpLNkxkdFFncjRJYzJPN0tQSkRHQ0dMRU9FU3c2Vk1QbUgwalpSbnlrTTRVRHhuM2hLRDFVVzdtS0o1S3NRaVVsVHFBeUU1RWp1bkFmUEhpanpRbmY2dDZ0TzBLRF93d0ZxekRUcFNVOUFCVUx4MEJwZXQyY0I0a3Z6c21XQno5SHc?oc=5"
   },
   {
    "d": "12-17",
-   "t": "Nasdaq soars as traders pivot back into AI stocks in late-year rally｜Financial Times",
-   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNamhNbmVfVEtkcmhBNEhZRkdSLTc1YndDOVhDSW40RTZnUlV0THQxSWdCZlQwYTlVa0VsNXNJSjk1S2w5V2MwVFg1SEdKVElYbVZhQWVNNThia19QM0VJd2YwTXE0N01lX0I3Um9UU2daOFAtZTl3aENwZEJ4Qkt2aW42M2Q?oc=5"
-  },
-  {
-   "d": "12-17",
-   "t": "The Trouble With Calling Out a Financial Bubble｜Bloomberg",
-   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNaUJNOHZ5cG9uX2ZLZlhOR1J5a2xNZ3ZhU2x2azNpUnA2LVFWbXNyVWJjeExsT1hoNnJ5ZFJWMlo4ZWxUaGpaZ0xaUjE4QmdtbkQ0b2hkTkJzR1ljQUw1US1FRWpvbURnb2JreXhSeFU3ZWxlM012MlMyZ3N6Z294RDA1WWNkQjhTaU91NEw1ZU1wSGFNZDJLeg?oc=5"
-  },
-  {
-   "d": "12-17",
-   "t": "How the AI Trade Became the ANT Trade｜Bloomberg",
-   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNSGM2UFI2UnFQRXpoNTRjSy14TmhtcXI3S3FuMUtzZi1MU1pNNmR5eFdLcmV2bEt3TW56TlpPR2NXc3JLcVhlYjRJUWFsQWFxbDdwLW1NbE5EQlRhX0ZHMmFzQmdCQ0dHNDBNS09KeUI5dzVsX1B1NW9tSU5rNHEtOVVMMFlHdlFaeGx1NWpTUE5YV2tzS1E?oc=5"
-  },
-  {
-   "d": "12-17",
-   "t": "Nvidia nears $17bn chip sale to Anthropic in Wall Street financing deal｜Financial Times",
-   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNWUFlT3oxZnJRS0lXc1pwdEcybm5kZ203a2ktODJTWWJzNzB1ZjlfQS1IM0ZVcngyeXdtN3dYdElOYl9zYkdEX1dLdnVDVE5McGJMSGx5OWNPQUVYZ25fZXYwS0Jlc2FuZ3VYZ1lSaW5QdjR3ZkJSQXJIbzAtN3NGWE8xVW4?oc=5"
-  },
-  {
-   "d": "12-17",
-   "t": "Goldman, Apollo Weigh $17 Billion Chip Debt Deal for Anthropic｜Bloomberg",
-   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQbks0TkZ0cE5QYUxTcFVxbTNPSkU3OFdkYnBZRERNTzZfUnBnbzdCWmFFckRGcm5PeS1fV0k2TldDcjhXck9BNEpyVndGeDRmb2o4QzhrUHhyV1o3MmxPM2FmeDFNOGVqWU5sV3ZXU1NJdndsYjVveDcxNVRnMFZtVmNTdm5KTjEtNnZjTjdmcVhIdzJUZXBHQmZIODNvN2liRnE1QlpaMXZTTWRKdGxHag?oc=5"
+   "t": "Wall Street is growing wary of AI debt. Here’s what it will still finance｜CNBC",
+   "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1YX3EtdlpOSGlJRFNkekdIWEFtN3NQUlRpYTJxR1h0a2E4QTZaZ1ZFWWpTbzVZMm9xU0VBMUhLY1JzallSZC1RbGx4RkpKWmtBM2lxYUQwWjh1eXpGcVEtU3Y4ZjhYRVkyX2xaQ0Rfd1E2YlRKd2J3aDVWcWvSAYIBQVVfeXFMT3BMQ0hBQ0RvUTktc19YZGF4TlJUNUV1cjFrd0dOalYyYllQTS1ENWJSeGdpT0lwQktTRFZTeFRsdXllcGx5cndESjd1UDIwdXRHN0R4UExrRUI1SWwwX2ktT21mSEhoZkgySWl0YS1zY0xxM2czM3dZTlNwWFZtLXg1UQ?oc=5"
   }
  ],
  "history": [
@@ -4793,16 +4793,16 @@
   },
   {
    "date": "2026-12-21",
-   "composite": 64.5,
+   "composite": 64.6,
    "dims": {
-    "L1": 54.8,
+    "L1": 55.2,
     "L2": 85.6,
     "L3": 51.1
    },
    "tw": 25.4,
    "quad": [
     48.9,
-    70.2
+    70.4
    ],
    "trig": 3
   }
@@ -4835,10 +4835,10 @@
    "id": "gsy150",
    "name": "SOXX 24個月漲幅 ≥150%",
    "state": 0,
-   "value": "+106%",
+   "value": "+100%",
    "note": "產業 24 個月漲幅的極端值；論文機率是引用、非本標的校準（§4.1）",
-   "asof": "2026-12-17",
-   "prog": 70
+   "asof": "2026-12-18",
+   "prog": 67
   },
   {
    "id": "cpi4",
@@ -4873,7 +4873,7 @@
    "state": 1,
    "value": "已完成",
    "note": "Hartnett：大頂前的最後供給事件（每週人工覆核）",
-   "asof": "2026-12-19",
+   "asof": "2026-12-21",
    "prog": null
   },
   {
@@ -4887,7 +4887,7 @@
   }
  ],
  "quadrant": {
-  "heat": 70.2,
+  "heat": 70.4,
   "support": 48.9,
   "regime": "過熱但有撐（melt-up 風險）"
  }

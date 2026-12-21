@@ -4,7 +4,7 @@
 
 目前兩份：
 - feeds/tw_export.json：關務署海關出口（§6.29，2026-12-02 起）。只在月份或數值改變時才改寫。
-- feeds/fred.json：引擎用到的全部 FRED 序列（§6.32，2026-12-21 起）。每天改寫。
+- feeds/fred.json：引擎用到的全部 FRED 序列（§6.32，2026-12-21 起）。只在環境變數有 FRED_API_KEY 時才抓（v2.5.4），每天改寫。
 
 為什麼在 Mac 跑：這兩個來源擋 GitHub Actions 的 IP，同一支函式在 Mac 上成功、在 Actions 上失敗。
 為什麼 import 引擎：抓取直接用 update_data 的 tw_customs_export_yoy() 與 fred_direct()，保證同一把尺。
@@ -82,7 +82,14 @@ def step_fred():
     """逐條抓；某條失敗就沿用那條的舊資料與舊抓取時間（引擎靠逐條的 fetched_at 判斷過期）。
 
     檔案格式：{"written_at", "src", "series": {序列: {"fetched_at": ISO, "obs": [["YYYY-MM-DD", 值], ...]}}}
+
+    **沒有 FRED_API_KEY 就整步跳過**（v2.5.4）：fredgraph.csv 連 Mac 本機也 403，沒金鑰只會每天印九行 FAIL、
+    寫不出任何東西。Actions 那邊已經走官方 API，這一層只在 plist 也帶了金鑰時才有意義。
     """
+    import os
+    if not os.environ.get("FRED_API_KEY", "").strip():
+        say("SKIP", "FRED：沒有 FRED_API_KEY，跳過（Actions 走官方 API；要啟用 Mac 端備援就在 plist 的 EnvironmentVariables 加金鑰）")
+        return None, False
     series = dict(load(FRD).get("series") or {})
     failed = []
     for sid in U.FRED_SERIES:

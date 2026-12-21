@@ -670,7 +670,7 @@ def check_data(repo):
         except Exception as ex:
             warn(f"feeds/fred.json 解析失敗：{ex}")
     elif fred_trouble and not os.path.exists(fp):
-        warn("FRED 有失敗、而 feeds/fred.json 不存在：Mac 端 scripts/fetch_feeds.py 還沒跑過（MAINTENANCE §6.32）")
+        warn("FRED 有失敗、而 feeds/fred.json 不存在：先查 repo secret FRED_API_KEY 是否還有效（官方 API 是主路）；Mac 端備援預設沒啟用（MAINTENANCE §6.32）")
     # §9 的反向規則：白名單裡的來源若已連續成功夠久，就該退場，否則它會安靜地留著，
     # 下次真的壞掉只會是 WARN 而不是 FAIL。沒有 streak 欄位代表引擎還沒跑過新版，不報錯。
     # 抓不到就 WARN，不是靜默跳過照印 PASS——後者可以無聲關掉整個比對，

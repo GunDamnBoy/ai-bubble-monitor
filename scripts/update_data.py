@@ -379,16 +379,6 @@ def slickcharts_mag7():
     return sum(w.values())
 
 # ---------------- v2 新增：情緒與信用 ----------------
-def aaii_sentiment():
-    html = http_get("https://www.aaii.com/sentimentsurvey/sent_results", ua=UA_BROWSER).text
-    rows = re.findall(
-        r"(\d{1,2}/\d{1,2}/\d{4})[^%]{0,400}?([0-9]{1,2}\.[0-9])%[^%]{0,200}?([0-9]{1,2}\.[0-9])%[^%]{0,200}?([0-9]{1,2}\.[0-9])%",
-        html, re.S)
-    if not rows: raise RuntimeError("aaii: no rows parsed")
-    d, bull, neu, bear = rows[0]
-    m, dd, y = d.split("/")
-    return dt.date(int(y), int(m), int(dd)), float(bull), float(neu), float(bear)
-
 def cboe_putcall():
     html = http_get("https://www.cboe.com/us/options/market_statistics/daily/", ua=UA_BROWSER,
                     referer="https://www.cboe.com/").text
@@ -401,7 +391,7 @@ def cboe_putcall():
 
 def cnn_fear_greed():
     """CNN Fear & Greed 綜合情緒指數（0–100 貪婪度，日更）。
-    2026-08-10 接入：AAII 持續被擋、CBOE 時好時壞，senti 需要一個穩定的第四輸入。
+    2026-08-10 接入：當時 CBOE 時好時壞，senti 需要一個穩定的輸入。
     端點已以 WebFetch 驗證活著；Actions runner 通不通由 meta.lastAutoRun.streak 見真章，
     失敗就退出當次平均、不報錯（已列入 healthcheck 的 KNOWN_FAIL 與 brief §9）。"""
     j = http_get("https://production.dataviz.cnn.io/index/fearandgreed/graphdata",
@@ -900,13 +890,32 @@ def backfill_idx_hist(hist, need=21, max_back=45):
     return len(added)
 
 
-def taifex_tsmc_weight():
-    html = http_get("https://www.taifex.com.tw/cht/9/futuresQADetail", ua=UA_BROWSER).text
-    m = re.search(r"2330[^0-9%]{0,120}?([0-9]{1,2}\.[0-9]{1,4})\s*%", html, re.S)
-    if not m: raise RuntimeError("taifex: 2330 weight not found")
-    v = float(m.group(1))
-    if not (15 < v < 70): raise RuntimeError(f"taifex implausible {v}")
-    return v
+def tsmc_weight_calc(issued, prices):
+    """台積電占上市普通股總市值 %（純函式，selftest 用）。回傳 (權重, 檔數)。
+    issued＝t187ap03_L 的列；prices＝STOCK_DAY_ALL 的列。TDR（產業別 91）不在加權指數裡，排除。"""
+    def num(x):                      # 當天沒成交的收盤價是空字串，_num 會丟例外
+        try: return _num(x)
+        except ValueError: return None
+    px = {}
+    for r in prices:
+        v = num(r.get("ClosingPrice"))
+        if v: px[r.get("Code")] = v
+    cap = {}
+    for r in issued:
+        c, n = r.get("公司代號"), num(r.get("已發行普通股數或TDR原股發行股數"))
+        if r.get("產業別") != "91" and c in px and n: cap[c] = n * px[c]
+    if "2330" not in cap: raise RuntimeError("台積電市值算不出來")
+    return cap["2330"] / sum(cap.values()) * 100, len(cap)
+
+def tw_tsmc_weight():
+    """證交所已發行股數 × 收盤價自算（v2.6.2，MAINTENANCE §6.36）。期交所官方頁有機器人驗證，不抓。"""
+    base = "https://openapi.twse.com.tw/v1/"
+    issued = http_get(base + "opendata/t187ap03_L", ua=UA_BROWSER).json()
+    prices = http_get(base + "exchangeReport/STOCK_DAY_ALL", ua=UA_BROWSER).json()
+    v, n = tsmc_weight_calc(issued, prices)
+    if n < 900 or not (15 < v < 70): raise RuntimeError(f"台積電權重不合理：{v:.2f}%（{n} 檔）")
+    d = next(r["Date"] for r in prices if r.get("Code") == "2330")      # 民國 yyyMMdd
+    return v, n, dt.date(int(d[:-4]) + 1911, int(d[-4:-2]), int(d[-2:]))
 
 def tw_customs_export_yoy():
     txt = http_get("https://opendata.customs.gov.tw/data/6053/csv.csv", ua=UA_BROWSER).text
@@ -1331,9 +1340,6 @@ def main():
     attempt("Shiller CAPE", f_cape); attempt("slickcharts Mag7", f_mag7)
 
     senti = {}
-    def f_aaii():
-        d, bull, neu, bear = aaii_sentiment()
-        senti["aaii"] = {"spread": bull - bear, "date": str(d)}
     def f_pc():
         senti["pc"] = cboe_putcall()
     def f_vixv():
@@ -1358,13 +1364,10 @@ def main():
     def f_fg():
         d, v = cnn_fear_greed()
         senti["fg"] = {"v": v, "date": d}
-    attempt("AAII", f_aaii); attempt("CBOE putcall", f_pc); attempt("FRED VIX", f_vixv)
+    attempt("CBOE putcall", f_pc); attempt("FRED VIX", f_vixv)
     attempt("CNN FearGreed", f_fg)
     def f_senti():
         parts, notes = [], []
-        if "aaii" in senti:
-            parts.append(pw(senti["aaii"]["spread"], [[-25, 5], [0, 40], [20, 75], [35, 100]]))
-            notes.append(f"AAII多空差 {senti['aaii']['spread']:+.1f}pp")
         if "pc" in senti and senti["pc"].get("equity"):
             parts.append(pw(-senti["pc"]["equity"], [[-1.0, 10], [-0.8, 33], [-0.62, 67], [-0.45, 100]]))
             notes.append(f"個股P/C {senti['pc']['equity']:.2f}")
@@ -1375,33 +1378,30 @@ def main():
             parts.append(float(senti["fg"]["v"]))   # F&G 本身就是 0–100 貪婪度，直讀不經錨點
             notes.append(f"F&G {senti['fg']['v']:.0f}")
         if not parts: raise RuntimeError("no sentiment inputs")
-        # sub 必須反映「這一次真的合成了哪幾個輸入」。寫死三個來源，在 AAII 或 CBOE
-        # 被擋的日子就是對使用者謊報計算方式——正是 MAINTENANCE §6.4 的失效模式，
+        # sub 必須反映「這一次真的合成了哪幾個輸入」。寫死三個來源，在其中一個
+        # 抓不到的日子就是對使用者謊報計算方式——正是 MAINTENANCE §6.4 的失效模式，
         # 只是躲在 §6.4 指定給「會變動的敘述」的安全地帶（sub）裡面。
-        srcs = [s for s, on in (("AAII（週）", "aaii" in senti),
-                                ("CBOE 個股 Put/Call（日）", bool(senti.get("pc", {}).get("equity"))),
+        srcs = [s for s, on in (("CBOE 個股 Put/Call（日）", bool(senti.get("pc", {}).get("equity"))),
                                 ("VIX（日）", "vix" in senti),
                                 ("CNN F&G（日）", "fg" in senti)) if on]
         sub = ("＋".join(srcs) + "等權合成") if len(srcs) > 1 else \
               (srcs[0] + "單一輸入（其餘情緒來源本次抓取失敗）")
         upd("senti", round(sum(parts) / len(parts), 1), "｜".join(notes), sum(parts) / len(parts), sub=sub)
-        # dir/src/url/note 原本寫死「AAII＋P/C＋VIX」並連向持續被擋的 AAII，等於 sub 誠實、
+        # dir/src/url/note 原本寫死來源名稱，等於 sub 誠實、
         # 同一張卡的其餘四欄卻繼續謊報。upd() 不碰這幾欄，所以在這裡一起帶。
         names = [s.split("（")[0] for s in srcs]
         IND["senti"]["dir"] = "合成規則（本次：" + "＋".join(names) + "）"
         IND["senti"]["src"] = " / ".join(names)
-        # url 要跟著 src 的第一個來源走。原本只判斷 VIX 在不在，
-        # 「VIX 失敗、AAII 成功」那天 src 會寫 AAII 而 url 連去 CBOE。
-        SENTI_URL = {"AAII": "https://www.aaii.com/sentimentsurvey",
-                     "CBOE 個股 Put/Call": "https://www.cboe.com/us/options/market_statistics/",
+        # url 要跟著 src 的第一個來源走。
+        SENTI_URL = {"CBOE 個股 Put/Call": "https://www.cboe.com/us/options/market_statistics/",
                      "VIX": "https://fred.stlouisfed.org/series/VIXCLS",
                      "CNN F&G": "https://www.cnn.com/markets/fear-and-greed"}
         IND["senti"]["url"] = SENTI_URL.get(names[0], SENTI_URL["VIX"])
-        # note 只留不隨來源浮動的結構性說明（§6.4 的通則）。原本寫死「三者等權合成」
-        # 與「散戶淨空」——後者是 AAII 導出的判斷，AAII 被擋的日子就是憑空的。
-        IND["senti"]["note"] = ("橋水問題③④的公開替代：以散戶信念（AAII 多空差）、投機行為"
-                                "（CBOE 個股 Put/Call，取負）、自滿度（VIX 非單調計分）、綜合情緒"
-                                "（CNN Fear & Greed，0–100 直讀）四個角度衡量情緒，當次抓得到幾個"
+        # note 只留不隨來源浮動的結構性說明（§6.4 的通則）。
+        # AAII 多空差已於 v2.6.2 退出（從未在 Actions 抓成功，不影響分數，MAINTENANCE §6.36）。
+        IND["senti"]["note"] = ("橋水問題③④的公開替代：以投機行為（CBOE 個股 Put/Call，取負）、"
+                                "自滿度（VIX 非單調計分）、綜合情緒（CNN Fear & Greed，0–100 直讀）"
+                                "三個角度衡量情緒，當次抓得到幾個"
                                 "就等權平均幾個——實際參與的來源見上方 sub。")
     attempt("calc senti", f_senti)
 
@@ -1516,10 +1516,9 @@ def main():
         "short_ratio":    ("TWSE 臺股儀表板 MI_MARGN_TREND", "https://www.twse.com.tw/dashboard/zh/credit/margin.html"),
         "margin_keeprate":("TWSE 整體信用交易 BFIJ3U", "https://www.twse.com.tw/dashboard/zh/credit/margin.html"),
         "credit_turnover":("TWSE 集中市場歷史概況 MI_MARGN_HISTORY", "https://www.twse.com.tw/dashboard/zh/credit/margin.html"),
-        "tsmc_weight": ("TAIFEX 官方（每月人工更新）", "https://www.taifex.com.tw/cht/9/futuresQADetail"),
+        "tsmc_weight": ("TWSE 已發行股數 × 收盤價自算", "https://openapi.twse.com.tw/v1/opendata/t187ap03_L"),
     }
-    # 無條件套用，不放在 tupd 裡：tsmc_weight 是人工項、永遠不經過 tupd，
-    # 放在 tupd 裡它就會是唯一漏網的那一張卡。
+    # 無條件套用，不放在 tupd 裡：某一項這次抓取失敗、沒經過 tupd，來源欄仍要正確。
     for _iid, (_s, _u) in TW_SRC.items():
         if _iid in TWI:
             TWI[_iid]["src"], TWI[_iid]["url"] = _s, _u
@@ -1687,9 +1686,14 @@ def main():
     attempt("TW 信用交易占比", f_twcreditturnover)
 
     def f_twweight():
-        v = taifex_tsmc_weight()
-        tupd("tsmc_weight", v, f"{v:.2f}%", pw(v, [[30, 20], [38, 50], [45, 80], [52, 100]]))
-    attempt("TW 台積電權重", f_twweight)
+        v, n, d = tw_tsmc_weight()
+        tupd("tsmc_weight", round(v, 2), f"{v:.2f}%", pw(v, [[30, 20], [38, 50], [45, 80], [52, 100]]), str(d),
+             sub=f"上市普通股 {n:,} 檔合計")
+        # note 原本是每月人工寫的數字敘述，改自動後會過期（§6.4），改由引擎寫結構性說明。
+        TWI["tsmc_weight"]["note"] = (
+            "集中度風險儀：台積電占上市普通股總市值的比重，越高代表大盤越依賴單一公司。"
+            "2026-12 起改為每日自算；與期交所 2026 年 9～11 月的月底公布值相比，低 0.12～0.17 個百分點。")
+    attempt("TW 台積電市值占比", f_twweight)
 
     def f_twexport():
         # 三層來源（v2.4.1，MAINTENANCE §6.29）：
@@ -2085,6 +2089,12 @@ def selftest():
     assert K.oas_scores(_o, [_o[50][0]], [[0, 25], [30, 50]]) == [None]
     assert K.ffill(_r, [dt.date(2026, 12, 24)]) == [2.0] and K.ffill(_r, [dt.date(2026, 12, 24)], strict=True) == [1.0]
     assert K.stale({k: _r for k in K.SYMS}, dt.date(2026, 12, 26)) == [] and len(K.stale({k: _r for k in K.SYMS}, dt.date(2027, 1, 4))) == 5
+    # 台積電權重（v2.6.2）：TDR 與沒有收盤價的不算
+    _is = [{"公司代號": c, "產業別": k, "已發行普通股數或TDR原股發行股數": n} for c, k, n in
+           (("2330", "24", "100"), ("1101", "01", "200"), ("9105", "91", "999"), ("1102", "01", "300"))]
+    _px = [{"Code": "2330", "ClosingPrice": "1,000.00"}, {"Code": "1101", "ClosingPrice": "500"},
+           {"Code": "9105", "ClosingPrice": "9"}, {"Code": "1102", "ClosingPrice": ""}]
+    assert tsmc_weight_calc(_is, _px) == (50.0, 2)
     print("selftest OK")
 
 if __name__ == "__main__":

@@ -153,7 +153,7 @@ support = 100 − L3             ← 基本面還有多少支撐（L3 越高＝�
 | `gsy_accel` | GSY 加速度（**當下 24 月漲幅 − 一年前 24 月漲幅**） | 自動 | 價格序列 | `[[-30,5],[0,30],[30,60],[80,90],[150,100]]` |
 | `volchg` | 已實現波動率一年變化 | 自動 | 價格序列 | `[[-6,10],[0,33],[5,67],[15,100]]` |
 | `soxmom` | 半導體相對動能（SOXX−SPY，3個月） | 自動 | 價格序列 | `[[0,0],[10,33],[25,67],[60,100]]` |
-| `senti` | 情緒與投機溫度（合成） | 自動 | AAII＋CBOE P/C＋VIX＋CNN F&G **等權平均（可得幾項平均幾項）** | 見 4.4 |
+| `senti` | 情緒與投機溫度（合成） | 自動 | CBOE P/C＋VIX＋CNN F&G **等權平均（可得幾項平均幾項）** | 見 4.4 |
 | `narrative` | 泡沫敘事熱度 | **質化** | 媒體監測 | 1–5 級 →10/30/50/70/90 |
 
 **`cape` 的來源與兩層備援（v2.6.1）。** 值＝標普 500 最新收盤 ÷ 分母。分母取自席勒官方 `ie_data.xls` 最新一個月的「股價 ÷ CAPE」，也就是 10 年平均實質盈餘換算成當月幣值；官方每月更新一次，引擎每天重抓。`asof` 是標普收盤日，`cape.shiller` 記月份、分母與取得日。
@@ -219,8 +219,8 @@ support = 100 − L3             ← 基本面還有多少支撐（L3 越高＝�
 - **分段線性 `pw(v, anchors)`**：錨點須依 x 遞增；區間內線性內插，兩端夾住。**分數只在 Python 端計算**，前端不重算、只渲染 `data.json` 裡的 `score`（v1 曾在前端另算一份，兩邊會漂）。
   **燈號 `zone` 是例外**：`indicators[]` 有存 `zone`、前端直接渲染，但 `tw.items[]` 沒有（`tupd()` 不寫），所以台股卡片與 TAB4 引用台股指標時是由前端的 `zoneOf(score)` 現算。也就是說 §3.4 的 `<33/33–67/67–84/≥84` 這組界**在引擎的 `zone()` 與前端的 `zoneOf()`／`stripHTML()` 各有一份實作**——改這組界三個地方要一起改。`healthcheck.py` 會把三處各自解出來對帳（`stripHTML()` 那份是從色帶區段寬度 33/34/17/16 累積推算），不一致是 **FAIL**；哪一處解不出來（被重構）是 **WARN**，不會靜默放行。
 - **VIX 非單調特例**（`vix_score`）：`≥35→95`／`28–35→67~95 線性`／`18–28→33`／`13–18→50`／`<13→70`。低 VIX 是自滿、高 VIX 是恐慌，兩端都不是「健康」。
-- **`senti` 是合成指標**：AAII 多空差、CBOE 個股 Put/Call（取負）、VIX 特例分數（**兩層來源：FRED `VIXCLS` → yfinance `^VIX`**，命中哪一層記在 `senti.vix.src`，`asof` 跟著實際來源走）、CNN Fear & Greed（2026-08-10 接入，2026-08-22 退出 §9 白名單），**可得幾項就平均幾項**。哪幾項真的參與了合成，看卡片的 `sub`——`sub`／`dir`／`src`／`url` 這四欄都由引擎依當次成功的來源生成，不是寫死的（v2.0.2 前 `dir`／`src`／`url`／`note` 寫死三來源，只有 `sub` 誠實）。`note` 已改寫成不提「這次合成了哪幾個」的結構性說明（原本還寫著「散戶淨空」，那是 AAII 導出的判斷，AAII 被擋的日子就是憑空的）。目前穩定被擋的只有 AAII（CBOE 一度時好時壞，2026-08-17 連續成功 16 次後已退場，見第 9 節）。
-  兩個子輸入的錨點：AAII 多空差 `[[-25,5],[0,40],[20,75],[35,100]]`、**取負後**的個股 P/C `[[-1.0,10],[-0.8,33],[-0.62,67],[-0.45,100]]`；CNN F&G 本身就是 0–100 貪婪度，**直讀不經錨點**。**注意它與 `vix_score` 在恐慌端方向相反**：F&G 極恐慌→趨近 0（降溫），`vix_score` VIX≥35→95（恐慌也是風險）——這是接受的取捨，senti 量的是投機熱度，恐慌日「不熱」是事實，VIX 特例才是刻意的例外；另 F&G 的七個成分本身含 VIX，有部分重複計入，接受。
+- **`senti` 是合成指標**：CBOE 個股 Put/Call（取負）、VIX 特例分數（**兩層來源：FRED `VIXCLS` → yfinance `^VIX`**，命中哪一層記在 `senti.vix.src`，`asof` 跟著實際來源走）、CNN Fear & Greed（2026-08-10 接入，2026-08-22 退出 §9 白名單），**可得幾項就平均幾項**。哪幾項真的參與了合成，看卡片的 `sub`——`sub`／`dir`／`src`／`url` 這四欄都由引擎依當次成功的來源生成，不是寫死的（v2.0.2 前 `dir`／`src`／`url`／`note` 寫死三來源，只有 `sub` 誠實）。`note` 是不提「這次合成了哪幾個」的結構性說明。**AAII 多空差於 2026-12-26 退出**（v2.6.2）：官網有機器人驗證，在 Actions 上從未抓成功過，所以退出不改變任何一天的分數（`MAINTENANCE.md` §6.36）。
+  子輸入的錨點：**取負後**的個股 P/C `[[-1.0,10],[-0.8,33],[-0.62,67],[-0.45,100]]`；CNN F&G 本身就是 0–100 貪婪度，**直讀不經錨點**。**注意它與 `vix_score` 在恐慌端方向相反**：F&G 極恐慌→趨近 0（降溫），`vix_score` VIX≥35→95（恐慌也是風險）——這是接受的取捨，senti 量的是投機熱度，恐慌日「不熱」是事實，VIX 特例才是刻意的例外；另 F&G 的七個成分本身含 VIX，有部分重複計入，接受。
 
 #### 錨點不在 `data.json` 裡的三個指標
 
@@ -228,7 +228,7 @@ support = 100 − L3             ← 基本面還有多少支撐（L3 越高＝�
 
 | id | 狀況 |
 |---|---|
-| `senti` | `anchors: null`（合成指標），兩個子輸入的錨點見上一行，寫死在 `f_senti()` |
+| `senti` | `anchors: null`（合成指標），個股 P/C 的錨點見上一行，寫死在 `f_senti()` |
 | `rpo` | `anchors: null`，取負後的錨點只寫在 `main()` 內 `f_rpo()` 的 `pw(-yoy, ...)` 呼叫裡（**不在 `refresh_edgar()`**，RPO 走 `rpo_backlog()`） |
 | `ccc` | `anchors` 只存水位錨；**3 個月變化錨不在 `data.json`**，寫死在引擎，且 healthcheck 的比對只取第一組 |
 
@@ -297,7 +297,7 @@ support = 100 − L3             ← 基本面還有多少支撐（L3 越高＝�
 
 這組權重由引擎寫進 `data.json` 的 `tw.subWeights`，前端讀它、不再自己抄一份（v2.0.2 前 `index.html` 有第二份寫死拷貝，改 `wmap` 不會動到頁面）。改權重要同時改上表與引擎的 `wmap`——**`healthcheck.py` 會比對上表 ↔ `wmap` ↔ `tw.subWeights` 三處並檢查加總 = 1.0，不一致直接 FAIL。**
 
-`tsmc_weight`（台積電佔加權指數權重）**刻意不屬於任何子群**，只作為集中度的展示項。
+`tsmc_weight`（台積電佔加權指數權重）**刻意不屬於任何子群**，只作為集中度的展示項。v2.6.2 起由引擎每交易日自算：台積電市值 ÷ 上市普通股總市值（證交所 `t187ap03_L` 的已發行股數 × `STOCK_DAY_ALL` 收盤價，排除 TDR 與當天沒有收盤價的檔）。與期交所 2026-09～11 月底公布值相比低 0.12～0.17 個百分點。
 
 #### 台灣指標的錨點
 
@@ -325,7 +325,7 @@ support = 100 − L3             ← 基本面還有多少支撐（L3 越高＝�
 
 `tw_rev`／`tw_export` 是反證指標（成長越快越不像泡沫破裂），依 §3.2 的通則**取負號後**再餵錨點——手算時最容易在這裡把符號弄反。
 
-**每月只有 `tsmc_weight` 需要人更新**（TAIFEX 擋機器人，Actions 端固定失敗），其餘十四項由引擎自動更新（`credit_turnover` 為月頻，其餘每交易日），屬於 §8.3 覆核不動的欄位。
+**十五項全部由引擎自動更新**（`credit_turnover`、`tw_rev`、`tw_export` 為月頻，其餘每交易日），屬於 §8.3 覆核不動的欄位。
 
 #### 2026-09-24 接入的四項（證交所臺股儀表板端點）
 
@@ -445,13 +445,13 @@ prompt 正本在 `~/kb-core/skills/bubble/SKILL.md`（不在本 repo），排程
 
 ### 8.1 機器負責（GitHub Actions，每交易日）
 
-L1 除 `narrative` 外全部、L2 除三項質化外全部、L3 除 `cloudrev`／`tokens` 外全部、台灣除 `tsmc_weight` 外全部，以及 `events`、`triggers`。
+L1 除 `narrative` 外全部、L2 除三項質化外全部、L3 除 `cloudrev`／`tokens` 外全部、台灣全部，以及 `events`、`triggers`。
 
 `dims`、`composite`、`quadrant`、`tw.subs`／`tw.heat`、`history` 這幾個**導出欄位**每交易日也由引擎重算一次，但它們**不是「機器專屬」**：每週覆核只要動了任何質化分數，就必須依 §8.4 自己重算同一組欄位並補一筆 `history`，否則頁面會停在上一次自動更新的值、跟改過的指標自相矛盾。「機器每天會算」不等於「人可以不算」——下一次自動更新可能是隔天早上，中間這段時間線上就是錯的。
 
 ### 8.2 人（每週覆核排程）負責
 
-`narrative`、`circular`、`weakcredit`、`vc`、`tokens`、`cloudrev`（財報季）、`params`（`nvda_eps` 財報季——**NVDA 財年止於 1 月底，財報在 2／5／8／11 月下旬**，與三大雲的 1／4／7／10 月底錯開一個月；`megaipo_done` 事件；`ngdp_nominal` 年度，Fed SEP 的實質 GDP 中位數＋PCE 中位數）、`tw.items` 的 `tsmc_weight`（每月）。
+`narrative`、`circular`、`weakcredit`、`vc`、`tokens`、`cloudrev`（財報季）、`params`（`nvda_eps` 財報季——**NVDA 財年止於 1 月底，財報在 2／5／8／11 月下旬**，與三大雲的 1／4／7／10 月底錯開一個月；`megaipo_done` 事件；`ngdp_nominal` 年度，Fed SEP 的實質 GDP 中位數＋PCE 中位數）。
 
 `stage` **整塊**都是人維護的：`stage.checklist` 六項的 `state`／`evi`、`stage.note`，以及**`stage.current`（1–4 的小數）、`stage.label`、`stages[]` 的 `active`／`done`**。checklist 勾選數變了而 `current` 沒動，是最常見的漏更新。
 
@@ -463,7 +463,7 @@ L1 除 `narrative` 外全部、L2 除三項質化外全部、L3 除 `cloudrev`�
 
 ### 8.3 覆核只動 §8.2 那張清單
 
-> **人這一輪要碰的欄位，就是這兩份的聯集**：§8.2 那張清單（六項質化分數、`params`、`tsmc_weight`、`stage` 整塊），加上 §8.4 收尾八步會寫到的每一個欄位（`zone`、`dims`、`composite`、`quadrant`、`tw.subs`／`tw.heat`、`history` 附加一筆、`fresh`、`meta.built`／`meta.builtTime`）。
+> **人這一輪要碰的欄位，就是這兩份的聯集**：§8.2 那張清單（六項質化分數、`params`、`stage` 整塊），加上 §8.4 收尾八步會寫到的每一個欄位（`zone`、`dims`、`composite`、`quadrant`、`tw.subs`／`tw.heat`、`history` 附加一筆、`fresh`、`meta.built`／`meta.builtTime`）。
 > **這兩份以外的一律沿用引擎寫入的值**——`events`、`triggers`，以及 §8.1 所有自動指標的 `value`／`score`／`asof`。這是硬護欄：即興重抓它們，拿到的是空值或殘值，然後蓋掉每日管線的好資料。
 
 **這條禁令的理由不是「連不到網路」。** 覆核的執行環境換過兩次（雲端 → 2026-08-23 Mac 本機 → 2026-09-24 回到雲端＋夾帶資料夾），每一次網路能力都不一樣，**而禁令一次都沒變過**——所以它的理由不能掛在任何一個環境的網路描述上。2026-09-28 那輪的雲端容器實測連得到外網（WebSearch／WebFetch 都通）。**能連得到，不代表該由你去連。**
@@ -559,7 +559,7 @@ L1 除 `narrative` 外全部、L2 除三項質化外全部、L3 除 `cloudrev`�
 
 第 8 步不能省。`healthcheck.py` 硬性要求 `history` 最後一筆的日期等於 `meta.built`；覆核在週一附加一筆今天的 `history`，而 `meta.built` 還停在上週五自動更新的日期，就會直接 FAIL 卡住交付。
 
-**但 `meta.lastAutoRun` 絕對不要動。** 它描述的是「最後一次**自動**更新」的成敗，人工覆核不是自動更新；改了會讓 `AAII` 這類已知失效來源的追蹤斷掉。
+**但 `meta.lastAutoRun` 絕對不要動。** 它描述的是「最後一次**自動**更新」的成敗，人工覆核不是自動更新；改了會讓失敗來源的追蹤斷掉。
 
 **`asof` 的通則：一律填資料本身的日期，不是覆核日**——引擎的 `set_trig` docstring 與 §4.5 的過期 WARN 都建立在這條上（把 `asof` 蓋成今天＝對使用者謊報新鮮度）。
 
@@ -581,8 +581,6 @@ L1 除 `narrative` 外全部、L2 除三項質化外全部、L3 除 `cloudrev`�
 
 | 來源 | 追蹤 | 狀況 | 目前處置 |
 |---|---|---|---|
-| AAII 情緒調查 | `attempt("AAII")` | Actions runner 持續被擋 | `senti` 少一個輸入，不報錯 |
-| TAIFEX 台積電權重 | `attempt("TW 台積電權重")` | 擋機器人 | 由每週覆核每月人工更新（現值與日期看 `tw.items` 的 `tsmc_weight`，不抄進這裡） |
 | Stooq | **無**（`px_rows()` 內部第三層備援，沒有自己的 `attempt()`） | Actions runner 被擋 | 已降為價格三層備援的最後一層 |
 | 美國商務部資料中心營建支出 | **無**（不會有） | **這條序列不存在** | 已結案（2026-08-23 用金鑰實測）：VIP 的 38 個 `category_code` 裡沒有資料中心這一格，C30 非住宅列也沒有「Data center」——「2024 起從 Office 拆出獨立列示」是二手說法，API 上不成立。**不要再嘗試接入**，理由見 `MAINTENANCE.md` §6.22 |
 
@@ -590,9 +588,9 @@ L1 除 `narrative` 外全部、L2 除三項質化外全部、L3 除 `cloudrev`�
 
 **FRED 也不在這張表上，走官方 API，另有 Mac 端 feed 備援**（v2.5.2／v2.5.3，2026-12-21）：FRED 的 `fredgraph.csv` 自 2026-12-19 起回 403（Akamai），**Actions、雲端容器、連 Mac 本機都被擋**，十條序列全斷。現在 `fred_direct()` 先走官方 API（`api.stlouisfed.org`，repo secret `FRED_API_KEY`，workflow 的 update 步驟傳入；**金鑰不會出現在 log**——`fred_api()` 自己發請求、例外只帶狀態碼，selftest 守著），沒金鑰或失敗才試 csv。再往下一層是 Mac 端 feed：`scripts/fetch_feeds.py`（launchd `com.kenny.bubble.twexport` 每天 05:40，入口仍是 `fetch_tw_export.py`）用引擎的 `fred_direct()` 抓、寫 `feeds/fred.json` 推上來——**但它只在 Mac 的環境變數有 `FRED_API_KEY` 時才跑（v2.5.4），目前 plist 沒帶，所以這一層預設是關的**，Mac 上沒金鑰的 csv 一樣 403；引擎的 `fred()` **先直連、失敗才讀檔**，觀測值與日期都是 FRED 原樣，所以 `asof` 照樣誠實、attempt 算成功。feed 逐條記抓取時間，**超過 96 小時（`FRED_FEED_MAXAGE_H`）就拒用**，那條照常失敗、沿用舊值、走一般的失敗分級。`healthcheck.py` 有三條相關 WARN（年紀那兩條只在 FRED 用到 feed 或有失敗時才看）：① 用到 feed 的序列（記在 `meta.lastAutoRun.feed`）——預期內，直連仍被擋；② feed 有序列超過 72 小時沒更新——Mac 端停了，先查 `~/Library/Logs/bubble-twexport.log`；③ FRED 有失敗而 `feeds/fred.json` 不存在——先查 repo secret `FRED_API_KEY` 是否過期或被刪（官方 API 是主路，Mac 端備援預設關閉）。VIX 例外：`f_vixv` 刻意用 `fred_direct()`、失敗走 yfinance，不吃 feed（feed 比 yfinance 舊一天）。理由見 `MAINTENANCE.md` §6.32。
 
-「追蹤」欄位是刻意加的：**後兩列在定義上永遠不會出現在 `ok` 或 `fail` 任一邊**，因為 `meta.lastAutoRun` 的字串來自 `attempt()` 的標籤。下面那條退場規則對它們不適用，別去 `ok` 裡找它們然後困惑。
+「追蹤」欄位是刻意加的：**這兩列在定義上永遠不會出現在 `ok` 或 `fail` 任一邊**，因為 `meta.lastAutoRun` 的字串來自 `attempt()` 的標籤。下面那條退場規則對它們不適用，別去 `ok` 裡找它們然後困惑。
 
-**這張表要跟 `healthcheck.py` 的 `KNOWN_FAIL` 白名單一致**（機器會比對；白名單裡有、這張表沒有的會 FAIL）。
+**白名單 `KNOWN_FAIL` 自 2026-12-26 起是空的**（v2.6.2）：上表剩下的兩列都沒有自己的 `attempt()`。**日後有新列時，這張表要跟 `healthcheck.py` 的 `KNOWN_FAIL` 一致**（機器會比對；白名單裡有、這張表沒有的會 FAIL）。
 
 **白名單以外的來源失敗了，依「連續失敗次數」分級**（v2.3.2，2026-11-11）：引擎在 `meta.lastAutoRun.failrun` 記每個失敗來源連續失敗了幾次引擎執行，healthcheck 對**連續 1 次**只 WARN、**連續 ≥2 次**（`NEW_FAIL_HARD`）才 FAIL。已退場的 CBOE、CNN F&G 同樣走這條。理由：失敗的那一項引擎本來就沿用舊值與舊 `asof`（§5.1 契約；唯一例外是 `cape` 的 45 天價格推估，見 §4.1），頁面沒有錯；而 healthcheck 是 `auto_publish.py` 的發布閘門，「出現一次就 FAIL」等於讓任何一個來源的一次逾時擋住整份每週覆核——2026-11-07「TW 融資占市值」失敗一次，就把 11-09 的覆核擋到手動重跑才放行（`MAINTENANCE.md` §6.26）。代價是真的壞掉要晚一次引擎執行才擋。`failrun` 不存在（舊版引擎寫的檔）時一律從嚴當 FAIL。
 
@@ -600,7 +598,7 @@ L1 除 `narrative` 外全部、L2 除三項質化外全部、L3 除 `cloudrev`�
 
 **「15 次」是執行次數不是三週**：workflow 除了 cron 還有 `workflow_dispatch` 與推程式碼觸發，同日重跑也會重複累加（`history` 有同日去重、`streak` 沒有）。所以 15 次是「至少三週」的下限，不是日曆意義上的三週——它的用途是提醒你回來看一眼，不是自動下結論。
 
-**`senti` 的輸入數會浮動**（穩定的是 VIX、CBOE 個股 Put/Call、CNN Fear & Greed 三項），情緒面因此偏鈍。2026-08-10 接入的 CNN Fear & Greed 已於 2026-08-22 連續成功 17 次退出白名單——當初「Actions runner 通不通未實測」由 streak 回答了。目前穩定被擋的只剩 AAII。仍然**不要把 `senti` 拿掉**——拿掉等於改了 L1 的權重結構。
+**`senti` 固定三個輸入**（VIX、CBOE 個股 Put/Call、CNN Fear & Greed），當天抓不到的退出平均。2026-08-10 接入的 CNN Fear & Greed 已於 2026-08-22 連續成功 17 次退出白名單——當初「Actions runner 通不通未實測」由 streak 回答了。AAII 已於 2026-12-26 正式退出（§4.4）。仍然**不要把 `senti` 拿掉**——拿掉等於改了 L1 的權重結構。
 
 ---
 

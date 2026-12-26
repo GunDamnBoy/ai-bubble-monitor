@@ -21,7 +21,7 @@ jobs:
         with:
           python-version: '3.12'
       # 與 update.yml 同一組釘死的版本：這支 import 引擎（update_data.py），依賴要一致
-      - run: pip install "requests==2.34.2" "yfinance==1.6.0"
+      - run: pip install "requests==2.34.2" "yfinance==1.6.0" "xlrd==2.0.2"
       - name: selftest
         run: python scripts/update_adoption.py --selftest
       # BLS 無金鑰時按 IP 計額度，Actions 的共用 IP 常被用光。有 secret 就帶上；沒有也照跑，
@@ -29,6 +29,8 @@ jobs:
       - name: update adoption.json (failures keep old sections)
         env:
           BLS_API_KEY: ${{ secrets.BLS_API_KEY }}
+          # invest／labor／entry 三段都要 FRED。12-21 只補了 update.yml，漏了這支（MAINTENANCE §6.36）
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: python scripts/update_adoption.py | tee -a "$GITHUB_STEP_SUMMARY"
       - name: commit
         run: |

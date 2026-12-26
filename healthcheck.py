@@ -81,10 +81,10 @@ LAYER_N = {"L1": 9, "L2": 7, "L3": 7}
 # 鍵＝`meta.lastAutoRun.fail` 裡出現的字串（由 update_data.py 的 attempt() 標籤決定）；
 # 值＝AGENT_BRIEF.md 第 9 節那一列的辨識關鍵字。
 # 兩者要對得起來：只加進這裡而沒寫進 §9，等於偷偷把一個失敗來源正常化。
-KNOWN_FAIL = {
-    "AAII": "AAII",
-    "TW 台積電權重": "台積電權重",
-}
+# 2026-12-26 起是空的（v2.6.2，§6.36）：AAII 退出 senti、台積電權重改用證交所資料自算。
+KNOWN_FAIL = {}
+# 引擎已經沒有的 attempt() 標籤。舊的 data.json 裡還會留著，下一次自動更新就消失，不算失敗。
+RETIRED_LABELS = {"AAII", "TW 台積電權重"}
 # CNN Fear & Greed 已於 2026-08-22 退場：streak 連續成功 17 次（門檻 15），照 brief §9
 # 的規則從白名單與 §9 的表一起移除。當初「Actions runner 通不通未實測」的疑慮，
 # 由 streak 回答了。它之後再壞掉會是 FAIL 而不是 WARN——那正是目的。
@@ -514,7 +514,7 @@ def check_data(repo):
         aw = TWI["tsmc_weight"].get("asof")
         try:
             age = (TODAY_TPE - dt.date.fromisoformat(str(aw))).days
-            (warn if age > 45 else ok)(f"tsmc_weight（人工月更）asof={aw}（{age} 天前）")
+            (warn if age > 14 else ok)(f"tsmc_weight（每日自算）asof={aw}（{age} 天前）")   # 14 天涵蓋春節休市
         except Exception:
             warn(f"tsmc_weight asof 格式異常：{aw!r}")
 
@@ -532,9 +532,14 @@ def check_data(repo):
         ok(f"history {len(h)} 筆，日期唯一且遞增（{dates[0]} → {dates[-1]}）")
     if dates and dates[-1] != built:
         bad(f"history 最後一筆 {dates[-1]} ≠ meta.built {built}")
+    # v2（2026-08-04）才有象限。更早的舊筆不回填（history 只附加），是已知事實、不必天天 WARN；
+    # 之後的筆缺 quad 才是引擎壞了。
     noquad = [x["date"] for x in h if "quad" not in x]
-    if noquad:
-        warn(f"history 有 {len(noquad)} 筆缺 quad（改版前的舊筆屬正常）：{noquad[0]} … {noquad[-1]}")
+    lost = [x for x in noquad if x >= "2026-08-04"]
+    if lost:
+        warn(f"history 有 {len(lost)} 筆 v2 之後的紀錄缺 quad：{lost[0]} … {lost[-1]}")
+    elif noquad:
+        ok(f"history 缺 quad 的只有 v2 以前的 {len(noquad)} 筆舊紀錄（設計如此，不回填）")
     trail = [x for x in h if "quad" in x]
     ok(f"象限軌跡目前 {len(trail)} 個點") if trail else bad("象限軌跡沒有任何點")
 
@@ -626,7 +631,7 @@ def check_data(repo):
         # 整塊缺失代表引擎從未成功跑完過——這不該只是末行一句「成功 0 項」的誤導 PASS
         bad("meta.lastAutoRun 不存在或為空：引擎從未寫過執行紀錄，自動更新可能從沒跑成功過")
     KNOWN = set(KNOWN_FAIL)
-    fails = set(lar.get("fail", []))
+    fails = set(lar.get("fail", [])) - RETIRED_LABELS
     newf = fails - KNOWN
     if newf:
         fr = lar.get("failrun")
@@ -684,6 +689,8 @@ def check_data(repo):
         if retire:
             warn("已連續成功 ≥%d 次、可考慮從 brief §9 與 KNOWN_FAIL 移除：%s"
                  % (OK_STREAK_RETIRE, ", ".join(f"{k}({v})" for k, v in sorted(retire.items()))))
+        elif not KNOWN:
+            ok("已知失敗白名單是空的：任何來源失敗都照連續次數分級")
         else:
             # 沒出現在 streak 裡的白名單來源標成「—」：它代表該來源這次既沒成功也沒失敗，
             # 通常表示 attempt() 標籤被改了而 §9／KNOWN_FAIL 沒跟上。
@@ -907,6 +914,13 @@ def check_brief(repo, d):
             warn("workflow 沒把 FRED_API_KEY 傳給引擎：FRED 只能退回 csv（被擋）與 Mac 端 feed（MAINTENANCE §6.32）")
     else:
         bad("找不到 .github/workflows/update.yml")
+    # 「AI 採用」每週流程也要 FRED（invest／labor／entry 三段）。2026-12-21 只補了 update.yml，這支漏了（§6.36）
+    ap = os.path.join(repo, ".github", "workflows", "adoption.yml")
+    if os.path.isfile(ap):
+        if "FRED_API_KEY: ${{ secrets.FRED_API_KEY }}" in open(ap, encoding="utf-8").read():
+            ok("adoption workflow 把 FRED_API_KEY secret 傳給腳本")
+        else:
+            warn("adoption workflow 沒把 FRED_API_KEY 傳給腳本：invest／labor／entry 三段會抓不到（MAINTENANCE §6.36）")
 
 
 # -------------------------------------------------------- 3-a. 內嵌退路快照

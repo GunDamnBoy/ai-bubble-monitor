@@ -1,12 +1,12 @@
 {
  "meta": {
   "version": 2,
-  "built": "2026-12-25",
-  "builtTime": "2026-12-25（GitHub Actions 自動更新）",
+  "built": "2026-12-26",
+  "builtTime": "2026-12-26（GitHub Actions 自動更新）",
   "nextUpdate": "每交易日自動更新（GitHub Actions）｜質化指標每週覆核｜v2 三層架構",
   "artifactId": "ai-bubble-monitor",
   "lastAutoRun": {
-   "date": "2026-12-25",
+   "date": "2026-12-26",
    "ok": [
     "px SOXX",
     "px SPY",
@@ -53,47 +53,47 @@
    "streak": {
     "AAII": 0,
     "TW 台積電權重": 0,
-    "px SOXX": 19,
-    "px SPY": 156,
-    "px NVDA": 156,
-    "px 2330": 156,
-    "calc GSY": 19,
-    "calc soxmom": 19,
-    "calc nvdape": 156,
-    "multpl CAPE": 34,
-    "slickcharts Mag7": 156,
-    "CBOE putcall": 156,
-    "FRED VIX": 156,
-    "CNN FearGreed": 148,
-    "calc senti": 156,
-    "FRED HY": 6,
-    "FRED CCC": 6,
-    "ORCL bond": 112,
-    "FRED IG": 6,
-    "FRED FEDFUNDS 磚塊": 6,
-    "FRED USINFO 磚塊": 6,
-    "EDGAR RPO": 156,
-    "Census BTOS": 29,
-    "EDGAR quarterly": 156,
-    "TW 月營收": 102,
-    "TW 官方PE": 102,
-    "calc TW 2330": 156,
-    "TW 電子指數": 156,
-    "TW 融資餘額": 156,
-    "TW 當沖比重": 102,
-    "TW 融資占市值": 54,
-    "TW 融資維持率": 94,
-    "TW 信用交易占比": 94,
-    "TW 海關出口": 27,
-    "FRED CPI": 6,
-    "FRED FEDFUNDS": 6,
-    "FRED DGS10": 6,
-    "FRED Sahm": 6,
-    "Google News": 71
+    "px SOXX": 20,
+    "px SPY": 157,
+    "px NVDA": 157,
+    "px 2330": 157,
+    "calc GSY": 20,
+    "calc soxmom": 20,
+    "calc nvdape": 157,
+    "multpl CAPE": 35,
+    "slickcharts Mag7": 157,
+    "CBOE putcall": 157,
+    "FRED VIX": 157,
+    "CNN FearGreed": 149,
+    "calc senti": 157,
+    "FRED HY": 7,
+    "FRED CCC": 7,
+    "ORCL bond": 113,
+    "FRED IG": 7,
+    "FRED FEDFUNDS 磚塊": 7,
+    "FRED USINFO 磚塊": 7,
+    "EDGAR RPO": 157,
+    "Census BTOS": 30,
+    "EDGAR quarterly": 157,
+    "TW 月營收": 103,
+    "TW 官方PE": 103,
+    "calc TW 2330": 157,
+    "TW 電子指數": 157,
+    "TW 融資餘額": 157,
+    "TW 當沖比重": 103,
+    "TW 融資占市值": 55,
+    "TW 融資維持率": 95,
+    "TW 信用交易占比": 95,
+    "TW 海關出口": 28,
+    "FRED CPI": 7,
+    "FRED FEDFUNDS": 7,
+    "FRED DGS10": 7,
+    "FRED Sahm": 7,
+    "Google News": 72
    },
    "failrun": {
-    "AAII": 50,
-    "TW 台積電權重": 50
+    "AAII": 51,
+    "TW 台積電權重": 51
    },
    "feed": []
   }
@@ -215,7 +215,7 @@
     ]
    ],
    "dir": "越高越熱",
-   "asof": "2026-12-25",
+   "asof": "2026-12-26",
    "fresh": "ok",
    "src": "SlickCharts",
    "url": "https://www.slickcharts.com/sp500",
@@ -412,7 +412,7 @@
    "zone": "orange",
    "anchors": null,
    "dir": "合成規則（本次：CBOE 個股 Put/Call＋VIX＋CNN F&G）",
-   "asof": "2026-12-25",
+   "asof": "2026-12-26",
    "fresh": "ok",
    "src": "CBOE 個股 Put/Call / VIX / CNN F&G",
    "url": "https://www.cboe.com/us/options/market_statistics/",
@@ -554,9 +554,9 @@
    "id": "orclbond",
    "dim": "L2",
    "name": "Oracle 2055 長債殖利率",
-   "value": 8.69,
-   "disp": "8.69%",
-   "score": 86.9,
+   "value": 8.67,
+   "disp": "8.67%",
+   "score": 86.7,
    "zone": "red",
    "anchors": [
     [
@@ -581,7 +581,7 @@
     ]
    ],
    "dir": "越高越熱",
-   "asof": "2026-12-25",
+   "asof": "2026-12-26",
    "fresh": "ok",
    "src": "Public.com 債券報價",
    "url": "https://public.com/bonds/corporate/oracle-corp/orcl-4.375-05-15-2055-68389xbg9",
@@ -2715,8 +2715,8 @@
     "asof": "2026-12-23"
    },
    "orclbond": {
-    "now": 8.69,
-    "asof": "2026-12-25"
+    "now": 8.67,
+    "asof": "2026-12-26"
    }
   }
  },
@@ -2786,29 +2786,34 @@
  },
  "events": [
   {
+   "d": "12-26",
+   "t": "3 AI Chip Stocks to Watch After the $250 Billion Nvidia Demand Report｜Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNbVJIdXNUSW03a1N3cURQLXQxZTVPc2VldXdkVW96TjRqc0llVjQzUTRoUkJtWEsxek96Q2RFQTFCRVJTU21fNlJtSTZXMHloc1VRWGxVcjE4bUhrNDBzNjRWd004YlJFWFRGVC1uTTlCWldIZTMwR0ZOYkI2anJwUjBHSkR0N3UxUTdoblhEdw?oc=5"
+  },
+  {
+   "d": "12-26",
+   "t": "3 Semiconductor Stocks to Watch as US China Chip Export Rules Tighten｜Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQU0xpT0FxSlpXY2tBLUUtMERkaUNUWFR3eUJlOGExQnl2SThDRnJFNm5GUUNUV2lRaUx6Vmo1TDNkTXlWQXVGS3c0LTZWcmxCZmVFR2hYNnRpMlFwdW5OOGVLUGxNbVhRYlhkMGNPNlJwSTBmNGpCYkVlbFZWcTZ0dUdoTTJVN002bkJMbEpLbTRaT3laY3pF?oc=5"
+  },
+  {
+   "d": "12-25",
+   "t": "Anthropic’s Revenue Grew 1,200% in Nine Months, but So Did a $104 Billion Loss. Is Its Stock Worth Buying for 2027?｜Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQT0FRLWg5SmZOdHFuTlV4SS1JZTFRUTgzdzU1cDh4TnIxbXlrTHZNemZYaWVmTXREblZtTTZFcjROWFJsQUp5SEFkeXAyWXhldE9HcnI2NEVydm5BUlRVSGZEcHVZQXhFNDJ6Um5CS1Z0QzhwWmxiMUU4TGxLNm5IbFE1dXZwRjVMOVhHaVBhTHE0a05lRUhZ?oc=5"
+  },
+  {
    "d": "12-25",
    "t": "Anthropic Stock Extends Rebound, Nears Record High｜Investor's Business Daily",
    "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPZkRibV9ralRTTTl4ZzhnUUE3N096aGNDbG1CcnBrdXoteEpJMjE3cDR1U0RpOVkteUp1TXVoM3BLdHFhN2ZWQzlvS25rTE1Bd2toYkN5MDJ3UHVHR3pxeS1oZjJrSEM2NFhMZjZwZGJvclYyc0ExSHdNZlVWQ3lOalFwd2w4NzhmRF9rZFJR?oc=5"
   },
   {
-   "d": "12-25",
-   "t": "3 Eurozone AI Stocks Backed By Chip Packaging Demand｜Yahoo Finance",
-   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQdV9IOUhZZ0ZMbTRXb181YnBXMkFMbi02SUU3WldISHdrRDRRcndDRXhRaExVd3hBNnA3QkxnR2E5Tzd2c1JXWUFaYXNKUHJPU1dCUEo5UktQc2ZQaGpWa0lvWGpQc212OHNHUS1OU3ZuN1dZRGQ5UkkxVmpzQ25LRF9KSWFwMUF4Q0xXaVF2Qk1fZmhvbWc?oc=5"
-  },
-  {
-   "d": "12-25",
-   "t": "Michael Burry is betting on this top chip stock as he sees Nvidia’s reign fading｜Business Insider",
-   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQdzcyLU5hc05BTVVucGVkOW5tZlBhTTMtUkpXSjdldWtfNzhwS0JqVm94X2liaXBnVG5Vb0lKOEpBS3h0STU5YURDVXFvN3VaUlJwZW5TNWtiQTE5V0lndG9KN2tTQXVNYjNnV0JuUGRWVnBOenJ6UXppeHNCYXNubE9TQ0hYLTV2aTUwMU9hdldvUlU?oc=5"
+   "d": "12-24",
+   "t": "AI stocks face more volatility, regulatory scrutiny, says CIO｜Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBlUHk3aVYtbjhzQy1pNnR2RjNmdkpnZzF1ck5xMnZOd0ZzSWJKZ2U5Vk53aXYzaTdGd1gwTlZyZHdkTWxYbHVNblpCQTJYV1liRlJUQVdJa0ZiOTNNNjc2dnNSWnZSZ28?oc=5"
   },
   {
    "d": "12-24",
    "t": "Anthropic, Cybersecurity Stocks Are Must-Owns, Says This Money Manager｜Barron's",
    "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQYmhqZHlmcXpRQVVsc1BBMnVscVp4VldXMExPbzRmYzh0RUVWekx6S2NGUEFmT0t2N2o3VURfUm5qS2V3WlBOYkozdWdyTS1vLWVhTDBXa1JheW5pOF9XaE9ndy02anN2NGxiTXJYNXRkaGJPVkE1eEQ4bndtNEo5ZkI5MGM4eEZSMU9yaw?oc=5"
-  },
-  {
-   "d": "12-24",
-   "t": "Trump Blasts Export Bill’s Impact on Chip Stocks. Why His Options Are Limited.｜Barron's",
-   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQaTdsZUJheWJwOGIwaFpxT3RMMU0waU53UklQanFWZ2VVNHBLblRpd2U4clNRaGtWbk1fd0t4UE9mXzVtZV9OMHE1U0w2b1EySktDYTZSMGlCa3JqTVNHdHk2M2k4UnZ6bjdQNnRFWTk3YnRkNVBVeDB5VnVRWU51R0NxUExDNXR6eXBMZE5R?oc=5"
   },
   {
    "d": "12-24",
@@ -2822,8 +2827,8 @@
   },
   {
    "d": "12-23",
-   "t": "Wall St closes higher for fourth straight day as Alphabet, Meta climb｜Reuters",
-   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNWXk2dnJNUWtkYWdybzhjRHZERDdvY2tFYWphQTVaUU5henFWSGJWakF5ZklnZUtWS0k3dWxnNTk3aWNILUlKOFlqcmd6eHp6WUljWVJLaDlnZHV6VTJzSWUtSUd5ckJSYTNYYmJzQ21ZVGhQSnMxaDlIVzVWajc2Ukp6T0MxajVWaEc0MGpLMTU4T0RQdnVZUExDS0J2ZFFWcGU2bVRuX01TWjhINmc?oc=5"
+   "t": "Wall St ends higher on Nvidia but trade choppy as inflation data spurs caution｜Reuters",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNRkh3N2FNMUlBWm9nSTJVYlRjeUpiUGlZYm9BZ1ozVXhkMFFzRU02VFVzejBEYlBkMW40dFl4WUxvUEd4N25WVUttTGUzbE9nY0lLZkZPMFFqSWl4cVhWcVZHd1l4QW1scnNYREZJWkZmSUNocVkyeThEbUVEYmR4MEwwZVEwMGdyS2w4WTVuRTZkSmNsS1VWeVpOSWlNRWk0a3ZUMXRyRzlwVEE?oc=5"
   },
   {
    "d": "12-23",
@@ -2839,11 +2844,6 @@
    "d": "12-22",
    "t": "S&P 500, Nasdaq end lower on chip-export curbs, Nvidia downgrade｜Reuters",
    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNWHgwTDBtbDl5UnlKTnhOS3p5bjBBV1JMUHpkRzJZWV9Ra3EwejlwUEg1R2F4RmlkNDExV2hKRnJOOWpDYmg2V1FOazVjd0Itd21GSkxUSzBYZEFMbXU2TjBnanoxanZvQnJIZUE3X19IdjVzMkdKMXR1Mm9QSWVDOWtKd2lod2M0NzVsYTdlak1MM2s2X3ljcXcyMnc5VENpZGdVT0d0WHFPYk5Tbllqdnh1UnZjYzdZ?oc=5"
-  },
-  {
-   "d": "12-22",
-   "t": "Anthropic slumps on first day in Nasdaq 100 as index-driven support put to test｜Reuters",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQM3RVMEU3NmRmbzdBYmVKQmRHSXp2a0w5dlNvQWc4MG9CNGVEMGZ0Y1JIcWR4dHlEUlp6SGtJZXU3Y1dORU0xQ2hvSDBfYTlMalZDNXNfYzJrM3JRR3JYaG0zczhGMUpWUG1KMVFKUHM3bDgtTGV1T1BoVVZrajd1bFhCNThvOGlKVjhzU2Q0Zm5kSEpOUFlUdk8wSDl0TzdRc3hTc1Z2NHNTbnkwV05fRkthWjRUSW9m?oc=5"
   }
  ],
  "history": [
@@ -4881,6 +4881,21 @@
     70.0
    ],
    "trig": 4
+  },
+  {
+   "date": "2026-12-26",
+   "composite": 64.3,
+   "dims": {
+    "L1": 56.5,
+    "L2": 83.5,
+    "L3": 51.1
+   },
+   "tw": 26.3,
+   "quad": [
+    48.9,
+    70.0
+   ],
+   "trig": 4
   }
  ],
  "params": {
@@ -4949,7 +4964,7 @@
    "state": 1,
    "value": "已完成",
    "note": "Hartnett：大頂前的最後供給事件（每週人工覆核）",
-   "asof": "2026-12-25",
+   "asof": "2026-12-26",
    "prog": null
   },
   {

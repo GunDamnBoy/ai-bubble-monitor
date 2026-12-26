@@ -56,6 +56,7 @@ def attempt(name, fn):
 | 台灣 | `tw_monthly_rev` `tw_bwibbu` `_margin_on` `tw_margin_balance` `tw_margin_trend` `tw_credit_risk` `tw_credit_turnover` `backfill_margin_hist` `tw_day_trade_ratio` `tw_index_on` `tw_index_today` `backfill_idx_hist` `taifex_tsmc_weight` `tw_customs_export_yoy` `tw_export_from_feed` `us_imports_taiwan_yoy` | 見 5.4。`tw_margin_trend` 與 `tw_credit_risk` 都會往回找最近一個有資料的日期（前者 v2.3.2 起、最多回看 10 天以涵蓋農曆年長假，只對 `stat` 非 OK／空資料往回退，連線例外直接往上丟）；**`tw_margin_trend` 一次餵兩項**（`margin_mktcap` 與 `short_ratio` 同在 `attempt("TW 融資占市值")` 裡），它失敗時兩項一起沿用舊值 |
 | 需求端 | `btos_ai_pace` | Census BTOS 雙週調查的 AI 使用率題組 → `adopt_pace`（v2.4.0，brief §4.3） |
 | 新聞 | `_parse_news_items` `fetch_news` | 見 5.5 |
+| 市場標記 | `refresh_mkt(data)` → `scripts/mkt_signals.py` 的 `px_long` `market_temp` `hot_flags` `panic_flags` `near_high` `oas_scores` `build` | 不計分（brief §4.7）。`px_long` 兩層：yfinance → Yahoo 原始端點，丟掉未收盤的 K 棒、密度不到日頻就當失敗。六條長序列每天整條重抓。`backtest/temp_signals.json` 是輸入，缺檔時整塊沿用舊值 |
 | 主流程 | `main()` `selftest()` `refresh_fallback_snapshot(data, path=None)` | `refresh_fallback_snapshot` 在寫完 `data.json` 後檢查 `index.html` 的內嵌退路快照，落後或 `regime` 不同才重灌（history 裁 60 筆）。`python3 scripts/update_data.py --selftest`。`data.json` 走**原子寫檔**（`.tmp` → rename），半寫檔會讓之後每次執行在 `json.loads` 就死 |
 
 ### 5.3 SEC EDGAR 引擎
@@ -162,6 +163,14 @@ history    [ ≤400 × {date, composite, dims, tw, quad:[support,heat], trig} ]
              不要回頭補寫——覆核比較「上週點亮數」時，2026-08-10 之後的筆
              直接讀 trig，更早的仍要在動手前記當下基準）
 params     { nvda_eps, ngdp_nominal, megaipo_done }
+mkt        { cols, rows[≤420], asof{sox,spx,twii,vix}, hot, panic, credit, stats, built, fail[] }
+             v2.6.0，軌跡圖專用、不計分（AGENT_BRIEF §4.7）。引擎 refresh_mkt() 整塊重算，**不是只附加**。
+             rows 每筆照 cols：[日期, 費半, 標普, 加權, VIX, 重建市場面溫度]，休市為 null，自 2026-06-01 起
+             hot／panic {now, pct 或 thr, on, asof, days[亮起日期]}
+             credit {asof, spx[], twii[], spx_on, twii_on}；利差抓不到就沿用舊的，asof 會停住
+             stats 是 backtest/temp_signals.json 的拷貝，頁面成績單讀它
+             fail 是這一塊自己的失敗與停更清單，刻意不進 meta.lastAutoRun
+             剛升版、離線快照較舊時沒有這個鍵，前端遇缺只畫溫度線
 ```
 
 **`history` 只附加、同日去重、永不改寫既有日期。** 象限軌跡與匯流報的跨期比較都靠它。
@@ -171,7 +180,7 @@ params     { nvda_eps, ngdp_nominal, megaipo_done }
 
 **這組連動叫「幾處一組」，刻意不帶數字**——目前是五處，而它每次都在長（原本三處，後來補了第四、第五處），把數字寫進名字只會讓四份文件各記一個版本。清單以本節為準。
 
-改 `data.json` 結構時，**下面這幾處必須一起改**，前三處是核心：本檔第 6 節、`scripts/update_data.py`、`index.html` 的對應 render 函式（`renderQuad` / `renderTriggers` / `renderTwV2` / **`renderTwProse`** / 圖表區）。漏掉第三處時頁面不會報錯，只會靜靜地少畫一塊。`renderTwProse` 最容易被忘記——它讀 `tw.items`、`tw.heat`、`composite` 生成台股解讀文字，`healthcheck.py` 已把它列為必檢的四個 v2 render 函式之一。
+改 `data.json` 結構時，**下面這幾處必須一起改**，前三處是核心：本檔第 6 節、`scripts/update_data.py`、`index.html` 的對應 render 函式（`renderQuad` / `renderTriggers` / `renderTwV2` / **`renderTwProse`** / `renderTempMkt` / 圖表區）。漏掉第三處時頁面不會報錯，只會靜靜地少畫一塊。`renderTwProse` 最容易被忘記——它讀 `tw.items`、`tw.heat`、`composite` 生成台股解讀文字，`healthcheck.py` 已把它列為必檢的 render 函式之一。
 
 **第四處**：`index.html` 內嵌的 `<script id="dashboard-data">` 是 fetch 失敗時的離線退路快照。**v2.2.6 起由引擎自己重灌**（`refresh_fallback_snapshot()`，在寫完 `data.json` 之後）——但**不是每天**：只在落後 >14 天、`composite` 差 >3 分、`meta.version` 不同、`regime` 不同、或舊快照解不出來時才動，門檻刻意比 `healthcheck.py` 的 WARN（45 天／5 分）更緊，所以那個 WARN 不該再有機會亮。重灌與不重灌都會 log，靜默跳過的守衛比沒有守衛更糟。寫回前會把自己產出的 JSON 再解析一次才落地——regex 換字串出錯時頁面仍是合法 HTML、只有那塊 JSON 壞掉，而**平常沒有人看得到它**。`scripts/gate.py` 因此也驗這一塊，發布路徑上多一道。它仍然**不需要每天更新**，但**改 schema 或改版時必須重新灌一次**，否則離線開啟會退回舊架構的頁面（v1→v2 期間就發生過，退路快照停在六維 54.1）。**重灌時把內嵌那份的 `history` 裁到最後 60 筆**（頁面體積考量；`healthcheck.py` 超過 60 筆會 WARN，**0 筆也會 WARN**——那代表重灌時把陣列灌空了）。`healthcheck.py` 另比對它的 `meta.version`、v2 必要區塊、`history` 筆數，以及 `composite`／`meta.built` 是否與 `data.json` 明顯脫節。
 
@@ -191,6 +200,7 @@ params     { nvda_eps, ngdp_nominal, megaipo_done }
 
 | 版本 | 日期 | 改了什麼 | 為什麼／事故經過 |
 |---|---|---|---|
+| **v2.6.0** | 2026-12-26 | **軌跡圖加股價對照與三種市場標記**（不計分）：`data.json` 新增 `mkt`；新檔 `scripts/mkt_signals.py`（每日與回測共用）、`scripts/signals_backtest.py`、`backtest/temp_signals.json`；引擎加 `refresh_mkt()`，selftest 驗重建溫度與引擎同答案；`index.html` 的 `chartHist` 改由 `renderTempMkt()` 畫（上下兩格、標記帶、斷點、成績單）；`healthcheck.py` 加 `check_mkt()`（只 WARN）；brief 新增 §4.7。分數、權重、`history` 不動 | `MAINTENANCE.md` §6.34 |
 | **v2.5.5** | 2026-12-26 | **`index.html` 對比與字級**（不動資料與引擎）：語意色加文字版 `--good-t`／`--warn-t`／`--serious-t`／`--crit-t` 與 `--link`，寫成字用 `ZT`、畫色塊仍用 `ZC`；`--muted` 加深；`.step.done` 改用底色區分、不再整塊調淡；10.5–11.5px 的字一律 12px。色帶、燈點、長條的顏色不變 | 黃色分數寫在白底上對比只有 1.8:1（標準 4.5:1）；手機寬度六個分頁、深淺兩色逐字量過 |
 | **v2.5.4** | 2026-12-21 | Mac 端 `fetch_feeds.py` 沒有 `FRED_API_KEY` 時整步跳過 FRED（只印一行 SKIP，不再每天九行 403、退出碼不再因此是 1）；healthcheck「feed 不存在」WARN 改指向 secret；brief §9 註明 Mac 端備援預設關閉 | `MAINTENANCE.md` §6.32 |
 | **v2.5.3** | 2026-12-21 | **FRED 改走官方 API**：Mac 實測 `fredgraph.csv` 同樣 403，v2.5.2 的 Mac feed 拿不到東西。`fred_direct()` 拆成 `fred_api()`（`FRED_API_KEY`，repo secret）→ `fred_csv()`；`update.yml` 的 update 步驟傳入 secret；selftest 驗金鑰不會出現在例外訊息；healthcheck 檢查 workflow 有傳 secret（沒有就 WARN）；`index.html`「無需 API 金鑰」一句改寫 | `MAINTENANCE.md` §6.32 |

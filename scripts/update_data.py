@@ -1865,6 +1865,7 @@ def main():
                                    "feed": sorted(FRED_VIA_FEED)}
 
     set_fresh(data["indicators"])
+    refresh_mkt(data)          # 放在分數與 history 都定案之後：它壞掉也碰不到任何分數
 
     # 原子寫檔：進程在寫到一半被 kill（OOM／超時）時，截斷的 data.json 會讓之後
     # 每一次執行在第一行 json.loads 就死掉——先寫 .tmp 再 rename，rename 是原子的。
@@ -1874,6 +1875,33 @@ def main():
     refresh_fallback_snapshot(data)
     log(f"done. composite={data['composite']} dims={dims} tw={tw.get('heat')} regime={regime} ok={len(ok)} fail={len(fail)}")
     if fail: log("failed (old values kept): " + ", ".join(fail))
+
+# ------------------------------------------------------------------ 溫度軌跡圖的股價對照（v2.6.0）
+
+def refresh_mkt(data):
+    """更新 data["mkt"]：股價對照與三種市場標記。**不計分**，規格見 AGENT_BRIEF §4.7。
+
+    刻意不走 main() 的 attempt()：那張 ok／fail 清單連續失敗兩次會讓 healthcheck FAIL、
+    擋住每週覆核發布，而這一塊只是展示。失敗記在自己的 mkt.fail，healthcheck 只 WARN（§6.34）。
+    """
+    old = data.get("mkt") or {}
+    try:
+        import mkt_signals as K
+        anchors = {i["id"]: i.get("anchors") for i in data["indicators"]}
+        px = {k: K.px_long(sym, "2001-07-01", http_get) for k, sym in K.SYMS.items()}
+        fail, obs = K.stale(px, TODAY), None
+        # 圖窗最多 420 個交易日，再加 91 天基期；預設的 620 天會讓最舊的標記無聲消失
+        try: obs = fred("BAMLH0A0HYM2", days=900)
+        except Exception as e:
+            fail.append("信用利差"); log(f"[mkt] 信用利差抓取失敗，信用背離沿用舊值：{str(e)[:120]}")
+        stats = json.loads((ROOT / "backtest" / "temp_signals.json").read_text(encoding="utf-8"))
+        new = K.build(px, anchors, obs, stats, old)
+        new["built"], new["fail"] = str(TODAY), fail
+        data["mkt"] = new
+        log(f"[mkt] {len(new['rows'])} 列，過熱={new['hot']['on']} 恐慌={new['panic']['on']}")
+    except Exception as e:
+        log(f"[mkt] 更新失敗，沿用舊值：{str(e)[:200]}")
+        if old: data["mkt"] = {**old, "fail": ["全部"]}
 
 # ------------------------------------------------------------------ 離線退路快照
 
@@ -1996,6 +2024,33 @@ def selftest():
         requests.get = _get
         if _env is None: os.environ.pop("FRED_API_KEY", None)
         else: os.environ["FRED_API_KEY"] = _env
+    # 市場標記（v2.6.0）：mkt_signals 自帶 pw 與四項重建，必須和引擎同一個答案
+    import random as _rd, mkt_signals as K
+    _g = _rd.Random(3); _anc = {"gsy_runup": [[25, 0], [50, 25], [100, 60], [150, 85], [250, 100]],
+        "gsy_accel": [[-30, 5], [0, 30], [30, 60], [80, 90], [150, 100]],
+        "volchg": [[-6, 10], [0, 33], [5, 67], [15, 100]], "soxmom": [[0, 0], [10, 33], [25, 67], [60, 100]]}
+    for _v in (-99, 0, 12.3, 60, 999): assert abs(K.pw(_v, _anc["soxmom"]) - pw(_v, _anc["soxmom"])) < 1e-9
+    _d0, _a, _b, _x, _y = dt.date(2020, 1, 1), [], [], 100.0, 100.0
+    for i in range(900):
+        _x *= 1 + _g.gauss(.001, .02); _y *= 1 + _g.gauss(.0005, .01)
+        _a.append((_d0 + dt.timedelta(days=i), _x)); _b.append((_d0 + dt.timedelta(days=i), _y))
+    _s = gsy_stats(_a); _m = series_stats(_a)["chg3m"] - series_stats(_b)["chg3m"]
+    _want = (pw(_s["ret24"], _anc["gsy_runup"]) + pw(_s["accel"], _anc["gsy_accel"])
+             + pw(_s["volchg"], _anc["volchg"]) + pw(_m, _anc["soxmom"])) / 4
+    assert abs(K.market_temp(_a, _b, _anc)[-1][1] - _want) < 1e-6, "重建溫度與引擎不一致"
+    assert K.hot_flags(list(range(300)))[1][-1] and not K.hot_flags(list(range(300, 0, -1)))[1][-1]
+    _t, _f = K.panic_flags([10.0] * 600 + [40.0]); assert _t[-1] == 10.0 and _f[-1] and _t[0] is None
+    # 盤中跑到時，未收盤的那一根要丟掉（台北 11:00 的加權；台北 06:30 的美股則已收盤）
+    _utc = dt.timezone.utc; _r = [(dt.date(2026, 12, 23), 1.0), (dt.date(2026, 12, 24), 2.0)]
+    assert len(K.drop_unfinished(_r, "^TWII", dt.datetime(2026, 12, 24, 3, tzinfo=_utc))) == 1
+    assert len(K.drop_unfinished(_r, "^TWII", dt.datetime(2026, 12, 24, 7, tzinfo=_utc))) == 2
+    assert len(K.drop_unfinished(_r, "^GSPC", dt.datetime(2026, 12, 24, 22, 30, tzinfo=_utc))) == 2
+    # 利差分數與 f_hy 同口徑：91 天基期、沒有基期就 None
+    _o = [(_d0 + dt.timedelta(days=i), 3.0 + (0.5 if i >= 100 else 0)) for i in range(101)]
+    assert K.oas_scores(_o, [_o[-1][0]], [[0, 25], [30, 50], [80, 75]]) == [60.0]
+    assert K.oas_scores(_o, [_o[50][0]], [[0, 25], [30, 50]]) == [None]
+    assert K.ffill(_r, [dt.date(2026, 12, 24)]) == [2.0] and K.ffill(_r, [dt.date(2026, 12, 24)], strict=True) == [1.0]
+    assert K.stale({k: _r for k in K.SYMS}, dt.date(2026, 12, 26)) == [] and len(K.stale({k: _r for k in K.SYMS}, dt.date(2027, 1, 4))) == 5
     print("selftest OK")
 
 if __name__ == "__main__":

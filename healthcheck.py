@@ -1133,7 +1133,7 @@ def check_code(repo, d):
         ok("index.html 採 fetch-first 讀取 data.json")
     else:
         bad("index.html 沒有 fetch data.json 的邏輯（會永遠顯示內嵌快照）")
-    for fn in ("renderQuad", "renderTriggers", "renderTwV2", "renderTwProse"):
+    for fn in ("renderQuad", "renderTriggers", "renderTwV2", "renderTwProse", "renderTempMkt"):
         if fn not in html:
             bad(f"index.html 缺 v2 render 函式 {fn}")
 
@@ -1306,6 +1306,47 @@ def check_adoption(repo):
         ok(f"adoption.json {age} 天前更新，段落 {sorted(k for k in a if k != 'meta')}")
 
 
+MKT_MAXAGE = 6          # 天。每交易日更新，連假 4–5 天是常態
+MKT_CREDIT_MAXAGE = 10  # 天。FRED 的 ICE 序列本來就慢一個交易日
+
+
+def check_mkt(repo, d):
+    """軌跡圖的股價對照與市場標記（`mkt`，不計分，brief §4.7、MAINTENANCE §6.34）。
+
+    一律只 WARN：它不影響任何分數，不該擋住泡沫溫度的發布。
+    但也不能安靜地停更——股價線會停在舊日期，標記會一直顯示「未亮」。
+    """
+    m = (d or {}).get("mkt")
+    miss = [k for k in ("rows", "hot", "panic", "credit", "stats", "asof") if m and k not in m]
+    if miss: warn(f"mkt 缺鍵（頁面對應的部分不會畫）：{miss}")
+    if not m:
+        warn("data.json 還沒有 mkt（v2.6.0 首次自動更新後才會有）——軌跡圖只畫溫度")
+        return
+    try:
+        age = (TODAY_TPE - dt.date.fromisoformat(m["built"])).days
+        last = dt.date.fromisoformat(m["rows"][-1][0]); lag = (TODAY_TPE - last).days
+    except Exception as e:
+        warn(f"mkt 的日期解不出來：{e}"); return
+    if m.get("fail"): warn(f"mkt 上一輪有項目抓取失敗或停更：{m['fail']}")
+    if max(age, lag) > MKT_MAXAGE:
+        warn(f"mkt 停更：{age} 天前更新、最後收盤 {last}（門檻 {MKT_MAXAGE} 天）")
+    ca = (m.get("credit") or {}).get("asof")
+    if not ca: warn("mkt 沒有信用背離（FRED 利差還沒抓成功過）")
+    elif (days_ago(ca) or 0) > MKT_CREDIT_MAXAGE:
+        warn(f"mkt 的利差停在 {ca}（門檻 {MKT_CREDIT_MAXAGE} 天）——信用背離標記不可信")
+    # 頁面的成績單是 stats 的拷貝，正本在 backtest/temp_signals.json
+    try:
+        src = json.load(open(os.path.join(repo, "backtest", "temp_signals.json"), encoding="utf-8"))
+        if m.get("stats") != src: warn("mkt.stats 與 backtest/temp_signals.json 不同——下一次自動更新會重灌")
+    except Exception as e:
+        warn(f"backtest/temp_signals.json 讀不到：{e}")
+    bad_d = [r[0] for a, r in zip(m["rows"], m["rows"][1:]) if a[0] >= r[0]]
+    if bad_d: warn(f"mkt.rows 日期沒有遞增：{bad_d[:3]}")
+    if not (m.get("fail") or max(age, lag) > MKT_MAXAGE or bad_d):
+        ok(f"mkt 最後收盤 {last}，{len(m['rows'])} 列；"
+           f"過熱={(m.get('hot') or {}).get('on')} 恐慌={(m.get('panic') or {}).get('on')}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo")
@@ -1325,6 +1366,8 @@ def main():
     check_code(repo, d)
     print("-" * 60)
     check_adoption(repo)
+    print("-" * 60)
+    check_mkt(repo, d)
     print("-" * 60)
     print(f"總計  PASS {R['pass']}　WARN {R['warn']}　FAIL {R['fail']}")
     sys.exit(1 if R["fail"] else 0)

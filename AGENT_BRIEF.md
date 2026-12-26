@@ -28,7 +28,7 @@
 
 | 位置 | 內容 | 更新者 |
 |---|---|---|
-| GitHub repo `GunDamnBoy/ai-bubble-monitor` | `index.html`、`data.json`、`scripts/update_data.py`、`.github/workflows/update.yml`、本檔、`INTERNALS.md`、`MAINTENANCE.md`、`healthcheck.py`、`scripts/gate.py`、`scripts/auto_publish.py`、`launchd/`、`skills/`、`scripts/backtest.py`（回測，只手動觸發）、`feeds/`（Mac 端 `scripts/fetch_feeds.py` 推上來的外部資料，§9）、`adoption.json`＋`scripts/update_adoption.py`＋`.github/workflows/adoption.yml`（「AI 採用」分頁，不計分） | GitHub Actions（自動）＋發布器 `com.kenny.kbpublish.bubble`＋Mac 端 feed `com.kenny.bubble.twexport`＋維護者 |
+| GitHub repo `GunDamnBoy/ai-bubble-monitor` | `index.html`、`data.json`、`scripts/update_data.py`、`.github/workflows/update.yml`、本檔、`INTERNALS.md`、`MAINTENANCE.md`、`healthcheck.py`、`scripts/gate.py`、`scripts/auto_publish.py`、`launchd/`、`skills/`、`scripts/backtest.py`（回測，只手動觸發）、`scripts/mkt_signals.py`＋`scripts/signals_backtest.py`＋`backtest/temp_signals.json`（軌跡圖的股價對照與市場標記，不計分，§4.7）、`feeds/`（Mac 端 `scripts/fetch_feeds.py` 推上來的外部資料，§9）、`adoption.json`＋`scripts/update_adoption.py`＋`.github/workflows/adoption.yml`（「AI 採用」分頁，不計分） | GitHub Actions（自動）＋發布器 `com.kenny.kbpublish.bubble`＋Mac 端 feed `com.kenny.bubble.twexport`＋維護者 |
 | 網站 <https://gundamnboy.github.io/ai-bubble-monitor/> | GitHub Pages，從 `main` 分支根目錄直出 | Actions 推送後由 API 明確要求重建 |
 | Cowork 桌面 artifact `ai-bubble-monitor` | 內嵌 `data.json` 的單檔 HTML 快照 | 維護工作階段（桌面連線時）。**覆核排程不更新它**——排程走的是 `~/outbox/bubble/` 那條（§8.3），不經過 artifact |
 
@@ -373,6 +373,26 @@ support = 100 − L3             ← 基本面還有多少支撐（L3 越高＝�
 十檔月營收籃 `TW_BASKET`（依營收加權）：`2330 台積電`、`2317 鴻海`、`2382 廣達`、`3231 緯創`、`6669 緯穎`、`3017 奇鋐`、`2308 台達電`、`3661 世芯-KY`、`3443 創意`、`2345 智邦`。
 
 **台灣是全球 AI 硬體的出貨速度計**：月營收比美國財報早 1–2 個月，是需求裂縫最早的實體訊號。這是 L3 季頻落後問題的三個解方之一。
+
+### 4.7 軌跡圖的股價對照與市場標記（v2.6.0，**不計分**）
+
+「綜合溫度歷史軌跡」分上下兩格：上格是綜合溫度、L1、L2，下格是費半、加權、標普（以溫度第一筆對應的收盤為 100）。資料在 `data.json` 的 `mkt`，由引擎每交易日更新。**不進 composite、不進三層、不是觸發器**，每週覆核不必動它。
+
+**溫度是同步指標，不是預測。** 這句話與佐證數字印在圖下，不要改寫成有預測力的說法。
+
+| 標記 | 條件 | 頁面用語 |
+|---|---|---|
+| `hot` 過熱 | 重建的市場面溫度位於近 252 個交易日最高 5% | 過熱，留意波動 |
+| `panic` 恐慌 | VIX 收盤 ≥ 第 95 百分位（自 2004-07-22 起，只用前一日以前的資料） | 過度恐慌，留意反彈；可能太早亮 |
+| `credit` 信用背離 | 標普或加權距 252 日高點 3% 以內，且 HY 利差三個月變化依 `hyoas` 錨點 ≥ 50 分 | 只供觀察 |
+
+- **重建的市場面溫度**＝`gsy_runup`、`gsy_accel`、`volchg`、`soxmom` 四項等權平均，錨點直接讀 `data.json`。它不是綜合溫度：L2、L3 沒有長歷史，綜合溫度無法回測。
+- **過熱不寫「可能反轉」**：回測裡過熱之後的平均報酬沒有低於平常。
+- 定義與常數的正本是 `scripts/mkt_signals.py`，每日更新與回測共用。改定義要重跑 `python scripts/signals_backtest.py`，頁面的成績單讀 `backtest/temp_signals.json`。
+- **信用背離有兩個資料來源**：每日用 FRED 的 HY OAS；回測用 HYG 對一半 IEF 的超額報酬估算，因為 OAS 只留三年。兩者相關 0.99，但估算值可能晚幾天到 50 分，所以圖上的標記日與回測事件日不會完全相同。
+- **對照加權時，美國資料一律取前一個美股收盤**：加權收盤時，當天的美股還沒開盤。
+- 抓取失敗沿用舊值，單一指數停更也算（6 天，加權 14 天），都記在 `mkt.fail`，**不進** `meta.lastAutoRun`；healthcheck 只 WARN。理由見 `MAINTENANCE.md` §6.34。
+- 溫度日期對股價日期：溫度在台北早上算，對到嚴格早於當日的最後一個交易日。
 
 ---
 

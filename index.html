@@ -21,19 +21,22 @@
   --s1:#2a78d6; --s2:#008300; --seq-150:#b7d3f6; --seq-300:#6da7ec;
   --good:#0ca30c; --warn:#fab219; --serious:#ec835a; --crit:#d03b3b; --up-good:#006300;
   --good-t:#087a08; --warn-t:#8a6100; --serious-t:#b4481c; --crit-t:#b92c2c; --link:#2468bd;
+  --c-l2:#c2410c; --c-l1:#0f8f7e; --c-sox:#6a4ce2; --c-tw:#b45309;
 }
 :root[data-theme="dark"]{color-scheme:dark;
   --surface-1:#1a1a19; --page:#0d0d0d; --ink-1:#ffffff; --ink-2:#c3c2b7; --muted:#a3a199;
   --grid:#2c2c2a; --axis:#383835; --border:rgba(255,255,255,.10);
   --s1:#3987e5; --s2:#008300; --seq-150:#184f95; --seq-300:#1c5cab; --up-good:#0ca30c;
   --good-t:#2fb52f; --warn-t:#fab219; --serious-t:#ec835a; --crit-t:#ef6b6b; --link:#6aa9f0;
+  --c-l2:#e76624; --c-l1:#00a888; --c-sox:#9887ef; --c-tw:#d28e05;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){color-scheme:dark;
     --surface-1:#1a1a19; --page:#0d0d0d; --ink-1:#ffffff; --ink-2:#c3c2b7; --muted:#a3a199;
     --grid:#2c2c2a; --axis:#383835; --border:rgba(255,255,255,.10);
     --s1:#3987e5; --s2:#008300; --seq-150:#184f95; --seq-300:#1c5cab; --up-good:#0ca30c;
-    --good-t:#2fb52f; --warn-t:#fab219; --serious-t:#ec835a; --crit-t:#ef6b6b; --link:#6aa9f0;}
+    --good-t:#2fb52f; --warn-t:#fab219; --serious-t:#ec835a; --crit-t:#ef6b6b; --link:#6aa9f0;
+    --c-l2:#e76624; --c-l1:#00a888; --c-sox:#9887ef; --c-tw:#d28e05;}
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;
@@ -253,9 +256,10 @@ ul.tight{padding-left:18px;font-size:13px} ul.tight li{margin:4px 0}
       </div>
     </div>
     <div class="card">
-      <h2>綜合溫度歷史軌跡</h2>
+      <h2>綜合溫度歷史軌跡<span class="mut" style="font-weight:400">　對照費半、加權與標普</span></h2>
       <div class="chart" id="chartHist"></div>
       <div class="mut" id="histNote"></div>
+      <div id="histSignals"></div>
     </div>
   </section>
 
@@ -966,11 +970,134 @@ function drawCharts(){
   if ($("provNote")) $("provNote").textContent = provNote;
   lineChart("chartDebt", dbt.labels, [{name:"長期債務", color:"var(--s1)", data:dbt.values}], {aria:"五大雲廠長期債務合計"});
   $("debtNote").textContent = dbt.note || "";   /* 引擎不一定寫 note，缺了就空著不要印 undefined */
-  const h = DATA.history;
-  lineChart("chartHist", h.map(x=>x.date), [{name:"綜合溫度", color:"var(--s1)", data:h.map(x=>x.composite), dots:h.length<=20}], {h:170, aria:"綜合溫度歷史"});
-  $("histNote").textContent = h.length<3 ? `目前累積 ${h.length} 筆快照（每交易日自動附加）——趨勢線將隨時間成形。` : "";
+  drawTempMkt();
+}
+/* 這張圖不計分，出錯不能讓 boot() 中斷、整頁退到舊快照 */
+function drawTempMkt(){
+  try { renderTempMkt(); }
+  catch (e) { console.error("renderTempMkt", e); $("chartHist").innerHTML = ""; $("histSignals").innerHTML = "";
+    $("histNote").textContent = "軌跡圖這次畫不出來，其他區塊不受影響。"; }
+}
+/* ---------- 溫度 × 股價 × 市場標記（v2.6.0，AGENT_BRIEF §4.7） ----------
+   上格溫度、下格股價，共用同一條時間軸，不用雙軸。中間三條帶子是市場標記，不計分。
+   viewBox 寬＝實際寬度，手機上的字才不會跟著縮小；寬度變了由 ResizeObserver 重畫。 */
+function renderTempMkt(){
+  const host = $("chartHist"), M = DATA.mkt, hist = (DATA.history || []).filter(x => x.composite != null);
+  if (!host) return;
+  if (!M || !(M.rows || []).length){          /* 引擎還沒寫過 mkt（剛升版、或離線快照較舊）→ 只畫溫度 */
+    lineChart("chartHist", hist.map(x=>x.date), [{name:"綜合溫度", color:"var(--s1)", data:hist.map(x=>x.composite)}], {h:170, aria:"綜合溫度歷史"});
+    $("histNote").textContent = "股價對照與市場標記待下一次自動更新後顯示。"; return; }
+  host.innerHTML = "";
+  /* 股價停更時溫度照樣往後畫：補上只有日期的列，不要把新溫度疊在舊日期上 */
+  const R0 = M.rows.slice(), lastPx = new Date(R0[R0.length-1][0]).getTime();
+  hist.forEach(x => { if (new Date(x.date).getTime() - lastPx > 5*864e5) R0.push([x.date,null,null,null,null,null]); });
+  const D = R0.map(r => r[0]), n = D.length, md = d => +d.slice(5,7) + "/" + +d.slice(8,10);
+  /* 溫度在台北早上算，反映的是前一個收盤：對到「嚴格早於當日」的最後一個交易日 */
+  const at = Array(n).fill(null);
+  hist.forEach(x => { let k = -1; for (let i = n-1; i >= 0; i--) if (D[i] < x.date || (D[i] === x.date && R0[i].slice(1).every(v => v == null))){ k = i; break; } if (k >= 0) at[k] = x; });
+  /* 斷點是已經發生的事實（INTERNALS §10 的 v2 與 v2.4.0），日期寫死；不能從 history 第一筆推——
+     離線快照只留 60 筆、線上只留 400 筆，舊筆擠掉後「改版日」會跟著往後移。前面沒有資料時不畫。 */
+  const BREAKS = [["2026-08-04","改版"],["2026-12-02","加入採用指標"]].filter(([d]) => at.some(x => x && x.date < d) && at.some(x => x && x.date >= d));
+  const pick = f => at.map(x => x ? f(x) : null), isV2 = x => x.dims && x.dims.L1 != null || x.date >= "2026-08-04";
+  const T = [
+    {name:"綜合溫度（改版前算法）", color:"var(--s1)", w:1.5, dash:"1 4", data:pick(x => isV2(x) ? null : x.composite), quiet:1},
+    {name:"L2 資金與信用", color:"var(--c-l2)", w:1.75, dash:"8 3", data:pick(x => isV2(x) ? x.dims.L2 : null)},
+    {name:"L1 市場與情緒", color:"var(--c-l1)", w:1.75, dash:"2 3", data:pick(x => isV2(x) ? x.dims.L1 : null)},
+    {name:"綜合溫度", color:"var(--s1)", w:2.5, data:pick(x => isV2(x) ? x.composite : null)}];
+  const b0 = Math.max(0, at.findIndex(x => x));
+  const idx = c => { let b = null; for (let i = b0; i < n && b == null; i++) b = R0[i][c];
+    return R0.map(r => r[c] == null || !b ? null : r[c] / b * 100); };
+  const P = [
+    {name:"標普 500", color:"var(--muted)", w:1.25, data:idx(2), raw:2},
+    {name:"台灣加權", color:"var(--c-tw)", w:2, dash:"8 3", data:idx(3), raw:3},
+    {name:"費城半導體", color:"var(--c-sox)", w:2.25, data:idx(1), raw:1}];
+  const has = (o, k) => new Set((o && o[k]) || []), cr = M.credit || {};
+  const crS = has(cr,"spx"), crT = has(cr,"twii"), hotS = has(M.hot,"days"), panS = has(M.panic,"days");
+  const LANE = [
+    {name:"過熱", color:"var(--serious)", on:D.map(d => hotS.has(d))},
+    {name:"恐慌", color:"var(--crit)", on:D.map(d => panS.has(d))},
+    {name:"信用背離", color:"var(--warn)", on:D.map(d => crS.has(d) || crT.has(d))}];
+
+  const W = host._w = Math.max(300, Math.round(host.clientWidth || host._w || 720))   /* 分頁沒打開時寬度是 0，沿用上次的 */
+    , L = 58, R = 46, hA = 180, hL = 18, hB = 190;
+  const yA = 20, yL = yA + hA + 12, yB = yL + hL*3 + 26, H = yB + hB + 24;
+  const step = (W-L-R)/Math.max(1, n-1), X = i => L + step*i;
+  const scale = (S, top, h) => { const v = S.flatMap(s => s.data).filter(x => x != null);
+    const t = niceTicks(Math.min(...v), Math.max(...v)), lo = Math.min(t[0], ...v), hi = Math.max(t[t.length-1], ...v);
+    return {t, Y: x => top + h*(1-(x-lo)/((hi-lo)||1))}; };
+  const A = scale(T, yA, hA), B = scale(P, yB, hB);
+  let g = "";
+  const grid = (S, unit) => S.t.forEach(t => { g += `<line x1="${L}" x2="${W-R}" y1="${S.Y(t)}" y2="${S.Y(t)}" stroke="var(--grid)"/>
+    <text x="${L-7}" y="${S.Y(t)+4}" text-anchor="end" font-size="12" fill="var(--muted)">${fmt1(t)}</text>`; });
+  grid(A); grid(B);
+  /* 恐慌日很少，用貫穿兩格的細線標出來；過熱與信用背離會連續好幾週，只畫在帶子上 */
+  D.forEach((d,i) => { if (panS.has(d)) g += `<line x1="${X(i)}" x2="${X(i)}" y1="${yA}" y2="${yB+hB}" stroke="var(--crit)" stroke-width="1.25" opacity=".7"/>`; });
+  LANE.forEach((l,k) => { const y = yL + hL*k;
+    g += `<rect x="${L}" y="${y+4}" width="${W-L-R}" height="${hL-8}" fill="var(--grid)" opacity=".55"/>
+      <text x="${L-7}" y="${y+hL/2+4}" text-anchor="end" font-size="12" fill="var(--ink-2)">${l.name}</text>`;
+    l.on.forEach((f,i) => { if (f) g += `<rect x="${Math.max(L, X(i)-Math.max(step,3)/2)}" y="${y+4}" width="${Math.max(step,3)+.4}" height="${hL-8}" fill="${l.color}"/>`; }); });
+  /* 斷點：分數的算法變了，前後不能直接比 */
+  BREAKS.forEach(([d,lb]) => { const i = at.findIndex(x => x && x.date >= d), x = X(i) - step/2, end = x > W-R-90, small = W < 520;   /* 手機寬度只留日期，全文在圖下說明 */
+    g += `<line x1="${x}" x2="${x}" y1="${yA}" y2="${yA+hA}" stroke="var(--ink-2)" stroke-dasharray="4 3"/>
+      <text x="${x}" y="${yA-6}" text-anchor="${small?"middle":end?"end":"start"}" font-size="12" fill="var(--ink-2)">${md(d)}${small?"":" "+lb}</text>`; });
+  const draw = (S, sc) => { const ends = [];
+    S.forEach(s => { let seg = [], out = [], last = -1, gap = 0;
+      s.data.forEach((v,i) => { if (v == null){ gap++; return; }          /* 休市（≤7 列）接起來，真正的空窗斷開 */
+        if (gap > 7 && seg.length){ out.push(seg); seg = []; } gap = 0; last = i; seg.push(`${X(i).toFixed(1)},${sc.Y(v).toFixed(1)}`); });
+      if (seg.length) out.push(seg);
+      out.forEach(q => g += `<polyline points="${q.join(" ")}" fill="none" stroke="${s.color}" stroke-width="${s.w}" ${s.dash?`stroke-dasharray="${s.dash}"`:""} stroke-linejoin="round" stroke-linecap="round"/>`);
+      if (last >= 0 && !s.quiet) ends.push({y:sc.Y(s.data[last]), v:s.data[last], c:s.color}); });
+    ends.sort((a,b) => a.y-b.y).forEach((e,i) => { if (i) e.y = Math.max(e.y, ends[i-1].y+14);
+      g += `<circle cx="${W-R+7}" cy="${e.y}" r="3.5" fill="${e.c}"/><text x="${W-R+13}" y="${e.y+4}" font-size="12" font-weight="600" fill="var(--ink-2)" style="font-variant-numeric:tabular-nums">${Math.round(e.v)}</text>`; }); };
+  draw(T, A); draw(P, B);
+  g += `<text x="${L}" y="${yB-8}" font-size="12" fill="var(--ink-2)">股價指數（${md(D[b0])}＝100）</text>`;
+  const every = Math.ceil(n / Math.max(3, Math.floor((W-L-R)/64)));
+  let yr = "";      /* 第一個與跨年後的第一個刻度帶年份 */
+  D.forEach((d,i) => { if (!(i%every===0 && i < n-every*.6 || i===n-1)) return; const y = d.slice(0,4), lb = (y === yr ? "" : y+"/") + md(d); yr = y; g += `<text x="${X(i)}" y="${H-6}" text-anchor="middle" font-size="12" fill="var(--muted)">${lb}</text>`; });
+  g += `<line class="xh" x1="0" x2="0" y1="${yA}" y2="${yB+hB}" stroke="var(--axis)" opacity="0"/>`;
+  const key = s => `<span><svg width="22" height="8" style="display:inline-block;width:22px;height:8px;vertical-align:1px;margin-right:5px" aria-hidden="true"><line x1="0" x2="22" y1="4" y2="4" stroke="${s.color}" stroke-width="${s.w}" ${s.dash?`stroke-dasharray="${s.dash}"`:""}/></svg>${esc(s.name)}</span>`;
+  const lastOf = s => { const v = s.data.filter(x => x != null); return v.length ? fmt1(v[v.length-1]) : "—"; };
+  host.innerHTML = `<div class="legend">${[...T].reverse().concat([...P].reverse()).map(key).join("")}</div>
+    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc("上格溫度：" + T.filter(s=>!s.quiet).map(s=>s.name+" "+lastOf(s)).join("、") + "。下格股價指數：" + P.map(s=>s.name+" "+lastOf(s)).join("、"))}">${g}</svg>`;
+  const svg = host.querySelector(":scope > svg"), tip = makeTip(host), xh = svg.querySelector(".xh");
+  const show = ev => { const r = svg.getBoundingClientRect(), i = Math.max(0, Math.min(n-1, Math.round(((ev.clientX-r.left)*(W/r.width)-L)/step)));
+    xh.setAttribute("x1", X(i)); xh.setAttribute("x2", X(i)); xh.setAttribute("opacity", ".9");
+    const lit = LANE.filter(l => l.on[i]).map(l => l.name);
+    tip.innerHTML = `<b>${esc(D[i])} 收盤</b>` + [...T].reverse().filter(s => s.data[i] != null).map(s => `<br>${esc(s.name)}：${fmt1(s.data[i])}`).join("")
+      + [...P].reverse().map(s => `<br>${esc(s.name)}：${s.data[i] == null ? "無收盤" : `${fmt1(R0[i][s.raw])}（${fmt1(s.data[i])}）`}`).join("")
+      + (R0[i][4] != null ? `<br>VIX：${fmt1(R0[i][4])}` : "") + (lit.length ? `<br><b>亮起：${lit.join("、")}</b>` : "");
+    tip.style.opacity = 1; const hr = host.getBoundingClientRect(), px = ev.clientX-hr.left;
+    tip.style.left = Math.max(0, px > hr.width/2 ? px-tip.offsetWidth-14 : px+14) + "px"; tip.style.top = Math.max(0, ev.clientY-hr.top-60) + "px"; };
+  svg.addEventListener("pointermove", show); svg.addEventListener("pointerdown", show);
+  svg.addEventListener("pointerleave", () => { tip.style.opacity = 0; xh.setAttribute("opacity","0"); });
+
+  /* 說明與成績單：數字全部來自 mkt（stats 是 backtest/temp_signals.json 的回測），頁面不寫死 */
+  const st = M.stats || {}, ic = (st.ic || {}).sox, hot = M.hot || {}, pan = M.panic || {}, sg = v => (v > 0 ? "+" : "") + fmt1(v);
+  const onoff = f => f ? "<b>亮起</b>" : "未亮";
+  $("histNote").innerHTML = `<b>溫度是同步指標，不是預測。</b>`
+    + (ic ? `用股價可重建的四項 L1 回推到 2004 年：溫度與費半過去三個月漲跌的相關是 ${ic.past63.toFixed(2)}，與未來三個月只有 ${ic.next63.toFixed(2)}。` : "")
+    + `${BREAKS.length ? `虛線是算法斷點（${BREAKS.map(([d,lb]) => d+" "+lb).join("、")}），前後分數不能直接比。` : ""}市場標記不計分，也不是買賣訊號。`
+    + ((M.fail || []).length ? `<span class="stale">⚠ 抓取失敗或停更，標記可能過期：${esc(M.fail.join("、"))}</span>` : "");
+  const ROW = [
+    ["hot", "過熱", "過熱，留意波動", `重建的市場面溫度在近一年最高 5%。現在${onoff(hot.on)}（第 ${Math.round(hot.pct)} 百分位）`, ["sox","twii"]],
+    ["panic", "恐慌", "過度恐慌，留意反彈；可能太早亮", `VIX 在 2004 年以來最高 5%。現在${onoff(pan.on)}（VIX ${pan.now}，門檻 ${pan.thr}）`, ["sox","twii"]],
+    ["credit", "信用背離", "只供觀察", `指數距一年高點 3% 內，且高收益債利差三個月明顯擴大。現在標普${onoff(cr.spx_on)}、加權${onoff(cr.twii_on)}${cr.asof ? `（利差到 ${esc(cr.asof)}）` : "（待利差資料）"}`, ["spx","twii"]]];
+  const NM = {sox:"費半", twii:"加權", spx:"標普"};
+  const cell = (o, a, b, u) => `<td class="num">${a==="avg"?sg(o[a]):o[a]}${u}<span class="mut">（${b==="base"?sg(o[b]):o[b]}${u}）</span></td>`;
+  $("histSignals").innerHTML = !(st.hot && M.hot && M.panic) ? "" : `<div class="hs" style="overflow-x:auto;margin-top:10px"><table>
+    <tr><th>標記</th><th>條件與現況</th><th>對照</th><th>次數</th><th>20 日後平均<br>（平常）</th><th>20 日後上漲機率<br>（平常）</th><th>60 日後平均<br>（平常）</th><th>60 日後上漲機率<br>（平常）</th><th>和平常比</th></tr>`
+    + ROW.map(([k,nm,say,cond,mk],q) => mk.map((m,j) => { const o = (st[k]||{})[m]; if (!o) return "";
+        const sig = [["20 日",o.d20.p],["60 日",o.d60.p]].filter(x => x[1] < .05).map(x => x[0]);
+        return `<tr>${j ? "" : `<td rowspan="${mk.length}" style="min-width:120px"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${LANE[q].color}"></span> <b>${nm}</b><br><span class="mut">${say}</span></td><td rowspan="${mk.length}" style="min-width:190px">${cond}</td>`}
+          <td>${NM[m]}</td><td class="num">${o.n}</td>${cell(o.d20,"avg","base","%")}${cell(o.d20,"win","base_win","%")}${cell(o.d60,"avg","base","%")}${cell(o.d60,"win","base_win","%")}
+          <td style="white-space:nowrap">${sig.length ? `<b>${sig.join("、")}有差異</b>` : "差異不明顯"}</td></tr>`; }).join("")).join("")
+    + `</table></div><div class="mut" style="margin-top:6px">次數＝標記亮起的獨立事件，60 個交易日內不重複計；回測到 ${esc((st.meta||{}).through||"—")}。`
+    + `「有差異」＝隨機抽樣雙尾 p<0.05。信用背離的回測用高收益債 ETF 估算利差（真實利差只有三年資料），日期會和圖上的標記差幾天。`
+    + `規則是試過多種寫法後挑的，成績要打折看，上線後的表現另外累積。恐慌時可能再跌多深，看<a href="https://gundamnboy.github.io/fear-panel/" target="_blank" rel="noopener">恐懼面板</a>。</div>`;
 }
 drawCharts();
+if (window.ResizeObserver && $("chartHist")){ let tm;
+  new ResizeObserver(() => { const h = $("chartHist"), w = h.clientWidth; if (w && Math.abs(w-(h._w||0)) > 2 && w >= 300){ clearTimeout(tm); tm = setTimeout(drawTempMkt, 80); } }).observe($("chartHist")); }
 
 /* ---------- indicator cards & table ---------- */
 const DIMS = Object.keys(DATA.dimMeta);

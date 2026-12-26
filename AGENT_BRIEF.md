@@ -146,7 +146,7 @@ support = 100 − L3             ← 基本面還有多少支撐（L3 越高＝�
 
 | id | 名稱 | 型態 | 來源 | 錨點 |
 |---|---|---|---|---|
-| `cape` | Shiller CAPE（標普500） | 自動 | multpl.com（失敗時 SPY 價格推估，見下） | `[[25,0],[32,33],[40,67],[44.19,100]]` |
+| `cape` | Shiller CAPE（標普500） | 自動 | 席勒官方檔（shillerdata.com）× 標普收盤，見下 | `[[25,0],[32,33],[40,67],[44.19,100]]` |
 | `mag7` | Mag7 佔標普500市值比重 | 自動 | SlickCharts | `[[20,0],[25,33],[32,67],[38,100]]` |
 | `nvdape` | NVIDIA 本益比 | 自動 | Yahoo/Stooq ÷ `params.nvda_eps` | `[[20,0],[35,33],[55,67],[90,100]]` |
 | `gsy_runup` | **24 個月漲幅（SOXX 價格序列，非固定指數——見下）** | 自動 | 價格序列 | `[[25,0],[50,25],[100,60],[150,85],[250,100]]` |
@@ -156,7 +156,11 @@ support = 100 − L3             ← 基本面還有多少支撐（L3 越高＝�
 | `senti` | 情緒與投機溫度（合成） | 自動 | AAII＋CBOE P/C＋VIX＋CNN F&G **等權平均（可得幾項平均幾項）** | 見 4.4 |
 | `narrative` | 泡沫敘事熱度 | **質化** | 媒體監測 | 1–5 級 →10/30/50/70/90 |
 
-**`cape` 的價格推估備援（v2.3.3）。** multpl 抓不到時，引擎以最後一筆 multpl 實測值（存在 `cape.base`）為基準，依 SPY 收盤價等比例滾動：`推估 = 基準值 × SPY 最新收盤 ÷ SPY 基準日收盤`。依據是 CAPE＝價格 ÷ 10 年平均實質盈餘，分母每月才動一點，短期內幾乎全由價格決定（SPY 含息與 S&P 500 價格指數的差距一個半月約 0.15%，接受）。**最多推 45 天**（引擎 `CAPE_ROLL_MAXDAYS`），超過就照常失敗、沿用最後一筆推估值與其 `asof`（再過 `IND_MAXAGE` 的 10 天 `fresh` 才轉 stale，所以從基準日算起約 55 天）——寧可過期，也不要無限期推下去。推估期間卡片 `sub` 寫「推估：…」、`asof` 跟著 SPY 收盤日走，`healthcheck.py` 每次 WARN 提醒；`attempt("multpl CAPE")` 有推出值就算成功，所以 **multpl 是否真的壞掉要看 `sub` 與那條 WARN，不是看 `lastAutoRun.fail`**。這個取捨是刻意的：單一來源壞掉不該讓閘門擋住每週覆核（§9 失敗分級的同一個理由），但推估只是短期橋接，multpl 長期不回來時要換來源。理由見 `MAINTENANCE.md` §6.27。
+**`cape` 的來源與兩層備援（v2.6.1）。** 值＝標普 500 最新收盤 ÷ 分母。分母取自席勒官方 `ie_data.xls` 最新一個月的「股價 ÷ CAPE」，也就是 10 年平均實質盈餘換算成當月幣值；官方每月更新一次，引擎每天重抓。`asof` 是標普收盤日，`cape.shiller` 記月份、分母與取得日。
+- **第一層備援**：當天抓不到官方檔，沿用上次存下來的分母，`sub` 寫「沿用：…」。分母月份的一號起超過 100 天（`CAPE_DENOM_MAXDAYS`）就照常失敗。
+- **第二層備援**：從來沒抓成功過，才以最後一筆 multpl 實測值（`cape.base`）依 SPY 價格滾動，`sub` 寫「推估：…」，最多 45 天（`CAPE_ROLL_MAXDAYS`）。基準價取**嚴格早於**基準日的收盤：基準日是台北執行日，當時反映的是前一個美股收盤。官方檔成功一次後 `base` 就移除，這一層不再使用。
+- 走備援時 attempt 照樣算成功，由 `healthcheck.py` WARN 提醒。
+- **換來源是換尺**：同一天的官方重算比 multpl 平均低 2.2%（2026-07～11，109 筆，標準差 0.6 個百分點），CAPE 分數約低 3 分。`history` 不回填；`cape.since` 是換來源的第一天，軌跡圖據此畫斷點。理由見 `MAINTENANCE.md` §6.35。
 
 **`gsy_runup` 有兩層錯位，兩層都不能靠改程式解決。**
 
@@ -410,7 +414,7 @@ support = 100 − L3             ← 基本面還有多少支撐（L3 越高＝�
 
 - 排程 `cron: '30 22 * * 1-5'`（UTC）＝ **台北 06:30 週二～週六**（美股收盤後）。另有 `workflow_dispatch` 手動觸發，以及 `push` 到 `main`（`paths-ignore: ['data.json', 'backtest/**', 'feeds/**', 'adoption.json']`）——推程式碼會跑一次，只推 `data.json`、回測產出、Mac 端 feed 或 `adoption.json` 不會，避免自我觸發迴圈。**但每週覆核的發布會觸發它**：`auto_publish.py` 每次都把 `index-<日期>.html` 一起套成 `index.html` 推上去，而 `index.html` 不在 `paths-ignore` 裡，所以覆核上線後約 1 分鐘 Actions 就會跑一輪（見 §8.3「覆核與當日自動更新的先後」）。
 - `permissions: contents: write, pages: write`
-- 步驟：checkout → Python 3.12 → `pip install "requests==2.34.2" "yfinance==1.6.0"`（**釘版本**，免得上游改版在無人看管的排程裡炸掉）→ 跑更新 → `scripts/gate.py`（擋發布）→ `healthcheck.py --repo .`（report only，寫進 step summary）→ commit **`data.json` 與 `index.html`**（後者因 `refresh_fallback_snapshot()` 可能被重灌）→ **明確要求 Pages 重建**
+- 步驟：checkout → Python 3.12 → `pip install "requests==2.34.2" "yfinance==1.6.0" "xlrd==2.0.2"`（**釘版本**，免得上游改版在無人看管的排程裡炸掉）→ 跑更新 → `scripts/gate.py`（擋發布）→ `healthcheck.py --repo .`（report only，寫進 step summary）→ commit **`data.json` 與 `index.html`**（後者因 `refresh_fallback_snapshot()` 可能被重灌）→ **明確要求 Pages 重建**
 - **最後一步不可刪**：
 
   ```
@@ -582,7 +586,7 @@ L1 除 `narrative` 外全部、L2 除三項質化外全部、L3 除 `cloudrev`�
 | Stooq | **無**（`px_rows()` 內部第三層備援，沒有自己的 `attempt()`） | Actions runner 被擋 | 已降為價格三層備援的最後一層 |
 | 美國商務部資料中心營建支出 | **無**（不會有） | **這條序列不存在** | 已結案（2026-08-23 用金鑰實測）：VIP 的 38 個 `category_code` 裡沒有資料中心這一格，C30 非住宅列也沒有「Data center」——「2024 起從 Office 拆出獨立列示」是二手說法，API 上不成立。**不要再嘗試接入**，理由見 `MAINTENANCE.md` §6.22 |
 
-**`multpl CAPE` 不在這張表上，但它有引擎內建的降級**：失敗時以 SPY 價格推估最多 45 天（§4.1），推估期間 attempt 照樣算成功、由 `healthcheck.py` 的 WARN 提醒。超過 45 天它就回到一般的失敗分級。
+**`Shiller CAPE` 不在這張表上，但它有引擎內建的兩層降級**（§4.1）：先沿用上次的官方分母（月份起算 100 天內），從沒成功過才用價格推估（45 天）。降級期間 attempt 算成功，由 `healthcheck.py` 的 WARN 提醒；超過期限就回到一般的失敗分級。
 
 **FRED 也不在這張表上，走官方 API，另有 Mac 端 feed 備援**（v2.5.2／v2.5.3，2026-12-21）：FRED 的 `fredgraph.csv` 自 2026-12-19 起回 403（Akamai），**Actions、雲端容器、連 Mac 本機都被擋**，十條序列全斷。現在 `fred_direct()` 先走官方 API（`api.stlouisfed.org`，repo secret `FRED_API_KEY`，workflow 的 update 步驟傳入；**金鑰不會出現在 log**——`fred_api()` 自己發請求、例外只帶狀態碼，selftest 守著），沒金鑰或失敗才試 csv。再往下一層是 Mac 端 feed：`scripts/fetch_feeds.py`（launchd `com.kenny.bubble.twexport` 每天 05:40，入口仍是 `fetch_tw_export.py`）用引擎的 `fred_direct()` 抓、寫 `feeds/fred.json` 推上來——**但它只在 Mac 的環境變數有 `FRED_API_KEY` 時才跑（v2.5.4），目前 plist 沒帶，所以這一層預設是關的**，Mac 上沒金鑰的 csv 一樣 403；引擎的 `fred()` **先直連、失敗才讀檔**，觀測值與日期都是 FRED 原樣，所以 `asof` 照樣誠實、attempt 算成功。feed 逐條記抓取時間，**超過 96 小時（`FRED_FEED_MAXAGE_H`）就拒用**，那條照常失敗、沿用舊值、走一般的失敗分級。`healthcheck.py` 有三條相關 WARN（年紀那兩條只在 FRED 用到 feed 或有失敗時才看）：① 用到 feed 的序列（記在 `meta.lastAutoRun.feed`）——預期內，直連仍被擋；② feed 有序列超過 72 小時沒更新——Mac 端停了，先查 `~/Library/Logs/bubble-twexport.log`；③ FRED 有失敗而 `feeds/fred.json` 不存在——先查 repo secret `FRED_API_KEY` 是否過期或被刪（官方 API 是主路，Mac 端備援預設關閉）。VIX 例外：`f_vixv` 刻意用 `fred_direct()`、失敗走 yfinance，不吃 feed（feed 比 yfinance 舊一天）。理由見 `MAINTENANCE.md` §6.32。
 

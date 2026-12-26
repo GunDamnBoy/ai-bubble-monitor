@@ -36,7 +36,7 @@ def attempt(name, fn):
 
 每一個抓取動作都包在 `attempt()` 裡。**任何單一來源失敗只會被記進 `meta.lastAutoRun.fail`，該指標沿用上一次的值與 `asof`，其餘照常更新。** 這條規則凌駕一切：寧可讓一個指標停在上週，也不要讓它出現一個猜出來的數字。
 
-**唯一例外：`cape` 的價格推估（v2.3.3）。** multpl 失敗時，`f_cape()` 以 `cape.base`（最後一筆 multpl 實測值）依 SPY 收盤等比例滾動，最多 `CAPE_ROLL_MAXDAYS`＝45 天；推出值時 attempt 算成功、`asof` 跟著 SPY 收盤日走、`sub` 標「推估：…」，`healthcheck.py` 推估期間 WARN。它不是猜：每個輸入都有來源，算式公開在 `sub` 裡，而且只在分母幾乎不動的短窗口內成立。超過 45 天回到上面這條規則。理由見 `MAINTENANCE.md` §6.27，規格見 brief §4.1。**不要把這個做法推廣到其他指標**——每多一個例外，「失敗就沿用舊值」就少一分可信。
+**唯一例外：`cape` 的價格推估（v2.3.3，v2.6.1 降為第二層備援）。** 席勒官方檔從來沒抓成功過時，`f_cape()` 以 `cape.base`（最後一筆 multpl 實測值）依 SPY 收盤等比例滾動，最多 `CAPE_ROLL_MAXDAYS`＝45 天；`sub` 標「推估：…」、`healthcheck.py` WARN。官方檔成功後改用「標普收盤 ÷ 官方分母」，兩個輸入都是實際資料，不算推估。規則見 `AGENT_BRIEF.md` §4.1。
 
 抓不到又沒有舊值時，`score` 設 `null`，前端顯示「待數據」灰燈，該指標退出當層平均。
 
@@ -50,7 +50,7 @@ def attempt(name, fn):
 | 總經 | `fred(series, days=620)` `fred_direct(series, days=620)` → `fred_api(series, start)`（官方 API，要 `FRED_API_KEY`；例外訊息刻意不帶 URL，金鑰不進 log）→ `fred_csv(series, start)` `fred_feed_obs(j, series, days, now=None)` `fred_back(obs, back_days)` `fred_latest_and_back(series, back_days, days=620)` | `fredgraph.csv`。**`fred()` 先 `fred_direct()` 直連、失敗才讀 `feeds/fred.json`**（v2.5.2，FRED 擋 Actions 的 IP，`MAINTENANCE.md` §6.32）：feed 逐條記 `fetched_at`，超過 `FRED_FEED_MAXAGE_H`＝96 小時拒用；用到 feed 的序列記進模組層 `FRED_VIA_FEED` → `meta.lastAutoRun.feed`；引擎經 `fred()` 用到的序列列在 `FRED_SERIES`（selftest 掃原始碼比對；`VIXCLS` 不在內，`f_vixv` 直連失敗走 yfinance）。feed 格式：`{written_at, src, series:{序列:{fetched_at, obs:[["YYYY-MM-DD", 值], …]}}}`，由 `scripts/fetch_feeds.py` 寫。要同時取多個回看期時用 `fred()` 抓一次再 `fred_back()` 取值，不要重複抓（`fred_latest_and_back` 現在也只是這兩者的組合）。**`BAMLH0A0HYM2` 與 `BAMLH0A3HYC` 自 2026-04 起在 FRED 只保留 3 年觀測值**（2026-08-17 實測 metadata：`2023-08-15` 起）——620 天的預設回看期還在範圍內，但**任何想拉長回看期或做歷史校準的念頭都會在這裡撞牆**，要更長的歷史得回 ICE 原始來源（付費） |
 | 價格 | `px_rows(ysym, ssym=None, rng="4y")` → **三層備援** `yf_chart`(yfinance) → `yahoo_chart`(raw API) → `stooq` | Stooq 在 Actions runner 被擋，只當最後備援。命中哪一層記進模組層的 `PX_HIT`，供台股卡片的 `sub` 顯示當次來源 |
 | 統計 | `series_stats` `gsy_stats` | `gsy_stats` 需 ≥505 筆算 `ret24`、≥758 筆算 `accel`、≥505 筆算 `vol1y`（`volchg` 用） |
-| 估值/情緒 | `multpl_cape`（失敗時 `cape_rollforward` 以 SPY 價格推估，最多 `CAPE_ROLL_MAXDAYS`＝45 天，v2.3.3） `slickcharts_mag7` `aaii_sentiment` `cboe_putcall` `cnn_fear_greed` | `aaii_sentiment` 持續在 Actions 端被擋（§9 白名單）；`cboe_putcall` 2026-08-17、`cnn_fear_greed` 2026-08-22 已達 streak 門檻退出白名單，現在是正常來源、壞掉會照 §9 的失敗分級處理 |
+| 估值/情緒 | `shiller_latest` → `shiller_denoms`（解 `ie_data.xls`，要 `xlrd`；檔案網址帶版本碼，從 shillerdata.com 首頁認）、`cape_rollforward`（第二層備援，最多 `CAPE_ROLL_MAXDAYS`＝45 天） `slickcharts_mag7` `aaii_sentiment` `cboe_putcall` `cnn_fear_greed` | `aaii_sentiment` 持續在 Actions 端被擋（§9 白名單）；`cboe_putcall` 2026-08-17、`cnn_fear_greed` 2026-08-22 已達 streak 門檻退出白名單，現在是正常來源、壞掉會照 §9 的失敗分級處理 |
 | 信用 | `orcl_bond_yield` | Public.com 報價頁。`hyoas`／`ccc` 取不到 91 天基期時**直接 fail 沿用舊值**，不用 0bp 的假變化計分 |
 | 季報 | `edgar_rows` `to_quarters` `bucket` `refresh_edgar` `rpo_backlog` | 見 5.3。另有幾個藏在實作裡的門檻：`rpo_backlog` 若前期端點與目標日相差 >75 天就跳過該公司；`debt` 年增要求回看 ≥330 天；**`fcf` 的 YoY 在基期 TTM FCF ≤0 時沿用舊值**（負基期會把 −10B→+5B 這種改善算成 −150% 的滿熱分） |
 | 台灣 | `tw_monthly_rev` `tw_bwibbu` `_margin_on` `tw_margin_balance` `tw_margin_trend` `tw_credit_risk` `tw_credit_turnover` `backfill_margin_hist` `tw_day_trade_ratio` `tw_index_on` `tw_index_today` `backfill_idx_hist` `taifex_tsmc_weight` `tw_customs_export_yoy` `tw_export_from_feed` `us_imports_taiwan_yoy` | 見 5.4。`tw_margin_trend` 與 `tw_credit_risk` 都會往回找最近一個有資料的日期（前者 v2.3.2 起、最多回看 10 天以涵蓋農曆年長假，只對 `stat` 非 OK／空資料往回退，連線例外直接往上丟）；**`tw_margin_trend` 一次餵兩項**（`margin_mktcap` 與 `short_ratio` 同在 `attempt("TW 融資占市值")` 裡），它失敗時兩項一起沿用舊值 |
@@ -122,9 +122,9 @@ dimMeta    { L1:{name,w,note}, L2:{...}, L3:{...} }   w 加總必須 = 1.0
 zones      [ {max,label,color} × 5 ]
 indicators [ 23 × {id, dim, name, value, disp, score, zone, anchors, dir,
                    asof, fresh, src, url, note, qual, sub?, base?} ]
-             base 只有 cape 有（v2.3.3）：{date, value}＝最後一筆 multpl 實測值，
-             multpl 失敗時 cape_rollforward() 以它為基準依 SPY 價格推估（§4.1）。
-             第一次啟用時沒有這個欄位，引擎會把現值（sub 不是「推估」開頭）當基準
+             只有 cape 有的三個鍵：shiller {month, denom, fetched}＝官方分母（v2.6.1）；
+             since＝換成官方來源的第一天，軌跡圖的斷點；base {date, value}＝最後一筆 multpl 實測值，
+             官方檔成功一次後移除（§4.1）。
              fresh 由引擎依 asof 與 IND_MAXAGE 逐日重標（v2.1.4 起）：超過門檻
              寫 "stale"，前端據此畫「⚠ 資料延遲」。門檻依自然更新頻率分組——
              日頻自動 10 天（連假加上來源當天沒更新，5-6 天是常態，10 天才算卡住）、
@@ -200,6 +200,7 @@ mkt        { cols, rows[≤420], asof{sox,spx,twii,vix}, hot, panic, credit, sta
 
 | 版本 | 日期 | 改了什麼 | 為什麼／事故經過 |
 |---|---|---|---|
+| **v2.6.1** | 2026-12-26 | **`cape` 換來源**：multpl.com 整站連不上，改用席勒官方 `ie_data.xls` 的分母 × 標普每日收盤；`multpl_cape()` 移除，attempt 改名 `Shiller CAPE`；workflow 加 `xlrd==2.0.2`；修正 `cape_rollforward()` 起點多取一天的錯，留作第二層備援；軌跡圖加「CAPE 換來源」斷點、斷點文字會自動避讓 | `MAINTENANCE.md` §6.35 |
 | **v2.6.0** | 2026-12-26 | **軌跡圖加股價對照與三種市場標記**（不計分）：`data.json` 新增 `mkt`；新檔 `scripts/mkt_signals.py`（每日與回測共用）、`scripts/signals_backtest.py`、`backtest/temp_signals.json`；引擎加 `refresh_mkt()`，selftest 驗重建溫度與引擎同答案；`index.html` 的 `chartHist` 改由 `renderTempMkt()` 畫（上下兩格、標記帶、斷點、成績單）；`healthcheck.py` 加 `check_mkt()`（只 WARN）；brief 新增 §4.7。分數、權重、`history` 不動 | `MAINTENANCE.md` §6.34 |
 | **v2.5.5** | 2026-12-26 | **`index.html` 對比與字級**（不動資料與引擎）：語意色加文字版 `--good-t`／`--warn-t`／`--serious-t`／`--crit-t` 與 `--link`，寫成字用 `ZT`、畫色塊仍用 `ZC`；`--muted` 加深；`.step.done` 改用底色區分、不再整塊調淡；10.5–11.5px 的字一律 12px。色帶、燈點、長條的顏色不變 | 黃色分數寫在白底上對比只有 1.8:1（標準 4.5:1）；手機寬度六個分頁、深淺兩色逐字量過 |
 | **v2.5.4** | 2026-12-21 | Mac 端 `fetch_feeds.py` 沒有 `FRED_API_KEY` 時整步跳過 FRED（只印一行 SKIP，不再每天九行 403、退出碼不再因此是 1）；healthcheck「feed 不存在」WARN 改指向 secret；brief §9 註明 Mac 端備援預設關閉 | `MAINTENANCE.md` §6.32 |

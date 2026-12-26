@@ -256,11 +256,11 @@ def check_data(repo):
     else:
         ok("指標欄位、燈號、錨點單調性皆正常")
 
-    # cape 價格推估（v2.3.3）：multpl 失敗時引擎改以 SPY 價格滾動最後一筆實測值。
+    # cape 的兩層降級（v2.6.1）：沿用上次的官方分母、或以 SPY 價格滾動最後一筆實測值。
     # 推估本身不是錯，但它不該安靜地變成常態——掛著就 WARN，讓每週覆核與維護看得到。
     cape = next((i for i in inds if i.get("id") == "cape"), None)
-    if cape and str(cape.get("sub") or "").startswith("推估"):
-        warn(f"cape 目前是價格推估值（multpl 失敗中）：{cape.get('sub')}")
+    if cape and str(cape.get("sub") or "").startswith(("推估", "沿用")):
+        warn(f"cape 目前走備援（席勒官方檔抓不到）：{cape.get('sub')}")
 
     # tw_export 的 FRED 備援（v2.4.1）：口徑是美國自台灣進口，不是台灣總出口。
     # 同 cape 的理由：備援可以用，但不能安靜地變成常態。出現就代表 Mac 端的 feed 從資料月份月底起已超過 105 天。

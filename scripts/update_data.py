@@ -321,25 +321,48 @@ def gsy_stats(rows):
         st["volchg"] = st["vol1y"] - vol(closes[-505:-252])
     return st
 
-def multpl_cape():
-    html = http_get("https://www.multpl.com/shiller-pe").text
-    m = re.search(r'id="current"[^>]*>.*?([0-9]{1,3}\.[0-9]{1,2})', html, re.S) or \
-        re.search(r"Shiller PE Ratio[^0-9]{0,60}([0-9]{1,3}\.[0-9]{1,2})", html, re.S)
-    if not m: raise RuntimeError("multpl: pattern not found")
-    v = float(m.group(1))
-    if not (5 < v < 80): raise RuntimeError(f"multpl: implausible {v}")
-    return v
+CAPE_DENOM_MAXDAYS = 100   # 官方檔最新月份的一號起算，再舊就不能用（分母約每月漂移 0.5%，AGENT_BRIEF §4.1）
+CAPE_ROLL_MAXDAYS = 45     # 價格推估最多延續幾天（AGENT_BRIEF §4.1）
 
-CAPE_ROLL_MAXDAYS = 45   # 價格推估最多延續幾天（AGENT_BRIEF §4.1）
+def shiller_denoms(blob):
+    """席勒官方 ie_data.xls → {(年, 月): 分母}。分母＝當月股價 ÷ 當月 CAPE，
+    也就是 10 年平均實質盈餘換算成當月幣值。欄位用表頭認，不寫死欄號。"""
+    import xlrd                      # .xls 是舊格式，標準函式庫讀不了
+    sh = xlrd.open_workbook(file_contents=blob).sheet_by_name("Data")
+    hr = next((r for r in range(min(20, sh.nrows)) if str(sh.cell_value(r, 0)).strip() == "Date"), None)
+    if hr is None: raise RuntimeError("shiller: 找不到表頭")
+    head = [str(sh.cell_value(hr, c)).strip() for c in range(sh.ncols)]
+    cp, cc = head.index("P"), head.index("CAPE")
+    out = {}
+    for r in range(hr + 1, sh.nrows):
+        d, p, k = sh.cell_value(r, 0), sh.cell_value(r, cp), sh.cell_value(r, cc)
+        if not all(isinstance(x, float) for x in (d, p, k)) or k <= 0: continue
+        y = int(d); m = round((d - y) * 100)          # 2026.1 是 10 月、2026.01 是 1 月
+        if 1 <= m <= 12: out[(y, m)] = p / k
+    if len(out) < 1500: raise RuntimeError(f"shiller: 只解出 {len(out)} 個月")
+    return out
+
+def shiller_latest():
+    """官方檔最新一個月的 ("YYYY-MM", 分母)。檔案網址帶版本碼、會變，要從首頁認。"""
+    html = http_get("https://shillerdata.com/", ua=UA_BROWSER).text
+    m = re.search(r'(?:https?:)?//[^"\'\s]+/ie_data\.xls[^"\'\s]*', html)
+    if not m: raise RuntimeError("shiller: 首頁找不到 ie_data.xls")
+    url = m.group(0).replace("&amp;", "&")
+    den = shiller_denoms(http_get("https:" + url[url.index("//"):], ua=UA_BROWSER).content)
+    k = max(den)
+    if not (100 < den[k] < 500): raise RuntimeError(f"shiller: 分母不合理 {den[k]:.1f}")
+    return f"{k[0]}-{k[1]:02d}", den[k]
 
 def cape_rollforward(base_val, base_date, spy_rows):
     """以 SPY 價格把 CAPE 基準值滾動到最新收盤。回傳 (推估值, 距基準天數, 最新收盤日)。
 
-    基準日的價格取「≤ 基準日的最後一筆收盤」：引擎在台北 06:30 跑，multpl 當時反映的是
-    美股前一個交易日的收盤，正好就是那一筆。找不到基準價時回傳 (None, 天數, 最新日)。
+    base_date 是台北執行日。引擎在台北早上跑，那天的實測值反映**前一個**美股收盤，
+    所以基準價取「嚴格早於基準日」的最後一筆。v2.6.0 以前取「≤ 基準日」：隔天再跑時
+    基準日當天的收盤也進來了，等於漏掉一天漲跌（2026-11-23 那次少算 4.7%，§6.35）。
+    找不到基準價時回傳 (None, 天數, 最新日)。
     """
     last_d, last_c = spy_rows[-1]
-    prior = [c for d, c in spy_rows if d <= base_date]
+    prior = [c for d, c in spy_rows if d < base_date]
     days = (last_d - base_date).days
     if not prior or prior[-1] <= 0:
         return None, days, last_d
@@ -1270,34 +1293,42 @@ def main():
     if "nvda" in S: attempt("calc nvdape", f_nvda)
 
     def f_cape():
-        # multpl 失敗時的備援：以最後一筆 multpl 實測值為基準，依 SPY 價格滾動推估（v2.3.3）。
-        # CAPE＝價格 ÷ 10 年平均實質盈餘，分母每月才動一點，短期內幾乎全由價格決定。
-        # 最多推 CAPE_ROLL_MAXDAYS 天，超過就照常失敗——寧可過期也不要無限期推下去。
-        # 這是 INTERNALS §5.1「失敗就沿用舊值」的唯一例外，理由見 MAINTENANCE §6.27。
-        c = IND["cape"]
+        # CAPE＝標普 500 收盤 ÷ 席勒官方檔的分母（v2.6.1，AGENT_BRIEF §4.1、MAINTENANCE §6.35）。
+        # 分母每月更新一次；當天抓不到官方檔就沿用上次存下來的，最多 CAPE_DENOM_MAXDAYS 天。
+        # 從來沒抓成功過才退回價格推估（以最後一筆 multpl 實測值滾動，最多 CAPE_ROLL_MAXDAYS 天）。
+        c, err = IND["cape"], None
         try:
-            v = multpl_cape()
+            mon, den = shiller_latest()
+            c["shiller"] = {"month": mon, "denom": round(den, 3), "fetched": str(TODAY)}
         except Exception as ex:
-            base = c.get("base")
-            if not base and c.get("value") is not None and not str(c.get("sub") or "").startswith("推估"):
-                base = {"date": c.get("asof"), "value": c["value"]}   # 首次啟用：現值就是 multpl 實測
-            if not base or "spy" not in S:
-                raise
-            bd = dt.date.fromisoformat(str(base["date"])[:10])
-            est, days, sd = cape_rollforward(base["value"], bd, S["spy"])
-            if est is None or days > CAPE_ROLL_MAXDAYS:
-                raise RuntimeError(f"{ex}；推估不可用（基準 {bd}，{days} 天）")
-            c["base"] = {"date": str(bd), "value": base["value"]}
-            upd("cape", round(est, 2), f"{est:.1f}×", pw(est, c["anchors"]), str(sd),
-                sub=f"推估：multpl 失敗，以 {bd} 的 {base['value']:.1f}× 依 SPY 價格滾動（{days} 天，上限 {CAPE_ROLL_MAXDAYS}）")
-            log(f"[cape] multpl 失敗（{ex}），改用價格推估 {est:.2f}（基準 {bd}，{days} 天）")
+            err = str(ex)[:120]; log(f"[cape] 席勒官方檔抓取失敗（{err}）")
+        sh = c.get("shiller")
+        if sh:
+            age = (TODAY - dt.date.fromisoformat(sh["month"] + "-01")).days
+            if age > CAPE_DENOM_MAXDAYS: raise RuntimeError(f"席勒分母停在 {sh['month']}（{age} 天，上限 {CAPE_DENOM_MAXDAYS}）")
+            from mkt_signals import drop_unfinished
+            sd, px = drop_unfinished(px_rows("^GSPC", "^spx", "1y"), "^GSPC")[-1]
+            v = px / sh["denom"]
+            if not (5 < v < 80): raise RuntimeError(f"cape: implausible {v}")
+            if not c.get("since"): c["since"] = str(TODAY)      # 換來源的第一天：軌跡圖的斷點
+            c.pop("base", None)
+            c["src"], c["url"] = "Robert Shiller 官方資料（shillerdata.com）", "https://shillerdata.com/"
+            upd("cape", round(v, 2), f"{v:.1f}×", pw(v, c["anchors"]), str(sd),
+                sub=(f"盈餘資料到 {sh['month']}，股價每日更新" if err is None else
+                     f"沿用：官方檔這次抓不到，用 {sh['fetched']} 取得的 {sh['month']} 盈餘資料"))
             return
-        c["base"] = {"date": str(TODAY), "value": v}
-        upd("cape", v, f"{v:.1f}×", pw(v, c["anchors"]))
-        c["sub"] = None   # 推估結束：清掉「推估：…」，卡片回到原樣
+        base = c.get("base")
+        if not base or "spy" not in S: raise RuntimeError(err)
+        bd = dt.date.fromisoformat(str(base["date"])[:10])
+        est, days, sd = cape_rollforward(base["value"], bd, S["spy"])
+        if est is None or days > CAPE_ROLL_MAXDAYS:
+            raise RuntimeError(f"{err}；推估不可用（基準 {bd}，{days} 天）")
+        upd("cape", round(est, 2), f"{est:.1f}×", pw(est, c["anchors"]), str(sd),
+            sub=f"推估：官方檔抓不到，以 {bd} 的 {base['value']:.1f}× 依 SPY 價格滾動（{days} 天，上限 {CAPE_ROLL_MAXDAYS}）")
+        log(f"[cape] 改用價格推估 {est:.2f}（基準 {bd}，{days} 天）")
     def f_mag7():
         v = slickcharts_mag7(); upd("mag7", round(v, 2), f"{v:.1f}%", pw(v, IND["mag7"]["anchors"]))
-    attempt("multpl CAPE", f_cape); attempt("slickcharts Mag7", f_mag7)
+    attempt("Shiller CAPE", f_cape); attempt("slickcharts Mag7", f_mag7)
 
     senti = {}
     def f_aaii():
@@ -1994,6 +2025,9 @@ def selftest():
     est, days, sd = cape_rollforward(36.44, dt.date(2026, 11, 23), spy)
     assert abs(est - 40.084) < 0.01 and days == 4 and sd == dt.date(2026, 11, 27)
     assert cape_rollforward(36.44, dt.date(2026, 11, 1), spy)[0] is None
+    # 基準日當天的收盤不可以當起點（v2.6.1 修的錯）
+    spy2 = [(dt.date(2026, 11, 20), 500.0), (dt.date(2026, 11, 23), 520.0), (dt.date(2026, 11, 27), 550.0)]
+    assert abs(cape_rollforward(36.44, dt.date(2026, 11, 23), spy2)[0] - 40.084) < 0.01
     # FRED feed（v2.5.2）：過期要擋、窗外要裁、缺序列要丟；引擎每一處 fred() 的序列都要在 FRED_SERIES 裡。
     _now = dt.datetime(2026, 12, 21, 0, 0, tzinfo=dt.timezone.utc)
     _e = {"fetched_at": "2026-12-20T05:40:00+08:00",

@@ -10,7 +10,7 @@
 - 另有**象限**（熱度 =(L1+L2)/2、支撐 =100−L3）與**八項點火觸發器**——觸發器刻意
   不進綜合溫度，只做獨立的布林警示。
 - **量化指標**：GitHub Actions 於每個交易日結束後（台北時間清晨）自動抓取
-  FRED、Yahoo／Stooq、SEC EDGAR、Census BTOS、multpl、SlickCharts、TWSE／TAIFEX 等來源重算並提交
+  FRED、Yahoo／Stooq、SEC EDGAR、Census BTOS、席勒官方資料、SlickCharts、TWSE／TAIFEX 等來源重算並提交
   `data.json`（完整來源表見 `INTERNALS.md` §5.2）。
 - **質化指標**（VC 集中度、循環融資、敘事熱度等 6 項，約佔總權重 27.5%）：每週由
   Claude 覆核更新。

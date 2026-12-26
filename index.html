@@ -997,7 +997,7 @@ function renderTempMkt(){
   hist.forEach(x => { let k = -1; for (let i = n-1; i >= 0; i--) if (D[i] < x.date || (D[i] === x.date && R0[i].slice(1).every(v => v == null))){ k = i; break; } if (k >= 0) at[k] = x; });
   /* 斷點是已經發生的事實（INTERNALS §10 的 v2 與 v2.4.0），日期寫死；不能從 history 第一筆推——
      離線快照只留 60 筆、線上只留 400 筆，舊筆擠掉後「改版日」會跟著往後移。前面沒有資料時不畫。 */
-  const BREAKS = [["2026-08-04","改版"],["2026-12-02","加入採用指標"]].filter(([d]) => at.some(x => x && x.date < d) && at.some(x => x && x.date >= d));
+  const BREAKS = [["2026-08-04","改版"],["2026-12-02","加入採用指標"],[((DATA.indicators||[]).find(i => i.id === "cape")||{}).since,"CAPE 換來源"]].filter(([d]) => d && at.some(x => x && x.date < d) && at.some(x => x && x.date >= d));
   const pick = f => at.map(x => x ? f(x) : null), isV2 = x => x.dims && x.dims.L1 != null || x.date >= "2026-08-04";
   const T = [
     {name:"綜合溫度（改版前算法）", color:"var(--s1)", w:1.5, dash:"1 4", data:pick(x => isV2(x) ? null : x.composite), quiet:1},
@@ -1020,7 +1020,7 @@ function renderTempMkt(){
 
   const W = host._w = Math.max(300, Math.round(host.clientWidth || host._w || 720))   /* 分頁沒打開時寬度是 0，沿用上次的 */
     , L = 58, R = 46, hA = 180, hL = 18, hB = 190;
-  const yA = 20, yL = yA + hA + 12, yB = yL + hL*3 + 26, H = yB + hB + 24;
+  const yA = 34, yL = yA + hA + 12, yB = yL + hL*3 + 26, H = yB + hB + 24;
   const step = (W-L-R)/Math.max(1, n-1), X = i => L + step*i;
   const scale = (S, top, h) => { const v = S.flatMap(s => s.data).filter(x => x != null);
     const t = niceTicks(Math.min(...v), Math.max(...v)), lo = Math.min(t[0], ...v), hi = Math.max(t[t.length-1], ...v);
@@ -1037,9 +1037,12 @@ function renderTempMkt(){
       <text x="${L-7}" y="${y+hL/2+4}" text-anchor="end" font-size="12" fill="var(--ink-2)">${l.name}</text>`;
     l.on.forEach((f,i) => { if (f) g += `<rect x="${Math.max(L, X(i)-Math.max(step,3)/2)}" y="${y+4}" width="${Math.max(step,3)+.4}" height="${hL-8}" fill="${l.color}"/>`; }); });
   /* 斷點：分數的算法變了，前後不能直接比 */
+  let ext = -1;      /* 上一個斷點文字的右緣；會撞到就往上抬一行 */
   BREAKS.forEach(([d,lb]) => { const i = at.findIndex(x => x && x.date >= d), x = X(i) - step/2, end = x > W-R-90, small = W < 520;   /* 手機寬度只留日期，全文在圖下說明 */
-    g += `<line x1="${x}" x2="${x}" y1="${yA}" y2="${yA+hA}" stroke="var(--ink-2)" stroke-dasharray="4 3"/>
-      <text x="${x}" y="${yA-6}" text-anchor="${small?"middle":end?"end":"start"}" font-size="12" fill="var(--ink-2)">${md(d)}${small?"":" "+lb}</text>`; });
+    const tw = [...(md(d) + (small ? "" : " "+lb))].reduce((w,ch) => w + (ch > "\u2e80" ? 12 : 7), 0), x0 = small ? x-tw/2 : end ? x-tw : x;
+    const up = x0 < ext + 4 ? 14 : 0; ext = Math.max(ext, x0 + tw);
+    g += `<line x1="${x}" x2="${x}" y1="${yA-up}" y2="${yA+hA}" stroke="var(--ink-2)" stroke-dasharray="4 3"/>
+      <text x="${x}" y="${yA-6-up}" text-anchor="${small?"middle":end?"end":"start"}" font-size="12" fill="var(--ink-2)">${md(d)}${small?"":" "+lb}</text>`; });
   const draw = (S, sc) => { const ends = [];
     S.forEach(s => { let seg = [], out = [], last = -1, gap = 0;
       s.data.forEach((v,i) => { if (v == null){ gap++; return; }          /* 休市（≤7 列）接起來，真正的空窗斷開 */

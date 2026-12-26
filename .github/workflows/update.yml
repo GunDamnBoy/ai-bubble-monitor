@@ -23,7 +23,7 @@ jobs:
       # yfinance 是爬蟲函式庫，破得比一般套件頻繁：auto_adjust 預設翻過、
       # download() 的欄位形狀改過，而且 0.2.x → 1.x 這個主版號是在沒有 pin 的情況下
       # 自己跨過去的。釘住版本，要升就是一次刻意的 commit。
-      - run: pip install "requests==2.34.2" "yfinance==1.6.0"
+      - run: pip install "requests==2.34.2" "yfinance==1.6.0" "xlrd==2.0.2"
       - name: update data (failures keep old values)
         # FRED 的 fredgraph.csv 自 2026-12-19 起對 Actions 回 403，改走官方 API（MAINTENANCE §6.32）。
         # 沒設這個 secret 時引擎退回 csv → Mac 端 feed，照常降級，不會讓整輪失敗。

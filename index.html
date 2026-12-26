@@ -11,24 +11,29 @@
    VOICE: 晨間交班單，結論先行，一句一件事
    IDEA: 藥盒標籤——粉色色帶放刊頭、綜合溫度與分頁，白底放各分頁內容
    COLOUR: 站色只當結構色。溫度帶與燈號的綠黃橘紅（--good／--warn／--serious／--crit）是資料語意，維持原樣、不拿站色取代
-   TYPE: Noto Sans TC 內文＋Schibsted Grotesk 數字 */
+   TYPE: Noto Sans TC 內文＋Schibsted Grotesk 數字
+   文字用色（v2.5.5）：--good／--warn／--serious／--crit 只畫色塊、燈點與長條；要把同一個語意寫成字，
+   一律用對應的 -t 版（同色相、對底色 ≥4.5:1）。字級最小 12px。 */
 *{min-width:0}
 :root{color-scheme:light;--site:#ff8fab;
-  --surface-1:#fcfcfb; --page:#f9f9f7; --ink-1:#0b0b0b; --ink-2:#52514e; --muted:#898781;
+  --surface-1:#fcfcfb; --page:#f9f9f7; --ink-1:#0b0b0b; --ink-2:#52514e; --muted:#6b6964;
   --grid:#e1e0d9; --axis:#c3c2b7; --border:rgba(11,11,11,.10);
   --s1:#2a78d6; --s2:#008300; --seq-150:#b7d3f6; --seq-300:#6da7ec;
   --good:#0ca30c; --warn:#fab219; --serious:#ec835a; --crit:#d03b3b; --up-good:#006300;
+  --good-t:#087a08; --warn-t:#8a6100; --serious-t:#b4481c; --crit-t:#b92c2c; --link:#2468bd;
 }
 :root[data-theme="dark"]{color-scheme:dark;
-  --surface-1:#1a1a19; --page:#0d0d0d; --ink-1:#ffffff; --ink-2:#c3c2b7; --muted:#898781;
+  --surface-1:#1a1a19; --page:#0d0d0d; --ink-1:#ffffff; --ink-2:#c3c2b7; --muted:#a3a199;
   --grid:#2c2c2a; --axis:#383835; --border:rgba(255,255,255,.10);
   --s1:#3987e5; --s2:#008300; --seq-150:#184f95; --seq-300:#1c5cab; --up-good:#0ca30c;
+  --good-t:#2fb52f; --warn-t:#fab219; --serious-t:#ec835a; --crit-t:#ef6b6b; --link:#6aa9f0;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){color-scheme:dark;
-    --surface-1:#1a1a19; --page:#0d0d0d; --ink-1:#ffffff; --ink-2:#c3c2b7; --muted:#898781;
+    --surface-1:#1a1a19; --page:#0d0d0d; --ink-1:#ffffff; --ink-2:#c3c2b7; --muted:#a3a199;
     --grid:#2c2c2a; --axis:#383835; --border:rgba(255,255,255,.10);
-    --s1:#3987e5; --s2:#008300; --seq-150:#184f95; --seq-300:#1c5cab; --up-good:#0ca30c;}
+    --s1:#3987e5; --s2:#008300; --seq-150:#184f95; --seq-300:#1c5cab; --up-good:#0ca30c;
+    --good-t:#2fb52f; --warn-t:#fab219; --serious-t:#ec835a; --crit-t:#ef6b6b; --link:#6aa9f0;}
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;
@@ -40,10 +45,11 @@ body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,san
 .band .sub,.band .mut{color:#0b0b0b}
 .band .btn{background:transparent;border:1.5px solid #0b0b0b;color:#0b0b0b;border-radius:0;font-weight:700;min-height:38px}
 .band .btn:hover{background:#0b0b0b;color:var(--site)}
-.band .card{background:#fff;color:#0b0b0b;border:1.5px solid #0b0b0b;--surface-1:#fff;--ink-1:#0b0b0b;--ink-2:#3d3c39;--muted:#6f6d68;--grid:#e1e0d9;--page:#fff}
+.band .card{background:#fff;color:#0b0b0b;border:1.5px solid #0b0b0b;--surface-1:#fff;--ink-1:#0b0b0b;--ink-2:#3d3c39;--muted:#6b6964;--grid:#e1e0d9;--page:#fff;
+  --up-good:#006300;--good-t:#087a08;--warn-t:#8a6100;--serious-t:#b4481c;--crit-t:#b92c2c;--link:#2468bd}
 .heroNum,.tile .v,.icard .val,.dimScore,td.num{font-family:"Schibsted Grotesk","Noto Sans TC",sans-serif;font-variant-numeric:tabular-nums}
 button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:2px}
-a{color:var(--s1);text-decoration:none} a:hover{text-decoration:underline}
+a{color:var(--link);text-decoration:none} a:hover{text-decoration:underline}
 h1{font-size:21px;font-weight:900}
 h2{font-size:17px;font-weight:900;margin:0 0 12px}
 h3{font-size:15px;font-weight:800}
@@ -77,7 +83,7 @@ section.pane{display:none} section.pane.on{display:block}
 .meterWrap{flex:1;min-width:280px}
 .zoneBar{position:relative;height:14px;border-radius:7px;overflow:hidden;display:flex;margin:8px 0 4px}
 .zoneBar div{height:100%}
-.zoneTicks{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted)}
+.zoneTicks{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
 .marker{position:absolute;top:-4px;width:3px;height:22px;background:var(--ink-1);border-radius:2px;box-shadow:0 0 0 2px var(--surface-1)}
 /* dimension rows */
 .dimRow{display:grid;grid-template-columns:150px 1fr 44px;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--grid)}
@@ -92,22 +98,22 @@ section.pane{display:none} section.pane.on{display:block}
 .stepper{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 4px}
 .step{border:1.5px solid var(--axis);padding:10px 12px;position:relative;background:var(--surface-1)}
 .step.active{border-color:var(--warn);border-width:2px}
-.step.done{opacity:.75}
-.step .n{font-size:11px;color:var(--muted);font-weight:600}
+.step.done{background:var(--page)}   /* 已過的階段用底色區分，不再整塊調淡（字會跟著變淡） */
+.step .n{font-size:12px;color:var(--muted);font-weight:600}
 .step .nm{font-size:13px;font-weight:700;margin:2px 0}
-.step .ds{font-size:11.5px;color:var(--ink-2);line-height:1.5}
+.step .ds{font-size:12px;color:var(--ink-2);line-height:1.5}
 .chk{display:grid;gap:6px;margin-top:12px}
 .chkRow{display:grid;grid-template-columns:20px 1fr;gap:8px;font-size:12.5px;align-items:baseline}
-.chkRow .evi{color:var(--ink-2);font-size:11.5px}
+.chkRow .evi{color:var(--ink-2);font-size:12px}
 /* cards grid */
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
 .tile{border:1.5px solid var(--axis);padding:12px 14px;background:var(--surface-1)}
-.tile .lb{font-size:11.5px;color:var(--ink-2)}
+.tile .lb{font-size:12px;color:var(--ink-2)}
 .tile .v{font-size:22px;font-weight:800;margin:2px 0}
-.tile .d{font-size:11.5px;color:var(--muted)}
-.delta-up{color:var(--crit)} .delta-dn{color:var(--up-good)}
+.tile .d{font-size:12px;color:var(--muted)}
+.delta-up{color:var(--crit-t)} .delta-dn{color:var(--up-good)}
 @media(max-width:820px){.grid2,.grid3{grid-template-columns:1fr}.stepper{grid-template-columns:1fr 1fr}.dimRow{grid-template-columns:110px 1fr 40px}}
 /* indicator cards */
 .icard{border:1.5px solid var(--axis);padding:14px 16px;background:var(--surface-1);display:flex;flex-direction:column;gap:6px}
@@ -118,8 +124,8 @@ section.pane{display:none} section.pane.on{display:block}
 .strip div{height:100%}
 .strip .mk{position:absolute;top:-3px;width:2.5px;height:14px;background:var(--ink-1);border-radius:2px;box-shadow:0 0 0 1.5px var(--surface-1)}
 .icard .note{font-size:12px;color:var(--ink-2)}
-.icard .meta{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);gap:8px;flex-wrap:wrap}
-.stale{color:var(--serious);font-weight:600}
+.icard .meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);gap:8px;flex-wrap:wrap}
+.stale{color:var(--serious-t);font-weight:600}
 .dimSection{margin-bottom:18px}
 .dimSection .cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
 @media(max-width:820px){.dimSection .cards{grid-template-columns:1fr}}
@@ -131,7 +137,7 @@ section.pane{display:none} section.pane.on{display:block}
 .legend .sw.hollow{background:transparent!important;border:1.5px solid var(--muted)}
 .secH{font-size:15px;font-weight:800;margin:22px 0 10px;padding-bottom:6px;border-bottom:1.5px solid var(--axis)}
 .tooltip{position:absolute;pointer-events:none;background:var(--ink-1);color:var(--page);border-radius:8px;
-  padding:7px 10px;font-size:11.5px;line-height:1.5;opacity:0;transition:opacity .12s;z-index:9;white-space:nowrap;
+  padding:7px 10px;font-size:12px;line-height:1.5;opacity:0;transition:opacity .12s;z-index:9;white-space:nowrap;
   font-variant-numeric:tabular-nums}
 /* tables */
 table{width:100%;border-collapse:collapse;font-size:12.5px}
@@ -140,17 +146,15 @@ td{padding:6px 8px;border-bottom:1px solid var(--grid);vertical-align:top}
 td.num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
 details{margin-top:10px} summary{cursor:pointer;font-size:13px;color:var(--ink-2);font-weight:600}
 /* eval tab */
-.verdict{display:inline-block;border-radius:99px;padding:1px 10px;font-size:11.5px;font-weight:700;margin-right:6px}
+.verdict{display:inline-block;border-radius:99px;padding:1px 10px;font-size:12px;font-weight:700;margin-right:6px}
 .v-ok{background:color-mix(in srgb,var(--good) 15%,transparent);color:var(--up-good)}
-.v-part{background:color-mix(in srgb,var(--warn) 20%,transparent);color:#8a6100}
-:root[data-theme="dark"] .v-part{color:var(--warn)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .v-part{color:var(--warn)}}
-.v-fix{background:color-mix(in srgb,var(--crit) 14%,transparent);color:var(--crit)}
+.v-part{background:color-mix(in srgb,var(--warn) 20%,transparent);color:var(--warn-t)}
+.v-fix{background:color-mix(in srgb,var(--crit) 14%,transparent);color:var(--crit-t)}
 .evalItem{border-left:3px solid var(--grid);padding:2px 0 2px 14px;margin:14px 0}
 .evalItem p{margin:5px 0;font-size:13px}
 .evalItem .q{color:var(--ink-2);font-size:12.5px}
 ul.tight{padding-left:18px;font-size:13px} ul.tight li{margin:4px 0}
-.foot{margin-top:24px;color:var(--muted);font-size:11.5px;line-height:1.7}
+.foot{margin-top:24px;color:var(--muted);font-size:12px;line-height:1.7}
 .flag{font-size:13px;padding:10px 14px;background:color-mix(in srgb,var(--warn) 10%,transparent);border:1px solid color-mix(in srgb,var(--warn) 35%,transparent);margin-top:10px}
 </style>
 </head>
@@ -496,6 +500,8 @@ function boot(DATA){
 "use strict";
 const $ = id => document.getElementById(id);
 const ZC = {green:"var(--good)", yellow:"var(--warn)", orange:"var(--serious)", red:"var(--crit)", pending:"var(--muted)"};
+/* 同一組語意色的「文字版」：寫成字用 ZT，畫色塊才用 ZC（黃 #fab219 寫在白底上只有 1.8:1） */
+const ZT = {green:"var(--good-t)", yellow:"var(--warn-t)", orange:"var(--serious-t)", red:"var(--crit-t)", pending:"var(--muted)"};
 const ZL = {green:"綠・低溫", yellow:"黃・警戒", orange:"橘・偏熱", red:"紅・過熱", pending:"待數據"};
 /* ZL 的值前兩字是顏色前綴（「綠・」），要純文字時用這個，不要各處自己 slice(2)——
    pending 沒有顏色前綴，slice(2) 會把「待數據」切成「據」。 */
@@ -583,7 +589,7 @@ const dOf = days => {
   return null;
 };
 const dBadge = (lb, v) => v == null ? "" :
-  `<span class="mut" style="font-size:12px">　${lb} <b style="color:${v>0?"var(--crit)":v<0?"var(--good)":"var(--muted)"}">${v>0?"▲":v<0?"▼":"＝"}${Math.abs(v)}</b></span>`;
+  `<span class="mut" style="font-size:12px">　${lb} <b style="color:${v>0?"var(--crit-t)":v<0?"var(--good-t)":"var(--muted)"}">${v>0?"▲":v<0?"▼":"＝"}${Math.abs(v)}</b></span>`;
 /* 第一顆徽章比「上一筆」並以實際間隔天數標示——週一比到上週五時標「3日」而不是謊稱「1日」 */
 const prevH = histC.length > 1 ? histC[histC.length - 2] : null;
 const dPrev = (comp != null && prevH && prevH.composite != null)
@@ -599,7 +605,7 @@ $("zoneLabels").textContent = DATA.zones.map(z => z.label).join("｜");
 $("dimRows").innerHTML = Object.entries(DATA.dimMeta).map(([k,m]) => {
   const s = DATA.dims[k];
   return `<div class="dimRow"><div class="dimName">${esc(m.name)} <span class="mut">${Math.round(m.w*100)}%</span></div>
-    ${meterHTML(s)}<div class="dimScore" style="color:${ZC[zoneOf(s)]}">${s??"—"}</div></div>`;
+    ${meterHTML(s)}<div class="dimScore" style="color:${ZT[zoneOf(s)]}">${s??"—"}</div></div>`;
 }).join("");
 
 /* ---------- quadrant & triggers (v2) ---------- */
@@ -644,7 +650,7 @@ $("dimRows").innerHTML = Object.entries(DATA.dimMeta).map(([k,m]) => {
     return `
     <div style="display:grid;grid-template-columns:18px 1fr auto;gap:4px 8px;padding:5px 0;border-bottom:1px solid var(--grid);font-size:12.5px;align-items:baseline">
       <span style="color:${t.state?"var(--crit)":"var(--muted)"};font-weight:700">${t.state?"●":"○"}</span>
-      <span><b>${esc(t.name)}</b><div class="mut" style="font-size:11px">${esc(t.note||"")}</div></span>
+      <span><b>${esc(t.name)}</b><div class="mut" style="font-size:12px">${esc(t.note||"")}</div></span>
       <span class="mut" style="font-variant-numeric:tabular-nums">${esc(t.value??"—")}</span>${p}</div>`;}).join("");
 })();
 
@@ -1061,14 +1067,14 @@ $("twCards").innerHTML = (DATA.tw.items || []).map(i => `
   const el = $("twSubs");
   if (el) el.innerHTML = Object.entries(subs).map(([k,v])=>`
     <div class="dimRow"><div class="dimName">${esc(k)}</div>${meterHTML(v)}
-      <div class="dimScore" style="color:${ZC[zoneOf(v)]}">${v??"—"}</div></div>`).join("") ||
+      <div class="dimScore" style="color:${ZT[zoneOf(v)]}">${v??"—"}</div></div>`).join("") ||
     '<div class="mut">首次自動更新後顯示</div>';
   const tb = $("twRevTable"), rt = DATA.tw.revTable;
   if (tb && rt && rt.length){
     if ($("twRevMonth")) $("twRevMonth").textContent = `　資料月份 ${DATA.tw.revMonth||""}`;
     tb.innerHTML = `<tr><th>代號</th><th>名稱</th><th>角色</th><th style="text-align:right">月營收年增</th><th style="text-align:right">月增</th><th style="text-align:right">當月營收(十億)</th></tr>` +
       rt.map(r=>{
-        const c = r.yoy>=40?"var(--up-good)":(r.yoy>=0?"var(--ink-1)":"var(--crit)");
+        const c = r.yoy>=40?"var(--up-good)":(r.yoy>=0?"var(--ink-1)":"var(--crit-t)");
         return `<tr><td>${esc(r.code)}</td><td>${esc(r.name)}</td><td class="mut">${esc(r.role)}</td>
           <td class="num" style="color:${c};font-weight:600">${r.yoy>0?"+":""}${r.yoy}%</td>
           <td class="num">${r.mom>0?"+":""}${r.mom}%</td><td class="num">${r.rev}</td></tr>`;}).join("");
@@ -1079,7 +1085,7 @@ $("twCards").innerHTML = (DATA.tw.items || []).map(i => `
 $("wTable").innerHTML = `<tr><th>維度</th><th>權重</th><th>指標數</th><th>目前維度分</th><th>定位</th></tr>` +
   DIMS.map(dk => { const m = DATA.dimMeta[dk], n = DATA.indicators.filter(i=>i.dim===dk).length;
     return `<tr><td>${esc(m.name)}</td><td class="num">${Math.round(m.w*100)}%</td><td class="num">${n}</td>
-      <td class="num" style="color:${ZC[zoneOf(DATA.dims[dk])]};font-weight:700">${DATA.dims[dk] ?? "—"}</td><td>${esc(m.note)}</td></tr>`; }).join("");
+      <td class="num" style="color:${ZT[zoneOf(DATA.dims[dk])]};font-weight:700">${DATA.dims[dk] ?? "—"}</td><td>${esc(m.note)}</td></tr>`; }).join("");
 /* 季頻＝來自 SEC EDGAR 財報的指標；其餘自動項為每交易日。
    質化指標的頻率不是一律「週」——對照 AGENT_BRIEF §4.5 的 QUAL_MAXAGE 分級：
    narrative／circular／weakcredit 每週覆核、tokens 月度第三方彙整、vc／cloudrev 季度。 */

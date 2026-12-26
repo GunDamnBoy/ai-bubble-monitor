@@ -15,7 +15,7 @@
     "calc GSY",
     "calc soxmom",
     "calc nvdape",
-    "multpl CAPE",
+    "Shiller CAPE",
     "slickcharts Mag7",
     "CBOE putcall",
     "FRED VIX",
@@ -53,54 +53,54 @@
    "streak": {
     "AAII": 0,
     "TW 台積電權重": 0,
-    "px SOXX": 22,
-    "px SPY": 159,
-    "px NVDA": 159,
-    "px 2330": 159,
-    "calc GSY": 22,
-    "calc soxmom": 22,
-    "calc nvdape": 159,
-    "multpl CAPE": 37,
-    "slickcharts Mag7": 159,
-    "CBOE putcall": 159,
-    "FRED VIX": 159,
-    "CNN FearGreed": 151,
-    "calc senti": 159,
-    "FRED HY": 9,
-    "FRED CCC": 9,
-    "ORCL bond": 115,
-    "FRED IG": 9,
-    "FRED FEDFUNDS 磚塊": 9,
-    "FRED USINFO 磚塊": 9,
-    "EDGAR RPO": 159,
-    "Census BTOS": 32,
-    "EDGAR quarterly": 159,
-    "TW 月營收": 105,
-    "TW 官方PE": 105,
-    "calc TW 2330": 159,
-    "TW 電子指數": 159,
-    "TW 融資餘額": 159,
-    "TW 當沖比重": 105,
-    "TW 融資占市值": 57,
-    "TW 融資維持率": 97,
-    "TW 信用交易占比": 97,
-    "TW 海關出口": 30,
-    "FRED CPI": 9,
-    "FRED FEDFUNDS": 9,
-    "FRED DGS10": 9,
-    "FRED Sahm": 9,
-    "Google News": 74
+    "px SOXX": 23,
+    "px SPY": 160,
+    "px NVDA": 160,
+    "px 2330": 160,
+    "calc GSY": 23,
+    "calc soxmom": 23,
+    "calc nvdape": 160,
+    "Shiller CAPE": 1,
+    "slickcharts Mag7": 160,
+    "CBOE putcall": 160,
+    "FRED VIX": 160,
+    "CNN FearGreed": 152,
+    "calc senti": 160,
+    "FRED HY": 10,
+    "FRED CCC": 10,
+    "ORCL bond": 116,
+    "FRED IG": 10,
+    "FRED FEDFUNDS 磚塊": 10,
+    "FRED USINFO 磚塊": 10,
+    "EDGAR RPO": 160,
+    "Census BTOS": 33,
+    "EDGAR quarterly": 160,
+    "TW 月營收": 106,
+    "TW 官方PE": 106,
+    "calc TW 2330": 160,
+    "TW 電子指數": 160,
+    "TW 融資餘額": 160,
+    "TW 當沖比重": 106,
+    "TW 融資占市值": 58,
+    "TW 融資維持率": 98,
+    "TW 信用交易占比": 98,
+    "TW 海關出口": 31,
+    "FRED CPI": 10,
+    "FRED FEDFUNDS": 10,
+    "FRED DGS10": 10,
+    "FRED Sahm": 10,
+    "Google News": 75
    },
    "failrun": {
-    "AAII": 53,
-    "TW 台積電權重": 53
+    "AAII": 54,
+    "TW 台積電權重": 54
    },
    "feed": []
   }
  },
- "composite": 64.3,
+ "composite": 64.5,
  "dims": {
-  "L1": 56.5,
+  "L1": 57.0,
   "L2": 83.5,
   "L3": 51.1
  },
@@ -153,9 +153,9 @@
    "id": "cape",
    "dim": "L1",
    "name": "Shiller CAPE（標普500）",
-   "value": 37.35,
-   "disp": "37.3×",
-   "score": 55.7,
+   "value": 38.46,
+   "disp": "38.5×",
+   "score": 60.5,
    "zone": "yellow",
    "anchors": [
     [
@@ -178,15 +178,17 @@
    "dir": "越高越熱",
    "asof": "2026-12-24",
    "fresh": "ok",
-   "src": "multpl.com",
-   "url": "https://www.multpl.com/shiller-pe",
+   "src": "Robert Shiller 官方資料（shillerdata.com）",
+   "url": "https://shillerdata.com/",
    "note": "歷史均值 17.4×、2000 年峰值 44.2×。估值層的慢變數錨。",
    "qual": false,
-   "base": {
-    "date": "2026-11-23",
-    "value": 36.44
+   "sub": "盈餘資料到 2026-12，股價每日更新",
+   "shiller": {
+    "month": "2026-12",
+    "denom": 193.209,
+    "fetched": "2026-12-26"
    },
-   "sub": "推估：multpl 失敗，以 2026-11-23 的 36.4× 依 SPY 價格滾動（31 天，上限 45）"
+   "since": "2026-12-26"
   },
   {
    "id": "mag7",
@@ -4884,16 +4886,16 @@
   },
   {
    "date": "2026-12-26",
-   "composite": 64.3,
+   "composite": 64.5,
    "dims": {
-    "L1": 56.5,
+    "L1": 57.0,
     "L2": 83.5,
     "L3": 51.1
    },
    "tw": 26.3,
    "quad": [
     48.9,
-    70.0
+    70.2
    ],
    "trig": 4
   }
@@ -4978,7 +4980,7 @@
   }
  ],
  "quadrant": {
-  "heat": 70.0,
+  "heat": 70.2,
   "support": 48.9,
   "regime": "過熱但有撐（melt-up 風險）"
  },

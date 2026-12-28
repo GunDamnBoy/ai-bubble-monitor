@@ -1,8 +1,8 @@
 {
  "meta": {
   "version": 2,
-  "built": "2026-12-26",
-  "builtTime": "2026-12-26（GitHub Actions 自動更新）",
+  "built": "2026-12-28",
+  "builtTime": "2026-12-28（每週質化覆核）",
   "nextUpdate": "每交易日自動更新（GitHub Actions）｜質化指標每週覆核｜v2 三層架構",
   "artifactId": "ai-bubble-monitor",
   "lastAutoRun": {
@@ -92,10 +92,10 @@
    "feed": []
   }
  },
- "composite": 64.5,
+ "composite": 64.8,
  "dims": {
   "L1": 57.0,
-  "L2": 83.5,
+  "L2": 84.2,
   "L3": 51.1
  },
  "dimMeta": {
@@ -426,11 +426,11 @@
    "zone": "red",
    "anchors": null,
    "dir": "質化評分（1-5級→10/30/50/70/90）",
-   "asof": "2026-12-18",
+   "asof": "2026-12-26",
    "fresh": "ok",
    "src": "綜合媒體監測",
-   "url": "https://www.fool.com/investing/2026/12/16/ai-stocks-have-plunged-did-the-ai-bubble-already-pop-here-s-what-it-means-for-investors/",
-   "note": "維持紅燈 90（score 90 → 90，第 5 級不變）：上週寫下的回 4.5 級條件是「連續兩週止跌且主流語彙回到重新定價」，本週只成立一半。價格面明顯反彈——Oracle 12-14 財報優於預期後 AI 交易轉強，Nasdaq-100 單週約 +6%（Nasdaq Chartstopper 2026-12-18），費半 12-18 單日 +8.65%（Neo Reports 2026-12-18），VIX 回落到 17.39（Closing Look 2026-12-18）；TS Lombard 發出〈AI Sentiment Has Become Too Bearish〉並把美股調回加碼（Motley Fool 2026-12-18）。但主流標題仍是破裂敘事：〈AI Stocks Have Plunged. Did the AI Bubble Already Pop?〉（Motley Fool 2026-12-16）、〈What to Invest in if the AI Bubble Bursts〉（US News 2026-12-18）、AI 相關成分股中位數跌 19%（Bloomberg via Advisor Perspectives 2026-12-17）。「太悲觀」的反向呼聲本身就是恐慌共識成形的訊號，不下修。若下週續漲且主流語彙轉成「超跌／重新定價」，回第 4.5 級。",
+   "url": "https://www.advisorperspectives.com/commentaries/2026/12/22/trump-accounts-teach-investors-surviving-ai-selloff",
+   "note": "維持紅燈 90（score 90 → 90，第 5 級不變）：回第 4.5 級要「連續兩週續漲」加「主流語彙轉成超跌／重新定價」，本週兩個條件都沒有完整成立。價格面：S&P 500 連兩週收高，是 9 月初以來首次（Oninvest 引 Bloomberg 2026-12-24），但費半當週跌 4.4%（Reuters 2026-12-24），AI 晶片股沒跟上。語彙面：主流仍在談泡沫已破——Carson 首席總體策略師 Varghese 寫「AI 泡沫已經破了」（Advisor Perspectives 2026-12-22）、Barrington 稱 AI 榮景可能結束（2026-12-21）、Burry 稱 2027 年會看得更清楚（globaloilshock 2026-12-21）。反面證據也在增加：Schwab 9 月調查只有 10% 散戶把 AI 泡沫列為首要擔憂（Motley Fool 2026-12-26），SoFi 策略師只說是「迷你泡沫」、下結論太早（HerMoney 2026-12-23）。若下週主流標題不再以「已破」為主，回第 4.5 級。",
    "qual": true
   },
   {
@@ -588,51 +588,51 @@
    "id": "circular",
    "dim": "L2",
    "name": "循環融資強度（供應商融資）",
-   "value": 108.5,
-   "disp": "NVIDIA 給 Amazon 最長 364 天付款期、Meta 90 天（FT 12-15）・Amazon 10-Q 揭露 $800 億供應商融資額度・NVIDIA 應收帳款增倍至 $810 億、DSO 51→64 天",
+   "value": 118,
+   "disp": "NVIDIA 2026 年至少投資 $700 億、參與 148 輪（CNBC 12-23）・擔保上限 $1,180 億・應收帳款 $810 億、DSO 64 天・S&P 12-22 降評至 AA-",
    "score": 85,
    "zone": "red",
    "anchors": null,
    "dir": "質化評分（0-100）",
-   "asof": "2026-12-16",
+   "asof": "2026-12-23",
    "fresh": "ok",
    "src": "SEC S-1 / Bloomberg / Reuters / CNBC",
-   "url": "https://finance.yahoo.com/technology/ai/articles/nvidia-extends-ai-chip-payment-105237085.html",
-   "note": "本週由橙轉紅（score 83 → 85）：供應商融資從 neocloud 擴散到最大的超大規模客戶。FT 12-15 報導 NVIDIA 今年稍早的合約讓 Amazon 最長 364 天才付款購買最先進 GPU、Meta 取得 90 天（Yahoo Finance 引 FT 2026-12-15）；NVIDIA 應收帳款年初至 10 月增倍到約 $810 億、DSO 由 51 天升到 64 天；Amazon Q3 10-Q 揭露的 $800 億供應商融資額度與 NVIDIA 8 月宣布的 200 萬顆 GPU 採購規模相當（BigGo Finance 引 Culper Research 2026-12-17，屬放空機構指控）；Semafor 指 NVIDIA 可能就是 Oracle 揭露的 $157 億有擔保供應商融資的出借方（Particle 2026-12-15）。加上 NVIDIA 對 neocloud 最高約 $1,180 億的擔保與承諾（TIKR 引 CNBC 2026-12-19），供應商資產負債表已是 AI 需求的關鍵資金來源之一。只進紅區下緣、不到 90：rubric 84+ 是「供應商融資成為需求主要來源」，目前證據是最大單筆採購靠賣方授信，還不是多數需求；NVIDIA 方面未證實 Culper 的放空指控。若 NVIDIA 下一份 10-Q 的應收或授信再擴大、或證實直接放款給客戶付款，上調。",
+   "url": "https://thenextweb.com/news/nvidia-investments-70bn-148-deals-credit-rating-central-bank-of-ai",
+   "note": "維持紅燈 85（score 85 → 85）：規模證據更完整，但來源結構沒變。CNBC 12-23 統計 NVIDIA 2026 年至少投資 $700 億、參與 148 輪（去年 97 輪），另有最高 $1,180 億擔保，其中 $1,050 億是 OpenAI 將承租的俄亥俄園區（The Next Web 2026-12-23）。同時出現第一道外部約束：S&P 12-22 把 NVIDIA 由 AA 降到 AA-、展望負向，主因是出口管制調查與治理，但也點名對夥伴與客戶的信用支持過多可能再觸發降評（The Next Web 2026-12-23）；分析師預期 2027 年投資會更挑。NYT 12-23 引單一消息來源稱 SpaceX 2027 年將買約 $2,500 億晶片、占 NVIDIA 預估營收約三分之一，並享有高於其他客戶總和的回扣，兩家公司都未證實（Dealroom 2026-12-23），不據此加分。不上調：沒有新的授信擴大或直接放款證據。下一份 10-Q 的應收或擔保再擴大就上調；若 NVIDIA 縮減投資與擔保，下調。",
    "qual": true
   },
   {
    "id": "weakcredit",
    "dim": "L2",
    "name": "弱資質信用單點（金絲雀）",
-   "value": 1180,
-   "disp": "CoreWeave 5 年 CDS 12-15 達 1,294bp 後 12-17 回落至 1,180bp・Oracle 360bp・Nscale Monarch 停工、融資預計 2027 Q1・尚無 neocloud GPU 貸款違約",
+   "value": 1154.4,
+   "disp": "CoreWeave 5 年 CDS 12-24 為 1,154bp（一週 −40bp）・Oracle 12-22 約 380bp・Nscale Monarch 仍停工、融資預計 2027 Q1・尚無 neocloud GPU 貸款違約",
    "score": 85,
    "zone": "red",
    "anchors": null,
    "dir": "質化評分（0-100）",
-   "asof": "2026-12-17",
+   "asof": "2026-12-24",
    "fresh": "ok",
    "src": "Bloomberg / CNBC / 24/7 Wall St.",
-   "url": "https://flipit.money/flips/coreweave-cds-drops-105-bps-as-ai-debt-worries-fade-oracle-nvidia-spreads-fall",
-   "note": "維持紅燈 85（score 85 → 85）：金絲雀與週初相比先惡化後回落，沒有新的斷鏈事件。CoreWeave 5 年 CDS 12-15 一度到 1,294bp、單週走闊 123bp，同期 Oracle 收窄到 376bp（moneycontrol via News Minimalist 2026-12-16、Kotak Neo 引 Bloomberg 2026-12-16）；12-17 AI 反彈後 CoreWeave 回落 105bp 至 1,180bp、Oracle 360bp（flipit 2026-12-17）。CoreWeave 12-14 關帳 $43 億延遲提領定期貸款並取得投資級評等。Oracle FQ2（12-14）自由現金流 −$244 億、單季資本開支 $308 億，但已完成約 $200 億股債融資並稱 FY2027–2030 資金到位（Benzinga 2026-12-14）。Nscale 無新進展，仍稱 Monarch 融資 2027 Q1 到位（TIRIAS 2026-12-18）；截至 12 月尚無 neocloud 公開違約 GPU 擔保貸款的紀錄（AM Compute 2026-12）。不上調：仍無違約或既有債務再融資失敗。若 Nscale 2 月前未融到資或出現付款違約，上調至 90 以上。",
+   "url": "https://shattered.io/coreweave-cds-1300-basis-points-big-tech-debt-insurance-dips-oracle-dec-16/",
+   "note": "維持紅燈 85（score 85 → 85）：壓力小幅緩解，水位仍屬危難級。CoreWeave 5 年 CDS 由 12-15 的 1,294bp 降到 12-24 的 1,154bp，一週收窄約 40bp（shattered.io 引 Gloom Data 2026-12-24）；Oracle 則回升到約 380bp（456X Research 2026-12-22）。NVIDIA 遭 S&P 降評後自身 CDS 只在約 126bp，低於 11-25 的高點 147bp（Investing.com 引 12-22 數據），市場沒有把降評當成信用事件。發債成本仍高：TeraWulf $52.5 億債券定價 10.9%、IREN 到 2027 年 6 月有 $60 億資金缺口（456X Research 2026-12-22）。Nscale 的 Monarch 融資沒有新進展，公司目標仍是 2027 Q1（Oninvest 2026-12-14）。American Compute 的彙整到 2026-12 仍無 neocloud 公開違約 GPU 擔保貸款。不下調：指標公司 CDS 仍在千點以上。若 Nscale 2 月前未融到資或出現付款違約，上調至 90 以上；若 CoreWeave CDS 回到 1,000bp 以下並維持兩週，下調。",
    "qual": true
   },
   {
    "id": "vc",
    "dim": "L2",
    "name": "VC／IPO 熱度與集中度",
-   "value": 60,
-   "disp": "Anthropic 11-19 掛牌：$83 定價、募 $813 億（史上最大 IPO）、首日 +17%，次日 −8.5% 收 $88.91・Q3 AI 佔全球 VC 64%",
-   "score": 60,
+   "value": 75,
+   "disp": "11 月 AI 佔全球 VC 75%（$370 億／$500 億）、10 月 66%、Q3 64%・11 家 AI 公司拿走 11 月過半資金・Anthropic 11-19 掛牌募 $813 億",
+   "score": 65,
    "zone": "yellow",
    "anchors": null,
    "dir": "質化評分（0-100）＋巨型IPO旗標",
-   "asof": "2026-11-20",
+   "asof": "2026-11-30",
    "fresh": "ok",
    "src": "Crunchbase News / Bloomberg / FT",
-   "url": "https://www.forbes.com/sites/fionariley/2026/11/19/anthropic-ipo-live-stock-closes-day-at-97-up-more-than-17/",
-   "note": "維持黃燈 60（score 60 → 60）：IPO 管道本週走到最高點，但窗口在掛牌當週就開始關上，兩相抵銷不調分。Anthropic 11-18 以 $83 定價（高於原區間 $70–78）、發行 9.8 億股、募資約 $813 億，為史上最大 IPO，定價估值約 $1.5 兆；11-19 於 Nasdaq 掛牌（ANT），開盤 $111.50（+34%）、收 $97.17（+17.1%）（Forbes 2026-11-19）；11-20 跌 8.5% 收 $88.91，只比發行價高約 7%（Yahoo Finance 2026-11-20）。OpenAI 首批僅募 $110 億、IPO 延至 2027（Bloomberg 2026-11-06）。季度基準不變：Crunchbase 2026 Q3 全球創投 $1,590 億、AI 佔 64%。IPO 已完成，params.megaipo_done 本週改為 true（SpaceX 2026-06-12 掛牌依 §3.5 不計入）；巨型 IPO 屬於上市而非 VC 輪次，不改變本項的 rubric 級距。",
+   "url": "https://news.crunchbase.com/ai/venture-funding-startups-2026-charts-data/",
+   "note": "維持黃燈但上調（score 60 → 65）：AI 佔比重新越過 65% 這條線。Crunchbase 統計全球創投 11 月 $500 億、AI 拿走 $370 億（75%），10 月為 66%，Q3 為 64%（Vantage 引 Crunchbase 2026-12-03 數據）；11 月有 11 家 AI 公司合計拿走過半資金，且全部是今年已募過的公司（Crunchbase News 2026-12-23）。停在黃燈上緣、不進橙燈：rubric 67 以上要「佔比逾 65%」加「$500 億級輪次」，第四季只成立前半——11 月被點名的最大輪是 Isomorphic Labs 的 $50 億，今年的巨型輪（OpenAI $1,220 億、Anthropic $650 億）都在上半年。OpenAI 的 $200 億新一輪仍只收到約 $110 億（Fortune 2026-12-16），據報討論 2 月底公開送件、春季掛牌（The Information 2026-12-16）。Q4 全季數據 1 月初公布後再定。Anthropic 已於 11-19 掛牌，params.megaipo_done 維持 true。",
    "qual": true
   },
   {
@@ -835,16 +835,16 @@
    "dim": "L3",
    "name": "Token 經濟（用量×單價）",
    "value": 0.14,
-   "disp": "OpenRouter 均價年初 $0.88 → 11-23 $0.14（−84%）・11 月 token 月增 33%、支出月增僅個位數・部分後繼模型漲價",
+   "disp": "OpenRouter 12-14～12-20 週用量 308 兆 token（週增 23%）、中國模型 62.5%・DeepSeek V4.1 Flash 實際費率 12-23 輸入 −44%、輸出 −72%・均價 11-23 為 $0.14",
    "score": 40,
    "zone": "yellow",
    "anchors": null,
    "dir": "質化評分（0-100）",
-   "asof": "2026-11-30",
+   "asof": "2026-12-20",
    "fresh": "ok",
-   "src": "Silicon Data SDLLMTK（官方產品頁）",
-   "url": "https://www.silicondata.com/products/silicon-index/llm-token-expenditure-index",
-   "note": "維持黃燈 40（score 35 → 40）：用量增速與單價跌幅開始相抵。OpenRouter《State of AI 2026》（2026-12-08 發布、資料至 11-30）：付費 token 混合均價由 1 月初 $0.88 降到 11-23 $0.14（−84%），但 11 月下旬 token 月增仍有 33%、支出月增只剩低個位數，週用量為 1 月的 44 倍、支出停在 7.6 倍——上週看到的「用量增速遠大於單價跌幅」在第四季轉為支出持平、營收靠增量堆，落在 rubric 33–67 帶。同份報告也記錄部分後繼模型上市即漲價（Kimi K3.1 Pro 較 K2 高 175%、Gemini 3.8 Flash 高 38%），代表供應商在往高價段移動，尚未見主要供應商公開承認推理虧損。若一手供應商的推理毛利資料轉負，再上調。",
+   "src": "OpenRouter 週榜／State of AI 2026",
+   "url": "https://en.sedaily.com/world/2026/12/23/china-ai-usage-tops-us-for-34th-straight-week-deepseek",
+   "note": "維持黃燈 40（score 40 → 40）：量增與價跌仍在相抵。OpenRouter 12-14 至 12-20 當週用量約 308 兆 token、週增 23.2%（AIbase 2026-12-21）；前十名裡中國模型占 62.5%、DeepSeek 一家占 55.9%（Seoul Economic Daily 2026-12-23），增量幾乎都落在低價端。單價繼續跌：DeepSeek V4.1 Flash 1214 在 OpenRouter 的實際費率 12-22 到 12-23 之間輸入降 44%、輸出降 72%（i10X 2026-12-23）。高價端試著漲價但不穩：OpenAI 12-12 把 GPT-5.6 Sol 調漲 10%、48 小時內收回，12-23 再次調漲 10%（The Inference 2026-12-23）。均價與支出的整體數字沒有新一期，仍以 OpenRouter《State of AI 2026》（資料至 11-30）的 $0.14 為準。尚無一手供應商承認推理虧損，也沒有推理毛利轉負的可靠報導，不上調。若 Sol 漲價站穩且用量不減，下調；若出現毛利轉負的報導，上調。",
    "qual": true
   }
  ],
@@ -2751,35 +2751,35 @@
    {
     "item": "負現金流主體大額發債常態化",
     "state": 0.5,
-    "evi": "維持半格（2026-12-20 重看）：負現金流主體仍借得到錢，但條件變了——Oracle FQ2 自由現金流 −$244 億，同季完成約 $100 億股票＋$100 億優先票券（Benzinga 2026-12-14）；CoreWeave 12-14 關帳 $43 億延遲提領定期貸款（Kotak Neo 2026-12-16）；Nscale 仍卡在 Monarch 專案融資（TIRIAS 2026-12-18）。大型主體靠股債並用撐住，弱主體借不到，「常態化」不成立，維持半格"
+    "evi": "維持半格（2026-12-28 重看）：負現金流主體借得到錢，但越弱越貴——TeraWulf $52.5 億債券定價 10.9%、IREN 到 2027 年 6 月仍有 $60 億資金缺口（456X Research 2026-12-22）；Applied Digital 12-08 以 95.6 折價、8.5% 票息發 $14.9 億債（BigGo Finance）；Nscale 仍卡在 Monarch 專案融資。投資人開始挑案子、部分公司延後交易（CNBC 2026-12-17），「常態化」不成立，維持半格"
    },
    {
     "item": "供應商融資（循環交易）規模化",
     "state": 1,
-    "evi": "維持點亮（2026-12-20 重看）：規模化的證據本週擴大到超大規模客戶——NVIDIA 給 Amazon 最長 364 天付款期、Meta 90 天，應收帳款增倍到約 $810 億（Yahoo Finance 引 FT 2026-12-15）；NVIDIA 對 neocloud 擔保與承諾最高約 $1,180 億（TIKR 引 CNBC 2026-12-19）"
+    "evi": "維持點亮（2026-12-28 重看）：NVIDIA 2026 年至少投資 $700 億、參與 148 輪，擔保上限 $1,180 億（The Next Web 引 CNBC 2026-12-23）；另給 Amazon 最長 364 天付款期、應收帳款約 $810 億（Yahoo Finance 引 FT 2026-12-15）。新的約束是 S&P 12-22 降評至 AA-，並警告信用支持過多可能再降"
    },
    {
     "item": "信用利差趨勢性走闊（HY 3個月 +80bp）",
     "state": 1,
-    "evi": "維持點亮（2026-12-20 重看）：引擎最近一次讀數 HY OAS 3.89%（2026-12-16）、hy80 與 ccc12 觸發器都還亮著。注意 12-19 那次自動更新 FRED 各序列首次抓取失敗、沿用舊值，下一次自動更新的讀數要再確認"
+    "evi": "維持點亮，但接近熄滅（2026-12-28 重看）：引擎最近一次讀數 HY OAS 3.55%（2026-12-23），3 個月走闊 82bp，只比 80bp 門檻多 2bp；一週前的讀數是 3.71%、+101bp。ccc12 仍亮（CCC 13.32%）。若 hy80 熄滅且持續到下次覆核，這一格改半格"
    },
    {
     "item": "AI 巨頭 IPO 潮與首日暴漲",
     "state": 1,
-    "evi": "本週點亮：Anthropic 11-18 以 $83 定價（高於區間 $70–78）、募資約 $813 億，為史上最大 IPO；11-19 Nasdaq 掛牌（ANT），開盤 +34%、收 $97.17（+17.1%）（Forbes 2026-11-19），符合上週寫下的「掛牌且首日大漲即點亮」。params.megaipo_done 同步改 true。保留的註記：次日即跌 8.5% 收 $88.91（Yahoo Finance 2026-11-20），OpenAI IPO 延至 2027（Bloomberg 2026-11-06），這一格是「巨頭 IPO 完成」而非 IPO 潮延續。SpaceX 2026-06-12 的掛牌依 §3.5 不計入本項（非 AI 標的）。2026-12-06 重看維持點亮：ANT 12-03 收 $121.04、高於發行價約 46%（StockAnalysis 2026-12-04），並取得 Nasdaq-100 席位（Reuters 2026-12-04）；OpenAI 的 $200 億新一輪在估值下調至 $1.25 兆後仍難收齊，IPO 仍指向 2027（StockAnalysis 同篇引 WSJ）。2026-12-13 重看維持點亮：Anthropic 掛牌後疑慮消退、分析師開始覆蓋（Bloomberg 2026-12-11）；OpenAI 的 $200 億新一輪仍未收齊，IPO 指向 2027 上半年（CoinDesk 2026-12-01 引 FT）；Nscale 的 IPO 也延至 2027（Bloomberg 2026-12-09）2026-12-20 重看維持點亮：ANT 12-18 收盤市值首度突破 $2 兆、12-21 起納入 Nasdaq-100（Closing Look 2026-12-18）；OpenAI 的 $200 億新一輪仍只收到 $110 億，估值已由 $1.4 兆下修到 $1.25 兆（Fortune 2026-12-16）"
+    "evi": "維持點亮（2026-12-28 重看）：Anthropic 11-18 以 $83 定價、募資約 $813 億，為史上最大 IPO，11-19 掛牌首日收 $97.17（+17.1%）（Forbes 2026-11-19）；12-23 單日 +10.9%（Kotak Neo 2026-12-23），12-24 盤中創掛牌後新高（Reuters 2026-12-24）。params.megaipo_done 為 true。這一格代表「巨頭 IPO 完成」，不代表 IPO 潮延續：OpenAI 的 $200 億新一輪仍只收到約 $110 億、估值 $1.25 兆（Fortune 2026-12-16），據報討論 2 月底公開送件、2027 春季掛牌（The Information 2026-12-16）。SpaceX 2026-06-12 的掛牌依 §3.5 不計入"
    },
    {
     "item": "私募信貸/表外融資佔比激增",
     "state": 1,
-    "evi": "維持點亮（2026-12-20 重看）：存量仍高——Anthropic 晶片 SPV $630 億（Broadcom IR 2026-10-26）；Goldman 預估 2027 年資料中心外殼融資約 $2,250 億（TIKR 引 CNBC 2026-12-19），晶片好借、建物要靠租戶信用或擔保"
+    "evi": "維持點亮（2026-12-28 重看）：Apollo 旗下實體買下最多 $513 億 GPU 再租給 SpaceX，其中 $436 億為融資、加權利率 8.28%（SpaceX 12-04 申報文件，Yahoo Finance 2026-12-05），透過特殊目的實體進行，SpaceX 稱是史上最大 GPU 融資（屬融資租賃，未必在表外）；Anthropic 晶片 SPV $630 億（Broadcom IR 2026-10-26）。本週未查到新的大型表外案"
    },
    {
     "item": "弱資質主體信用事件",
     "state": 0.5,
-    "evi": "維持半格（2026-12-20 重看）：Nscale 停工（Bloomberg 2026-12-09）之後本週沒有新的弱資質信用事件，公司仍稱融資 2027 Q1 到位（TIRIAS 2026-12-18）；截至 12 月沒有 neocloud 公開違約 GPU 擔保貸款（AM Compute 2026-12）。CoreWeave CDS 12-15 到 1,294bp 後回落到 1,180bp（flipit 2026-12-17）。若 2 月期限前未融到資或出現付款違約，點亮"
+    "evi": "維持半格（2026-12-28 重看）：Nscale 自 12-09 停工後沒有完成融資的消息，公司目標仍是 2027 Q1（Oninvest 2026-12-14）；American Compute 的彙整到 2026-12 仍無 neocloud 公開違約 GPU 擔保貸款。CoreWeave CDS 由 12-15 的 1,294bp 回落到 12-24 的 1,154bp（shattered.io 引 Gloom Data）。若 2 月期限前未融到資或出現付款違約，點亮"
    }
   ],
-  "note": "點亮 5／6（與上週相同）：六項皆重看，state 都沒變，current 維持 3.0。本週新增的是第 2 項的廣度——NVIDIA 的賣方授信從 neocloud 擔保延伸到 Amazon 的 364 天付款期（FT 2026-12-15），循環融資一項本週轉紅。信用端則略緩：CoreWeave CDS 12-15 到 1,294bp 後回落到 1,180bp（2026-12-17），Oracle 完成約 $200 億股債融資。不往第四階段靠：仍無違約或既有債務再融資失敗。下一步看：Nscale 2 月前能否完成 Monarch 融資、NVIDIA 下一份財報的應收帳款與授信規模、OpenAI 新一輪是否降價收齊。"
+  "note": "點亮 5／6（與上週相同）：六項皆重看，state 都沒變，current 維持 3.0。本週信用面略緩：HY 利差 3 個月走闊由 +101bp 縮到 +82bp，貼著 80bp 門檻；CoreWeave CDS 回落到 1,154bp（2026-12-24）。新的變數是供應商融資的出資方：S&P 12-22 把 NVIDIA 降到 AA-、展望負向，並把對客戶的信用支持列為可能再降評的原因。不往第四階段靠：仍無違約或既有債務再融資失敗。下一步看：hy80 是否熄滅、Nscale 2 月前能否完成 Monarch 融資、OpenAI 是否在 2 月底公開送件。"
  },
  "events": [
   {
@@ -4893,6 +4893,21 @@
     70.2
    ],
    "trig": 4
+  },
+  {
+   "date": "2026-12-28",
+   "composite": 64.8,
+   "dims": {
+    "L1": 57.0,
+    "L2": 84.2,
+    "L3": 51.1
+   },
+   "tw": 26.3,
+   "quad": [
+    48.9,
+    70.6
+   ],
+   "trig": 4
   }
  ],
  "params": {
@@ -4975,7 +4990,7 @@
   }
  ],
  "quadrant": {
-  "heat": 70.2,
+  "heat": 70.6,
   "support": 48.9,
   "regime": "過熱但有撐（melt-up 風險）"
  },

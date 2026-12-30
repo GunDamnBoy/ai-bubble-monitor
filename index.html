@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI 泡沫監控儀表板</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Schibsted+Grotesk:wght@500;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@900&family=Bodoni+Moda:opsz,wght@6..96,500&display=swap" rel="stylesheet">
 <style>
 /* KB 設計系統 v1（2026-12-01，比照「三庫合一晨報」；本站站色 粉 #ff8fab）
    VOICE: 晨間交班單，結論先行，一句一件事
@@ -160,12 +160,23 @@ ul.tight{padding-left:18px;font-size:13px} ul.tight li{margin:4px 0}
 .foot{margin-top:24px;color:var(--muted);font-size:12px;line-height:1.7}
 .flag{font-size:13px;padding:10px 14px;background:color-mix(in srgb,var(--warn) 10%,transparent);border:1px solid color-mix(in srgb,var(--warn) 35%,transparent);margin-top:10px}
 </style>
+<link rel="stylesheet" href="bubble.css?v=3">
+<meta name="theme-color" content="#2b0630">
 </head>
 <body>
-<header class="band"><div class="wrap">
+<!-- 2026-12-30 改版：首屏一顆泡泡（bubble.js、bubble.css）。只讀 data.json 來畫，計分與下方版面的程式不變 -->
+<section class="bstage" aria-label="泡沫溫度總覽"><div class="bview hero" id="bview"><canvas id="bgl" role="img" aria-label="一顆泡泡。膜愈薄代表綜合溫度愈高，裡面的光點是觸發器，貼到膜上代表已經觸發。"></canvas><div id="blb" aria-hidden="true"></div></div>
+<div class="bsteps">
+<div class="bstep" data-k="hero"><div class="btop"><span class="bmark">AI 泡沫監控</span><nav><a href="#btrig">觸發器</a><a href="#blayer">三層溫度</a><a href="#bhist">走勢</a><a href="#full">完整儀表板</a></nav></div>
+<p class="h1" id="bh1"><span>讀取中</span></p><div class="bld"><p><span id="blead"></span><small id="bdate"></small></p><div class="bbig"><b class="bn" id="bnum">—</b><span>綜合溫度，滿分 100</span></div></div></div>
+<div class="bstep" data-k="trig" id="btrig"><div class="bpan"><h2 id="bth">觸發器</h2><ul id="btl"></ul><p class="bnote">光點離膜愈近，離門檻愈近。貼在膜上的已經觸發。</p></div></div>
+<div class="bstep" data-k="layer" id="blayer"><div class="bpan"><h2 id="blh">三層溫度</h2><ul class="bthree" id="bll"></ul><p class="bnote">膜愈薄，代表那一層愈燙。三層加權後就是綜合溫度。</p></div></div>
+<div class="bstep" data-k="hist" id="bhist"><div class="bpan"><h2 id="bhh">走勢</h2><ul class="bthree" id="bhl"></ul><p class="bnote">一顆小球是一天，繞著泡泡走到今天。愈高、愈大、愈亮代表愈熱。只畫改用三層計分以後的日子。</p></div></div>
+</div></section>
+<header class="band" id="full"><div class="wrap">
   <div class="hdr">
     <div>
-      <h1>AI 泡沫監控儀表板</h1>
+      <h1>完整儀表板</h1>
       <div class="sub" id="metaLine"></div>
     </div>
     <div style="display:flex;gap:8px;align-items:center">
@@ -1385,5 +1396,7 @@ function hbarChart(hostId, rows, opts={}){
   }
 })();
 </script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="bubble.js?v=3"></script>
 </body>
 </html>

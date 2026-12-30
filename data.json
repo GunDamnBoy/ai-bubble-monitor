@@ -49,44 +49,44 @@
    ],
    "fail": [],
    "streak": {
-    "px SOXX": 28,
-    "px SPY": 165,
-    "px NVDA": 165,
-    "px 2330": 165,
-    "calc GSY": 28,
-    "calc soxmom": 28,
-    "calc nvdape": 165,
-    "Shiller CAPE": 6,
-    "slickcharts Mag7": 165,
-    "CBOE putcall": 165,
-    "FRED VIX": 165,
-    "CNN FearGreed": 157,
-    "calc senti": 165,
-    "FRED HY": 15,
-    "FRED CCC": 15,
-    "ORCL bond": 121,
-    "FRED IG": 15,
-    "FRED FEDFUNDS 磚塊": 15,
-    "FRED USINFO 磚塊": 15,
-    "EDGAR RPO": 165,
-    "Census BTOS": 38,
-    "EDGAR quarterly": 165,
-    "TW 月營收": 111,
-    "TW 官方PE": 111,
-    "calc TW 2330": 165,
-    "TW 電子指數": 165,
-    "TW 融資餘額": 165,
-    "TW 當沖比重": 111,
-    "TW 融資占市值": 63,
-    "TW 融資維持率": 103,
-    "TW 信用交易占比": 103,
-    "TW 台積電市值占比": 5,
-    "TW 海關出口": 36,
-    "FRED CPI": 15,
-    "FRED FEDFUNDS": 15,
-    "FRED DGS10": 15,
-    "FRED Sahm": 15,
-    "Google News": 80
+    "px SOXX": 29,
+    "px SPY": 166,
+    "px NVDA": 166,
+    "px 2330": 166,
+    "calc GSY": 29,
+    "calc soxmom": 29,
+    "calc nvdape": 166,
+    "Shiller CAPE": 7,
+    "slickcharts Mag7": 166,
+    "CBOE putcall": 166,
+    "FRED VIX": 166,
+    "CNN FearGreed": 158,
+    "calc senti": 166,
+    "FRED HY": 16,
+    "FRED CCC": 16,
+    "ORCL bond": 122,
+    "FRED IG": 16,
+    "FRED FEDFUNDS 磚塊": 16,
+    "FRED USINFO 磚塊": 16,
+    "EDGAR RPO": 166,
+    "Census BTOS": 39,
+    "EDGAR quarterly": 166,
+    "TW 月營收": 112,
+    "TW 官方PE": 112,
+    "calc TW 2330": 166,
+    "TW 電子指數": 166,
+    "TW 融資餘額": 166,
+    "TW 當沖比重": 112,
+    "TW 融資占市值": 64,
+    "TW 融資維持率": 104,
+    "TW 信用交易占比": 104,
+    "TW 台積電市值占比": 6,
+    "TW 海關出口": 37,
+    "FRED CPI": 16,
+    "FRED FEDFUNDS": 16,
+    "FRED DGS10": 16,
+    "FRED Sahm": 16,
+    "Google News": 81
    },
    "failrun": {},
    "feed": []
@@ -188,9 +188,9 @@
    "id": "mag7",
    "dim": "L1",
    "name": "Mag7 佔標普500市值比重",
-   "value": 31.99,
+   "value": 32.03,
    "disp": "32.0%",
-   "score": 67.0,
+   "score": 67.2,
    "zone": "orange",
    "anchors": [
     [
@@ -550,9 +550,9 @@
    "id": "orclbond",
    "dim": "L2",
    "name": "Oracle 2055 長債殖利率",
-   "value": 8.74,
-   "disp": "8.74%",
-   "score": 87.4,
+   "value": 8.78,
+   "disp": "8.78%",
+   "score": 87.8,
    "zone": "red",
    "anchors": [
     [
@@ -2730,7 +2730,7 @@
     "asof": "2026-12-28"
    },
    "orclbond": {
-    "now": 8.74,
+    "now": 8.78,
     "asof": "2026-12-30"
    }
   }
@@ -2802,8 +2802,8 @@
  "events": [
   {
    "d": "12-30",
-   "t": "The 2026 IPO market was top-heavy｜Axios",
-   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1LVGtPbjRadHQyU2VjamRUdDZsZlJqSjRFYUlFdWJ3VVYyRjlUN19aME5oczBNcTd5MEVOZ1JVR2Fma3RVVWtOczFCOEs0dHdPLUw2YlNFY2RVVzZuejgwRmFYV3Vscm5ES3FHYnRLTTdPS0Y4WEE?oc=5"
+   "t": "Wall St set for higher open as AI sector recovers ahead of Fed minutes｜Reuters",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOTWZ0LUpLNE11bGl0Qm1kLUktMUhORGNkUERseUJkdTJHc0ZmZERaOHQzMThScE9ZeFZRbXdEWnQtU0l0a2N1NnlkU0w4aENmX0ZVN0FsZjNIaDJNNFlYTzAwUDlZUTYtY1puSHdZWWVUOE9Ic19Qb0VGZnByVTl1WEhmNHEzUTNWRF9QWklkU3VwRVVLenVuaVJ2M0hlS09fVjI5SGZGQXIzLVNrYTlURQ?oc=5"
   },
   {
    "d": "12-30",
@@ -2817,11 +2817,6 @@
   },
   {
    "d": "12-30",
-   "t": "Private credit manager Benefit Street sees no AI bubble contagion risk｜Nikkei Asia",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPck5qN0FMczhCM3JTMktrOW9aRlQyckVmNUhMdV9SSzEyRXpEZ01tbnFxM1BfckZTY3pMel9KRk1kVHo5cXNNSTdqdEpudFdQaEU1ZUVBSW0wNm81QU84a1JlbmQ4U3huVTJHMThzSEp1NURBeXRnZGZpalVXaXNEejJNT3Y4YVJMWHQ2c1oxeUI3dGtNQTAxMUtfNjdZOTVZeGJIUmtWQkJ5RzhTTll0QkgxcVdzeDUzQ240?oc=5"
-  },
-  {
-   "d": "12-30",
    "t": "SEC Asked Extensive Questions Around Anthropic’s Compute Deals Before IPO｜The Information",
    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPVGlfb0NFdGJpQ09FTHR3TnhreXRUUmhmTE0tYWZnRXB5YTNoWGI2VFNkdGNXNjB4MllWcVItZlA2c1oxdzRoYVluQ1c5bDZTOV9rYWlWeHFQMy1Uc093V3RPcU1xNFNqbWtQVmVLZzRsYTlEZVZpSFphcXROWmxkRjdSV3ZMLTduWGhYaDhRaGlzaXFyMmltbnVBeGtyVTZLZXB1UEM3MVhrZw?oc=5"
   },
@@ -2831,19 +2826,19 @@
    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNVzVIY2VFOGlvR29YLS1CTVRMMjhWNEFZS0dmQmU2OWZidGZEcTB3TDVLdUdJZUZnYnpRSE5sX01QRlVZWmM2SGoxMXBEZDd4VGhyeVJZYTF1bER0TmpBNnpLSzhHUUxCbFhqU05HWFdBWkdQV2pBa0lfTzN6aUR2RFkxbnFycGpORFh2RkNZZEc0elZJeWd5X3VkQkhfTzBMQndmUl9lLWlmOWF2?oc=5"
   },
   {
+   "d": "12-30",
+   "t": "Chip Stocks Are Down Again. Don’t Count Them Out Yet.｜Barron's",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFAzajYzS0Q2Q3A1MnlWVGtpY1JLVThXcmVmZ29wdkZhYVpBSWNXYTgwY1FIN25XLTR0SFBFeHlWNHBTMEYzMV9yX2V1ZldDTXF2d2M0WGI2V0tUMUFKRnRkSnBBNG5KRlVCT194bk9NTGd4cTl1bG5SSVNpRQ?oc=5"
+  },
+  {
+   "d": "12-29",
+   "t": "Beyond the AI Giants: 3 Lesser-Known Chip Stocks Positioned for Growth in 2027｜Barron's",
+   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQbzcwRXJSS0Znbmd3ZUdIMDBMS1J1MDh2a0RadWJEa0ZCNlJQNVljQmZvcXRzOFZ2cFl2c0hhQ2ExWjN5aUhmYzVaX2paR0pDMDNLNF9JNnV4V2xENmM4VDQ0aUJGSmtiWVJoLXhDQUpLRFB4RGlDTHVnYUVtQWlGdnhHUkRZbWd3UGU1WQ?oc=5"
+  },
+  {
    "d": "12-29",
    "t": "Wall Street banks shrug off IPO trading weakness with fee bonanza｜Financial Times",
    "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNdHk2ZXllbFEwTXJvMlFxamRGVjZPNzFJOTZGTXdTaTVFeEdBOWJuR0hTMTU1X1h0SmJqN0w4RHhMUGFWS2ZyTFhVUkhGWTdVVjd1ZFA0NDluX2U4U19TRFJCTEk3ZWNBQUdCX2xFbkIyT3h2dVRzdlc0QmExbldtMWQtTkU?oc=5"
-  },
-  {
-   "d": "12-29",
-   "t": "OpenAI may lead the next big wave of IPOs after a historic 2026 on Wall Street｜MarketWatch",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOLVhPTHphWTE4Sm5PSEF3UmZTeTJxdTJlUGdqMXJXZ1JNcGp4TWpCV2VadW9NUlhTMUZUVzJSQkJ5eGhVMjZkVDBnNmpsaW5xTlVGOU9wd3B0T3J1by15Yy1QSlZzTDhWc1NXTlh5dTdialFmQ3pZYWRJZDFrX1BDb1hCZjZiMjIyLTJBb1d2eF8tc0dvT1JTMmRHWHhHcWlpRWpkaUtUUDJJYml1N2ljMUFxZE1iaFZGenoxTzFB?oc=5"
-  },
-  {
-   "d": "12-29",
-   "t": "Convinced OpenAI will reach IPO, says Antler CEO｜CNBC",
-   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQaUREWXFvWFhuRXkyYTc4MWF4cXFGUmpyeElpNHR4Z1RjVlR1c2JmYjRuZlZDWEFZVWIyVlBKQjJRUVJFREdTS0Z3cTQ5ZnZnSXNOSkluNVlQOFgxdzRLUU5nRjB4N3psNVNEVTRESXowRjBiMEdxS3huZlZxZGQ2UzVvWFZRN0pMZ3lva2ltVExoRXRq?oc=5"
   },
   {
    "d": "12-29",
@@ -2851,9 +2846,14 @@
    "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE8zY3FNeE5fOWNDN1BXSmJNanBwazREVS13ZzBhTFZVaGtyUlBRbHl3V3lFai1yazZCTVVhNUR2ZDIwblpNVDVnbUw1dFd0TWtuejFfaGU1bUgwazlyR2RNdFp5cmZYOW1CVzF3MHMyY3g?oc=5"
   },
   {
-   "d": "12-29",
-   "t": "Stocks are hit with a double-whammy — plus, our Anthropic investment case｜CNBC",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOVVVqclNkZWxLbTl1UlpxLW4tbGgwSFFUaEpEVHVXU3JCNWtrSlpvelNoSFlfTmRXbmNadTRFZWU0cTZ4THRfMFFQSEJYVkJEUHJqMy11UUx3Z2JQM2dxbFJiaUcwcnUxeE1wUzhzSGhwaGNRbm1vbTdweFhrSm51NWhDRUV1OXFZYTIweV95N2ZjQ2FyT0N0RENOZzE5SDJxZjIwd0dGOXhmcDF1UFBvTExqYWp2Y0RxVzhXTEJB?oc=5"
+   "d": "12-28",
+   "t": "These Chip Stocks Offer AI Rewards Without All the Risk｜WSJ",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNZVRZUlZQaTg0NTZEbldPRG9INDNuTHY2LWt1YloyY0s3Sk9pMDRXN0NsWHQ1clFJOVlxOHYzaWhlWmd5N0dqRGJqZEtFcnFHeXVDS1JBblRTLTExTTFwVE1MRm5Kb0VzamJsbTQ0VXdGMmptS0ExRFBkMThIUXVJNTkybmxELTVRMVJkTFZvQ3pKdW8?oc=5"
+  },
+  {
+   "d": "12-28",
+   "t": "Asian Stocks Fall as U.S. Chip-Export Curbs Loom｜WSJ",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNYlY2RFI5TlFhM1BOZXhOWmtKM1pQRU1mVnNhd0d2WnFyekozVm1GT1B6eC04c0E0TGJfX0FCYWpjekRza2locms0enpuUHlfMW5qNWMtSnRoWGNBQkxmSTFRVEs2NGZWRXF3d1R2VE1tN1k2Vk5yb1VEY2J3QW44cWZGQzRySzVoaTdnOXkwTEpJYzAwZndELVhlRWttcm9JYm5PaHpfUmJxZ2VMOEV1UHlB?oc=5"
   },
   {
    "d": "12-28",

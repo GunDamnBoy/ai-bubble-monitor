@@ -49,44 +49,44 @@
    ],
    "fail": [],
    "streak": {
-    "px SOXX": 27,
-    "px SPY": 164,
-    "px NVDA": 164,
-    "px 2330": 164,
-    "calc GSY": 27,
-    "calc soxmom": 27,
-    "calc nvdape": 164,
-    "Shiller CAPE": 5,
-    "slickcharts Mag7": 164,
-    "CBOE putcall": 164,
-    "FRED VIX": 164,
-    "CNN FearGreed": 156,
-    "calc senti": 164,
-    "FRED HY": 14,
-    "FRED CCC": 14,
-    "ORCL bond": 120,
-    "FRED IG": 14,
-    "FRED FEDFUNDS 磚塊": 14,
-    "FRED USINFO 磚塊": 14,
-    "EDGAR RPO": 164,
-    "Census BTOS": 37,
-    "EDGAR quarterly": 164,
-    "TW 月營收": 110,
-    "TW 官方PE": 110,
-    "calc TW 2330": 164,
-    "TW 電子指數": 164,
-    "TW 融資餘額": 164,
-    "TW 當沖比重": 110,
-    "TW 融資占市值": 62,
-    "TW 融資維持率": 102,
-    "TW 信用交易占比": 102,
-    "TW 台積電市值占比": 4,
-    "TW 海關出口": 35,
-    "FRED CPI": 14,
-    "FRED FEDFUNDS": 14,
-    "FRED DGS10": 14,
-    "FRED Sahm": 14,
-    "Google News": 79
+    "px SOXX": 28,
+    "px SPY": 165,
+    "px NVDA": 165,
+    "px 2330": 165,
+    "calc GSY": 28,
+    "calc soxmom": 28,
+    "calc nvdape": 165,
+    "Shiller CAPE": 6,
+    "slickcharts Mag7": 165,
+    "CBOE putcall": 165,
+    "FRED VIX": 165,
+    "CNN FearGreed": 157,
+    "calc senti": 165,
+    "FRED HY": 15,
+    "FRED CCC": 15,
+    "ORCL bond": 121,
+    "FRED IG": 15,
+    "FRED FEDFUNDS 磚塊": 15,
+    "FRED USINFO 磚塊": 15,
+    "EDGAR RPO": 165,
+    "Census BTOS": 38,
+    "EDGAR quarterly": 165,
+    "TW 月營收": 111,
+    "TW 官方PE": 111,
+    "calc TW 2330": 165,
+    "TW 電子指數": 165,
+    "TW 融資餘額": 165,
+    "TW 當沖比重": 111,
+    "TW 融資占市值": 63,
+    "TW 融資維持率": 103,
+    "TW 信用交易占比": 103,
+    "TW 台積電市值占比": 5,
+    "TW 海關出口": 36,
+    "FRED CPI": 15,
+    "FRED FEDFUNDS": 15,
+    "FRED DGS10": 15,
+    "FRED Sahm": 15,
+    "Google News": 80
    },
    "failrun": {},
    "feed": []
@@ -94,7 +94,7 @@
  },
  "composite": 62.5,
  "dims": {
-  "L1": 53.3,
+  "L1": 53.4,
   "L2": 81.4,
   "L3": 51.1
  },
@@ -188,9 +188,9 @@
    "id": "mag7",
    "dim": "L1",
    "name": "Mag7 佔標普500市值比重",
-   "value": 32.01,
+   "value": 31.99,
    "disp": "32.0%",
-   "score": 67.1,
+   "score": 67.0,
    "zone": "orange",
    "anchors": [
     [
@@ -402,9 +402,9 @@
    "id": "senti",
    "dim": "L1",
    "name": "情緒與投機溫度（合成）",
-   "value": 56.7,
-   "disp": "個股P/C 0.60｜VIX 15.4｜F&G 49",
-   "score": 56.7,
+   "value": 57.4,
+   "disp": "個股P/C 0.60｜VIX 15.4｜F&G 51",
+   "score": 57.4,
    "zone": "yellow",
    "anchors": null,
    "dir": "合成規則（本次：CBOE 個股 Put/Call＋VIX＋CNN F&G）",
@@ -849,7 +849,7 @@
   }
  ],
  "tw": {
-  "heat": 26.1,
+  "heat": 26.9,
   "items": [
    {
     "id": "tw_rev",
@@ -899,8 +899,8 @@
    {
     "id": "tsmc_200dma",
     "name": "台積電距 200 日均線",
-    "value": -5.7,
-    "disp": "-5.7%",
+    "value": -4.2,
+    "disp": "-4.2%",
     "score": 0.0,
     "note": "主升段乖離度。",
     "src": "2330.TW 價格序列（yfinance→Yahoo→Stooq 三層備援）",
@@ -911,9 +911,9 @@
    {
     "id": "tsmc_52w",
     "name": "台積電一年漲幅",
-    "value": 47.6,
-    "disp": "+47.6%",
-    "score": 30.3,
+    "value": 50.0,
+    "disp": "+50.0%",
+    "score": 33.0,
     "note": "GSY 式漲幅檢驗的台股版。",
     "src": "2330.TW 價格序列（yfinance→Yahoo→Stooq 三層備援）",
     "asof": "2026-12-30",
@@ -923,9 +923,9 @@
    {
     "id": "twii_pos",
     "name": "台積電 52 週區間位置",
-    "value": 61.5,
-    "disp": "61.5%",
-    "score": 15.1,
+    "value": 64.5,
+    "disp": "64.5%",
+    "score": 19.1,
     "note": "以台積電（佔大盤 44%+）取代加權指數作位置計。",
     "src": "2330.TW 價格序列（yfinance→Yahoo→Stooq 三層備援）",
     "asof": "2026-12-30",
@@ -935,35 +935,35 @@
    {
     "id": "elec_rel",
     "name": "電子類指數相對加權（20日）",
-    "value": 0.8,
-    "disp": "+0.8pp（20日）",
-    "score": 41.3,
+    "value": 0.9,
+    "disp": "+0.9pp（20日）",
+    "score": 42.1,
     "note": "電子 vs 大盤的相對動能（TWSE 官方指數，序列自動累積）。",
     "src": "TWSE 官方指數 MI_INDEX",
-    "asof": "2026-12-29",
+    "asof": "2026-12-30",
     "url": "https://openapi.twse.com.tw/v1/exchangeReport/MI_INDEX"
    },
    {
     "id": "tw_margin",
     "name": "融資餘額（20日變化）",
-    "value": 418.5,
-    "disp": "418 十億元（20日 -2.7%）",
-    "score": 18.0,
+    "value": 420.3,
+    "disp": "420 十億元（20日 -2.5%）",
+    "score": 19.3,
     "note": "散戶槓桿溫度計（TWSE 信用交易統計，日頻）。",
     "src": "TWSE 信用交易統計 MI_MARGN",
-    "asof": "2026-12-29",
+    "asof": "2026-12-30",
     "url": "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN"
    },
    {
     "id": "tw_daytrade",
     "name": "當沖占市場比重",
-    "value": 47.81,
-    "disp": "47.8%（買進金額占比）",
-    "score": 84.4,
+    "value": 49.59,
+    "disp": "49.6%（買進金額占比）",
+    "score": 88.4,
     "note": "當日沖銷買進金額占市場成交比重。量的是當日投機周轉強度，與融資餘額的「借錢做多存量」是不同面向。越高越熱。",
     "src": "TWSE 當日沖銷交易統計 TWTB4U",
     "url": "https://www.twse.com.tw/rwd/zh/dayTrading/TWTB4U",
-    "asof": "2026-12-29"
+    "asof": "2026-12-30"
    },
    {
     "id": "tsmc_weight",
@@ -980,25 +980,25 @@
    {
     "id": "margin_mktcap",
     "name": "融資餘額占市值比重",
-    "value": 0.329,
+    "value": 0.328,
     "disp": "0.33%（對照 2000 年 2.31%）",
-    "score": 8.0,
+    "score": 7.7,
     "note": "槓桿水位儀：融資餘額除以集中市場總市值，是跨年可比的散戶槓桿水位。錨點刻意用 2018 年以來的區間（0.36–0.54%）而不是 2000 年以來的全區間——該比重自 2000 年的 2.31% 單向衰減至 2025 年的 0.36%，是法人化、ETF 化與借券取代融券的結構性變化，不是泡沫程度降了六倍；拿全區間當尺，今天會永遠打個位數。與當沖占比同一類：錨點會漂，要定期回頭校準。",
     "src": "TWSE 臺股儀表板 MI_MARGN_TREND",
-    "asof": "2026-12-29",
+    "asof": "2026-12-30",
     "url": "https://www.twse.com.tw/dashboard/zh/credit/margin.html"
    },
    {
     "id": "margin_keeprate",
     "name": "整體融資維持率",
-    "value": 171.62,
-    "disp": "171.6%（追繳 8 戶・處分 13 戶）",
-    "score": 51.8,
+    "value": 171.99,
+    "disp": "172.0%（追繳 5 戶・處分 5 戶）",
+    "score": 51.3,
     "note": "去槓桿金絲雀：維持率越低，融資部位離強制回補越近，故取負後計分。錨點取制度常數而非統計分位數——130% 是法定追繳線、166% 是市場慣用警戒水準；來源 BFIJ3U 只保留約一個月，沒有足夠樣本算分位數，用制度線比用 12 天樣本估出來的分位數誠實。這是本監控唯一直接量到台股強制賣壓的一項。",
     "src": "TWSE 整體信用交易 BFIJ3U",
-    "asof": "2026-12-29",
+    "asof": "2026-12-30",
     "url": "https://www.twse.com.tw/dashboard/zh/credit/margin.html",
-    "sub": "低於維持率 133 戶；130% 為追繳線"
+    "sub": "低於維持率 97 戶；130% 為追繳線"
    },
    {
     "id": "credit_turnover",
@@ -1014,20 +1014,20 @@
    {
     "id": "short_ratio",
     "name": "券資比（融券／融資張數）",
-    "value": 2.56,
-    "disp": "2.56%（融券張數／融資張數）",
-    "score": 69.1,
+    "value": 2.48,
+    "disp": "2.48%（融券張數／融資張數）",
+    "score": 70.9,
     "note": "反向情緒項：沒人放空代表一面倒看多，故取負後計分。⚠ 錨點待校準——MI_MARGN_TREND 與 BFIJ3U 都只給得出 60 個交易日，沒有長序列可算分位數，目前這組是依台股券資比長期落在 1–8% 的認知訂的，是本表信心最低的一根，累積滿一年序列後應重訂。",
     "src": "TWSE 臺股儀表板 MI_MARGN_TREND",
-    "asof": "2026-12-29",
+    "asof": "2026-12-30",
     "url": "https://www.twse.com.tw/dashboard/zh/credit/margin.html"
    }
   ],
   "subs": {
-   "動能": 21.7,
+   "動能": 23.6,
    "估值": 24.6,
-   "籌碼": 57.2,
-   "槓桿": 25.5,
+   "籌碼": 59.5,
+   "槓桿": 25.3,
    "基本面": 10.8
   },
   "subWeights": {
@@ -1163,11 +1163,6 @@
    }
   },
   "idx_hist": [
-   {
-    "d": "2026-08-11",
-    "taiex": 45120.72,
-    "elec": 2876.73
-   },
    {
     "d": "2026-08-12",
     "taiex": 45518.07,
@@ -1612,13 +1607,14 @@
     "d": "2026-12-29",
     "taiex": 38774.44,
     "elec": 2417.64
+   },
+   {
+    "d": "2026-12-30",
+    "taiex": 39075.91,
+    "elec": 2436.63
    }
   ],
   "margin_hist": [
-   {
-    "d": "2026-08-17",
-    "bal": 550.1
-   },
    {
     "d": "2026-08-18",
     "bal": 547.0
@@ -1974,6 +1970,10 @@
    {
     "d": "2026-12-29",
     "bal": 418.5
+   },
+   {
+    "d": "2026-12-30",
+    "bal": 420.3
    }
   ],
   "keeprate_hist": [
@@ -2354,6 +2354,12 @@
     "k": 171.62,
     "call": 8,
     "exe": 13
+   },
+   {
+    "d": "2026-12-30",
+    "k": 171.99,
+    "call": 5,
+    "exe": 5
    }
   ],
   "creditHistory": [
@@ -2796,6 +2802,11 @@
  "events": [
   {
    "d": "12-30",
+   "t": "The 2026 IPO market was top-heavy｜Axios",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1LVGtPbjRadHQyU2VjamRUdDZsZlJqSjRFYUlFdWJ3VVYyRjlUN19aME5oczBNcTd5MEVOZ1JVR2Fma3RVVWtOczFCOEs0dHdPLUw2YlNFY2RVVzZuejgwRmFYV3Vscm5ES3FHYnRLTTdPS0Y4WEE?oc=5"
+  },
+  {
+   "d": "12-30",
    "t": "Musk, Altman among AI bosses to face US Congress as Democrats seek regulation｜Reuters",
    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPTEd1ZGJyaTBFdUxJMlFyZVBPWE9SNDAxWTAtbHlmdXF0X1FXVE5ZT0VDRllQS2FzXzRGMnFzYmpIdENnazlUSzFJdTg4NW1PQW0wRmNxWm5BaDZNa0tlYTNLQ3dUVVpWZ1JPbmpOMFpGQ0laNkVsc3RLbTRmN0FIbjhzY1lUZlZrOW9Dd3BKRWk0a3RUYnVTaDRjYjdNUDMtUzZYVXBkR3Y?oc=5"
   },
@@ -2828,11 +2839,6 @@
    "d": "12-29",
    "t": "OpenAI may lead the next big wave of IPOs after a historic 2026 on Wall Street｜MarketWatch",
    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOLVhPTHphWTE4Sm5PSEF3UmZTeTJxdTJlUGdqMXJXZ1JNcGp4TWpCV2VadW9NUlhTMUZUVzJSQkJ5eGhVMjZkVDBnNmpsaW5xTlVGOU9wd3B0T3J1by15Yy1QSlZzTDhWc1NXTlh5dTdialFmQ3pZYWRJZDFrX1BDb1hCZjZiMjIyLTJBb1d2eF8tc0dvT1JTMmRHWHhHcWlpRWpkaUtUUDJJYml1N2ljMUFxZE1iaFZGenoxTzFB?oc=5"
-  },
-  {
-   "d": "12-29",
-   "t": "Forget circular financing. The real threat to the data center buildout is our crippling lack of engineers｜Fortune",
-   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQYUlPcnMyR0kwNzQ4amJxRDFuN0NBSFlyVWs1TkVvb2FnRWd0VjUtb1R3ZTZZWWVoVGVScUQtRkNTVnlNaDJxSVJBVlY1WWtBSWI0cHZ3aU9feTI4UEo4QWpfSlVJWGlOci1MSjZ4U3ZfdmJTOGF4aWlMTVh4SGlGMFB3SVRQYmJiaHE3UGdzenFSeU0?oc=5"
   },
   {
    "d": "12-29",
@@ -4940,14 +4946,14 @@
    "date": "2026-12-30",
    "composite": 62.5,
    "dims": {
-    "L1": 53.3,
+    "L1": 53.4,
     "L2": 81.4,
     "L3": 51.1
    },
-   "tw": 26.1,
+   "tw": 26.9,
    "quad": [
     48.9,
-    67.3
+    67.4
    ],
    "trig": 3
   }
@@ -5032,7 +5038,7 @@
   }
  ],
  "quadrant": {
-  "heat": 67.3,
+  "heat": 67.4,
   "support": 48.9,
   "regime": "過熱但有撐（melt-up 風險）"
  },
@@ -6245,12 +6251,20 @@
     38774.44,
     15.55,
     51.6
+   ],
+   [
+    "2026-12-30",
+    null,
+    null,
+    39075.91,
+    null,
+    null
    ]
   ],
   "asof": {
    "sox": "2026-12-29",
    "spx": "2026-12-29",
-   "twii": "2026-12-29",
+   "twii": "2026-12-30",
    "vix": "2026-12-29"
   },
   "hot": {

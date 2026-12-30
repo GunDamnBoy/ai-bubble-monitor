@@ -1,6 +1,23 @@
 /* 首屏：一顆泡泡。只讀 data.json 來畫，不計分、不改任何數字。
    膜的厚薄＝綜合溫度；裡面的球＝觸發器，離膜愈近代表離門檻愈近，亮的貼在膜上；一串小球＝每天的綜合溫度。 */
 "use strict";
+/* 貼圖直接用數字算，不經過 canvas：iPhone 的 Safari 會在 canvas 讀出時加雜訊，漸層會出現黑斑 */
+const TexGrad=(T,stops,h=512)=>{const d=new Uint8Array(h*4*4),hx=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),S=stops.map(s=>[s[0],hx(s[1])]);for(let y=0;y<h;y++){const t=1-(y+.5)/h;let i=0;while(i<S.length-2&&t>S[i+1][0])i++;const a=S[i],b=S[i+1],u=Math.min(1,Math.max(0,(t-a[0])/(b[0]-a[0])));for(let x=0;x<4;x++){const o=(y*4+x)*4;for(let k=0;k<3;k++)d[o+k]=Math.round(a[1][k]+(b[1][k]-a[1][k])*u);d[o+3]=255}}const t=new T.DataTexture(d,4,h,T.RGBAFormat);t.magFilter=t.minFilter=T.LinearFilter;t.needsUpdate=true;return t};
+const TexGlow=(T,stops,n=128)=>{const d=new Uint8Array(n*n*4);for(let y=0;y<n;y++)for(let x=0;x<n;x++){const r=Math.min(1,Math.hypot(x+.5-n/2,y+.5-n/2)/(n/2)),o=(y*n+x)*4;let i=0;while(i<stops.length-2&&r>stops[i+1][0])i++;const a=stops[i],b=stops[i+1],u=Math.min(1,Math.max(0,(r-a[0])/(b[0]-a[0])));d[o]=d[o+1]=d[o+2]=255;d[o+3]=Math.round(255*(a[1]+(b[1]-a[1])*u))}const t=new T.DataTexture(d,n,n,T.RGBAFormat);t.magFilter=t.minFilter=T.LinearFilter;t.needsUpdate=true;return t};
+/* 手機頁籤列：電腦版右上角的連結，在手機上變成站名下方一排可左右滑的頁籤。首屏往下捲時貼在頂端並標出現在位置；離開首屏後往上滑才出現 */
+function MTabs(nav,stage,o={}){
+const src=nav?[...nav.querySelectorAll('a')]:[];if(!src.length||!stage||document.querySelector('.mtabs'))return;
+const st=document.createElement('style');st.textContent=`.mtabs{display:none}@media(max-width:${o.max||899}px){.mtabs{display:block;position:sticky;top:-56px;height:102px;margin-bottom:-102px;z-index:${o.z||25};pointer-events:none;transition:transform .28s,visibility .28s}.mtabs.off{transform:translateY(-104px);visibility:hidden}.reading .mtabs{display:none}.mtabs>div{position:absolute;inset:56px 0 0;pointer-events:auto;transition:background .25s}.mtabs.st>div{background:rgba(${o.k||'var(--k)'},.93)}.mtabs ul{display:flex;gap:0 22px;list-style:none;margin:0;padding:0 18px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)}.mtabs.end ul{-webkit-mask-image:none;mask-image:none}.mtabs ul::-webkit-scrollbar{display:none}.mtabs li{flex:none;margin:0;padding:0}.mtabs a{display:flex;align-items:center;height:46px;font:500 15px/1 "Noto Sans TC","PingFang TC",sans-serif;letter-spacing:0;color:inherit;text-decoration:none;white-space:nowrap;box-shadow:none}.mtabs a[aria-current]{font-weight:700;box-shadow:inset 0 -2.5px currentColor}.mtabs a:focus-visible{outline:3px solid currentColor;outline-offset:-4px}}@media(max-width:${o.max||899}px) and (prefers-reduced-motion:reduce){.mtabs{transition:none}}`;document.head.append(st);
+const bar=document.createElement('nav');bar.className='mtabs';bar.setAttribute('aria-label','頁籤');bar.innerHTML='<div><ul></ul></div>';const ul=bar.querySelector('ul'),L=src.map(a=>{const c=document.createElement('a');c.href=a.getAttribute('href');c.textContent=a.textContent;const li=document.createElement('li');li.append(c);ul.append(li);const h=c.getAttribute('href');return{c,id:h[0]==='#'?h.slice(1):''}});
+bar.style.color=getComputedStyle(stage).color;stage.before(bar);
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let on=null,py=scrollY,tk=0;
+ul.addEventListener('click',e=>{const l=L.find(x=>x.c===e.target.closest('a')),t=l&&l.id&&document.getElementById(l.id);if(t){e.preventDefault();t.scrollIntoView({behavior:calm?'auto':'smooth'})}});
+const end=()=>bar.classList.toggle('end',ul.scrollLeft+ul.clientWidth>=ul.scrollWidth-6);ul.addEventListener('scroll',end,{passive:true});
+function upd(){tk=0;const y=scrollY,top=stage.getBoundingClientRect(),past=top.bottom<120;bar.classList.toggle('st',top.top<-48);
+if(!past)bar.classList.remove('off');else if(o.own)bar.classList.add('off');else if(y>py+6)bar.classList.add('off');else if(y<py-10)bar.classList.remove('off');if(Math.abs(y-py)>6)py=y;
+let c=null,m=-1e9;for(const l of L){const t=l.id&&document.getElementById(l.id);if(!t||!t.offsetParent&&!t.offsetHeight)continue;const r=t.getBoundingClientRect().top;if(r<innerHeight*.45&&r>m){m=r;c=l}}
+if(c!==on){on&&on.c.removeAttribute('aria-current');on=c;if(c){c.c.setAttribute('aria-current','true');const li=c.c.parentNode;ul.scrollTo({left:li.offsetLeft-(ul.clientWidth-li.offsetWidth)/2,behavior:calm?'auto':'smooth'})}else ul.scrollTo({left:0,behavior:calm?'auto':'smooth'})}}
+addEventListener('scroll',()=>{tk=tk||requestAnimationFrame(upd)},{passive:true});addEventListener('resize',()=>{end();upd()});end();upd()}
 {
 const $b=i=>document.getElementById(i),root=document.documentElement,calm=matchMedia('(prefers-reduced-motion:reduce)').matches,esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const SHORT={hy80:'高收益債利差',ccc12:'CCC 級利差',gsy150:'半導體兩年漲幅',cpi4:'美國 CPI',policy_gap:'政策利率與名目成長',y10_5:'美債 10 年',megaipo:'巨型 AI 公司上市',sahm05:'失業率轉折'};
@@ -24,7 +41,7 @@ addEventListener('scroll',scroll,{passive:true});addEventListener('resize',scrol
 
 function Bubble(cv,view,D){
 const T=THREE,P=Math.PI,rd=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'}),sc=new T.Scene(),cam=new T.PerspectiveCamera(30,1,.1,200),V=new T.Vector3();
-{const c=document.createElement('canvas');c.width=8;c.height=512;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,512);[[0,'#2b0630'],[.45,'#7c1f55'],[.8,'#d0507c'],[1,'#e8738f']].forEach(a=>g.addColorStop(...a));x.fillStyle=g;x.fillRect(0,0,8,512);sc.background=new T.CanvasTexture(c)}
+sc.background=TexGrad(T,[[0,'#2b0630'],[.45,'#7c1f55'],[.8,'#d0507c'],[1,'#e8738f']]);
 const thin=Math.max(0,Math.min(1,D.c/100)),U={t:{value:0},th:{value:thin},a:{value:1},dim:{value:0},hl:{value:1}};
 const VS='uniform float t;varying vec3 n,p,w;void main(){vec3 q=position;float k=.035;q+=normal*k*(sin(q.y*1.7+t*.9)+sin(q.x*2.1-t*.7)+sin(q.z*1.9+t*.6))*.5;n=normalize(normalMatrix*normal);w=position;vec4 v=modelViewMatrix*vec4(q,1.);p=v.xyz;gl_Position=projectionMatrix*v;}';
 const FS=`uniform float t,th,a,dim,hl;varying vec3 n,p,w;
@@ -40,7 +57,7 @@ const RB=3.05,G=new T.Group();sc.add(G);const A=film(RB,U),B=film(RB,U);B.materi
 /* 三層膜 */
 const L=D.dims.map((v,i)=>{const u={t:U.t,th:{value:(v||0)/100},a:{value:0},dim:{value:0},hl:{value:.55}},m=film([2.62,1.86,1.14][i]||1,u,80);m.renderOrder=-2-i;G.add(m);return{u,m,r:[2.62,1.86,1.14][i]||1}});
 /* 光暈貼圖與觸發器 */
-const gt=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.18,'rgba(255,255,255,.5)');g.addColorStop(.45,'rgba(255,255,255,.12)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,128,128);return new T.CanvasTexture(c)})();
+const gt=TexGlow(T,[[0,1],[.18,.5],[.45,.12],[1,0]]);
 const O=D.T.map((t,i)=>{const lit=t.state>=1,n=D.T.length,y=1-(i+.5)/n*2,r=Math.sqrt(1-y*y),a=i*2.39996+.6,p=lit?1:Math.max(0,Math.min(100,t.prog==null?0:t.prog))/100,R=lit?RB*1.01:.55+(RB-.75)*p*.92,g=new T.Group();
  g.add(new T.Mesh(new T.SphereGeometry(lit?.17:.115,32,24),new T.MeshBasicMaterial({color:lit?'#fff6d6':'#ffc2d4',transparent:lit})));const s=new T.Sprite(new T.SpriteMaterial({map:gt,color:lit?'#ffd98a':'#ff8fb5',transparent:true,depthWrite:false,blending:T.AdditiveBlending,opacity:lit?1:.45}));s.scale.setScalar(lit?2.1:.95);g.add(s);g.position.set(Math.cos(a)*r*R,y*R*.92,Math.sin(a)*r*R);g.children.forEach(c=>c.renderOrder=lit?4:-1);G.add(g);
  const e=document.createElement('span');e.className='bl'+(lit?' lit':'');e.innerHTML=`${esc(SHORT[t.id]||t.name)}<b>${esc(String(t.value).split(' vs ')[0])}</b>`;$b('blb').append(e);return{g,s,lit,e}});
@@ -70,3 +87,4 @@ new IntersectionObserver(e=>{vis=e[0].isIntersecting;t0=performance.now()}).obse
 return{go(a,b,u){a=PS[a](mob);b=PS[b](mob);u=u*u*(3-2*u);tgt={p:a.p.map((v,i)=>mix(v,b.p[i],u)),s:a.s.map((v,i)=>mix(v,b.s[i],u))};for(const k of['f','tr','ly','hs','sp'])tgt[k]=mix(a[k],b[k],u);dirty=true}}
 }
 }
+MTabs(document.querySelector('.btop nav'),document.querySelector('.bstage'),{k:'43,6,48'});

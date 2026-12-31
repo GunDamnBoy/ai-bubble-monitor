@@ -49,44 +49,44 @@
    ],
    "fail": [],
    "streak": {
-    "px SOXX": 31,
-    "px SPY": 168,
-    "px NVDA": 168,
-    "px 2330": 168,
-    "calc GSY": 31,
-    "calc soxmom": 31,
-    "calc nvdape": 168,
-    "Shiller CAPE": 9,
-    "slickcharts Mag7": 168,
-    "CBOE putcall": 168,
-    "FRED VIX": 168,
-    "CNN FearGreed": 160,
-    "calc senti": 168,
-    "FRED HY": 18,
-    "FRED CCC": 18,
-    "ORCL bond": 124,
-    "FRED IG": 18,
-    "FRED FEDFUNDS 磚塊": 18,
-    "FRED USINFO 磚塊": 18,
-    "EDGAR RPO": 168,
-    "Census BTOS": 41,
-    "EDGAR quarterly": 168,
-    "TW 月營收": 114,
-    "TW 官方PE": 114,
-    "calc TW 2330": 168,
-    "TW 電子指數": 168,
-    "TW 融資餘額": 168,
-    "TW 當沖比重": 114,
-    "TW 融資占市值": 66,
-    "TW 融資維持率": 106,
-    "TW 信用交易占比": 106,
-    "TW 台積電市值占比": 8,
-    "TW 海關出口": 39,
-    "FRED CPI": 18,
-    "FRED FEDFUNDS": 18,
-    "FRED DGS10": 18,
-    "FRED Sahm": 18,
-    "Google News": 83
+    "px SOXX": 32,
+    "px SPY": 169,
+    "px NVDA": 169,
+    "px 2330": 169,
+    "calc GSY": 32,
+    "calc soxmom": 32,
+    "calc nvdape": 169,
+    "Shiller CAPE": 10,
+    "slickcharts Mag7": 169,
+    "CBOE putcall": 169,
+    "FRED VIX": 169,
+    "CNN FearGreed": 161,
+    "calc senti": 169,
+    "FRED HY": 19,
+    "FRED CCC": 19,
+    "ORCL bond": 125,
+    "FRED IG": 19,
+    "FRED FEDFUNDS 磚塊": 19,
+    "FRED USINFO 磚塊": 19,
+    "EDGAR RPO": 169,
+    "Census BTOS": 42,
+    "EDGAR quarterly": 169,
+    "TW 月營收": 115,
+    "TW 官方PE": 115,
+    "calc TW 2330": 169,
+    "TW 電子指數": 169,
+    "TW 融資餘額": 169,
+    "TW 當沖比重": 115,
+    "TW 融資占市值": 67,
+    "TW 融資維持率": 107,
+    "TW 信用交易占比": 107,
+    "TW 台積電市值占比": 9,
+    "TW 海關出口": 40,
+    "FRED CPI": 19,
+    "FRED FEDFUNDS": 19,
+    "FRED DGS10": 19,
+    "FRED Sahm": 19,
+    "Google News": 84
    },
    "failrun": {},
    "feed": []
@@ -849,7 +849,7 @@
   }
  ],
  "tw": {
-  "heat": 26.9,
+  "heat": 26.7,
   "items": [
    {
     "id": "tw_rev",
@@ -935,12 +935,12 @@
    {
     "id": "elec_rel",
     "name": "電子類指數相對加權（20日）",
-    "value": 0.9,
-    "disp": "+0.9pp（20日）",
-    "score": 42.1,
+    "value": 0.6,
+    "disp": "+0.6pp（20日）",
+    "score": 39.7,
     "note": "電子 vs 大盤的相對動能（TWSE 官方指數，序列自動累積）。",
     "src": "TWSE 官方指數 MI_INDEX",
-    "asof": "2026-12-30",
+    "asof": "2026-12-31",
     "url": "https://openapi.twse.com.tw/v1/exchangeReport/MI_INDEX"
    },
    {
@@ -1024,7 +1024,7 @@
    }
   ],
   "subs": {
-   "動能": 22.8,
+   "動能": 22.2,
    "估值": 25.2,
    "籌碼": 59.5,
    "槓桿": 25.3,
@@ -1163,11 +1163,6 @@
    }
   },
   "idx_hist": [
-   {
-    "d": "2026-08-12",
-    "taiex": 45518.07,
-    "elec": 2906.62
-   },
    {
     "d": "2026-08-13",
     "taiex": 46021.48,
@@ -1612,6 +1607,11 @@
     "d": "2026-12-30",
     "taiex": 39075.91,
     "elec": 2436.63
+   },
+   {
+    "d": "2026-12-31",
+    "taiex": 38835.27,
+    "elec": 2421.73
    }
   ],
   "margin_hist": [
@@ -2802,6 +2802,11 @@
  "events": [
   {
    "d": "12-31",
+   "t": "EXCLUSIVE: Anthropic saw unsuccessful hacking attempts around same time as Google AI breach, person says｜Reuters",
+   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNX05MT29RcFNrRTZMVUxnZ1FTaTdaSnJVZFU3UVdwU0xqdUNmUVF6OU5Md3Q4aTBGU2dueVJNNGpkSEpMM3VNOWNZUUk5emltUXZnNzVnSkNNZzdKdUZHY1hna2p1UHA3VTd3MVEteVFIWW1XMUxac01qWnJ2a0ZpbjhLWlFtRTdheXJNcVhHdFdJOThEZlNKOU1jeS0xb2NGNHVMYjBTZ2p3Sm9ESFRzNmxFYmJ2eUs2aDNhQ1hlMG1MNlQwcDRKTlBGdnBZRUFyRGc?oc=5"
+  },
+  {
+   "d": "12-31",
    "t": "Turbulence in the AI Trade Has Barely Dented Wall Street’s Optimistic Outlook｜WSJ",
    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOeXA2dHpJd1BSdUpVc09YeVVqVmhvOU5vSkxSTmhwcS1tMTZ3RDBESlJCN2lYaTlad0xqeXBxYngyRUZOWkR3d25kUGlBcVctRExQZk1YUV9NMVdFRnc0NzBuZVZnZWpzOGFZT0xwbmhUTUY3c2c0aXFpa24wZGJ2Z3JPTUUyd3JRZ1hzME9EWDhiWFBpNnBwQjI1X1pUUlM3emNBSXBRaHQ5MU1odkQyZmp5MURlQU5meWdWbQ?oc=5"
   },
@@ -2809,11 +2814,6 @@
    "d": "12-31",
    "t": "Stocks drop as AI uncertainty mounts｜Reuters",
    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOTWZ0LUpLNE11bGl0Qm1kLUktMUhORGNkUERseUJkdTJHc0ZmZERaOHQzMThScE9ZeFZRbXdEWnQtU0l0a2N1NnlkU0w4aENmX0ZVN0FsZjNIaDJNNFlYTzAwUDlZUTYtY1puSHdZWWVUOE9Ic19Qb0VGZnByVTl1WEhmNHEzUTNWRF9QWklkU3VwRVVLenVuaVJ2M0hlS09fVjI5SGZGQXIzLVNrYTlURQ?oc=5"
-  },
-  {
-   "d": "12-31",
-   "t": "EXCLUSIVE: Anthropic saw unsuccessful hacking attempts around same time as Google AI breach, source says｜Reuters",
-   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNX05MT29RcFNrRTZMVUxnZ1FTaTdaSnJVZFU3UVdwU0xqdUNmUVF6OU5Md3Q4aTBGU2dueVJNNGpkSEpMM3VNOWNZUUk5emltUXZnNzVnSkNNZzdKdUZHY1hna2p1UHA3VTd3MVEteVFIWW1XMUxac01qWnJ2a0ZpbjhLWlFtRTdheXJNcVhHdFdJOThEZlNKOU1jeS0xb2NGNHVMYjBTZ2p3Sm9ESFRzNmxFYmJ2eUs2aDNhQ1hlMG1MNlQwcDRKTlBGdnBZRUFyRGc?oc=5"
   },
   {
    "d": "12-31",
@@ -2827,13 +2827,13 @@
   },
   {
    "d": "12-30",
-   "t": "Oracle lines up to $15.7 billion from Broadcom for OpenAI chips, report says｜CNBC",
-   "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQV2VEaTR6SlN3cmV5bEhfRE5vMUFRbll1dklVS1FmZjBQR1NSajY4c3BXekpVZWJncGpZSG9xa3ZEdWgzN0FyYkF1X2s2NGxETjlkOU5OOFhNbWwzNjh5VjhfQV9DYVQyY3ZCWFkybDZqRGoxbElzcnEtSGg3Umw1R9IBhgFBVV95cUxPWHZuLXpLU01HTzlDYUtadGZiUjhmZk5RemFsc0JiX09ZbUhheTlFd0ZDVVZRYU9uRm5wOHltUmRJV3FaSUxCeDJIUlFnazRka0xaSG9Yb2xiTkZmdVlfZTFreDFBckR4ckt6bGFkS3g5U0d5OWoyYi03aEhoV0h2WENtQ2xDZw?oc=5"
+   "t": "The 2026 IPO market was top-heavy｜Axios",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1LVGtPbjRadHQyU2VjamRUdDZsZlJqSjRFYUlFdWJ3VVYyRjlUN19aME5oczBNcTd5MEVOZ1JVR2Fma3RVVWtOczFCOEs0dHdPLUw2YlNFY2RVVzZuejgwRmFYV3Vscm5ES3FHYnRLTTdPS0Y4WEE?oc=5"
   },
   {
    "d": "12-30",
-   "t": "Oracle Borrowing Up To $16 Billion to Buy OpenAI’s Jalapeño Chips｜The Information",
-   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQeUdsWUdFS294cnRnYno1UkFrc0xqQTJpbzhNWlRWaUs2bmdiSjhEVDc4QVVNcXFwMGtRVFRPOGEyVFZIRW5mTUVqR0FMWHM0T0c1MFJVcVVzWS1RM1lHaUZpRDRkRzJRa1VfNVBVX2tHMG8yT0lNbmdMeVJPbHJISnFfdmFNVlZoeWQ2WDV6M013b3BhV28wZmVR?oc=5"
+   "t": "Oracle lines up to $15.7 billion from Broadcom for OpenAI chips, report says｜CNBC",
+   "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQV2VEaTR6SlN3cmV5bEhfRE5vMUFRbll1dklVS1FmZjBQR1NSajY4c3BXekpVZWJncGpZSG9xa3ZEdWgzN0FyYkF1X2s2NGxETjlkOU5OOFhNbWwzNjh5VjhfQV9DYVQyY3ZCWFkybDZqRGoxbElzcnEtSGg3Umw1R9IBhgFBVV95cUxPWHZuLXpLU01HTzlDYUtadGZiUjhmZk5RemFsc0JiX09ZbUhheTlFd0ZDVVZRYU9uRm5wOHltUmRJV3FaSUxCeDJIUlFnazRka0xaSG9Yb2xiTkZmdVlfZTFreDFBckR4ckt6bGFkS3g5U0d5OWoyYi03aEhoV0h2WENtQ2xDZw?oc=5"
   },
   {
    "d": "12-30",
@@ -2846,9 +2846,9 @@
    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPVGlfb0NFdGJpQ09FTHR3TnhreXRUUmhmTE0tYWZnRXB5YTNoWGI2VFNkdGNXNjB4MllWcVItZlA2c1oxdzRoYVluQ1c5bDZTOV9rYWlWeHFQMy1Uc093V3RPcU1xNFNqbWtQVmVLZzRsYTlEZVZpSFphcXROWmxkRjdSV3ZMLTduWGhYaDhRaGlzaXFyMmltbnVBeGtyVTZLZXB1UEM3MVhrZw?oc=5"
   },
   {
-   "d": "12-28",
-   "t": "AI Data Center Trade Getting Too Hot to Handle, Pulse Survey Shows｜Bloomberg",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNY0NKci1QMFhMUUlRMDMxVk94bGdiYXUyVjQ5bzNBSTl6dWtyZ1E1U3hKTTF2Ry05Q25tcmdkblBfU0l1eWdhVGRfY1dDbzFYTUxENzl1OUZzV1VvY0dkSmFZbjlvejRKNjUxSUlfckFPcUtsaXJTQWwyTl9mTWtRaXdHMVJjX3VHX2JzVVZ3X21KQTRQZlNQaFQxeHhFSElHNTBwdlpHWERaNzZQZXpIdTFqMnEyOVNxTmw0?oc=5"
+   "d": "12-29",
+   "t": "Stocks are hit with a double-whammy — plus, our Anthropic investment case｜CNBC",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOVVVqclNkZWxLbTl1UlpxLW4tbGgwSFFUaEpEVHVXU3JCNWtrSlpvelNoSFlfTmRXbmNadTRFZWU0cTZ4THRfMFFQSEJYVkJEUHJqMy11UUx3Z2JQM2dxbFJiaUcwcnUxeE1wUzhzSGhwaGNRbm1vbTdweFhrSm51NWhDRUV1OXFZYTIweV95N2ZjQ2FyT0N0RENOZzE5SDJxZjIwd0dGOXhmcDF1UFBvTExqYWp2Y0RxVzhXTEJB?oc=5"
   },
   {
    "d": "12-28",
@@ -4965,7 +4965,7 @@
     "L2": 80.7,
     "L3": 51.1
    },
-   "tw": 26.9,
+   "tw": 26.7,
    "quad": [
     48.9,
     66.5
@@ -6274,12 +6274,20 @@
     39075.91,
     16.82,
     50.8
+   ],
+   [
+    "2026-12-31",
+    null,
+    null,
+    38835.27,
+    null,
+    null
    ]
   ],
   "asof": {
    "sox": "2026-12-30",
    "spx": "2026-12-30",
-   "twii": "2026-12-30",
+   "twii": "2026-12-31",
    "vix": "2026-12-30"
   },
   "hot": {

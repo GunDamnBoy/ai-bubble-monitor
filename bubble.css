@@ -29,3 +29,5 @@
 @media(prefers-reduced-motion:reduce){.bview *,.bview::before{transition:none!important}}
 /* 小字級的數字改用低反差字形，正負號才看得清楚 */
 .tile .v,.icard .val,.dimScore,.ly b{font-variation-settings:"opsz" 6!important}
+/* 站名：中文、英文、正式名稱（2026-12-31 全站統一命名） */
+.bmark i{font:500 .8em/1 var(--n);font-optical-sizing:none;font-variation-settings:"opsz" 13;letter-spacing:-.01em;margin-left:.22em}.bmark small{display:inline-block;font:500 14px/1.25 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;letter-spacing:0;margin-left:14px;padding-left:14px;border-left:1px solid currentColor;vertical-align:.2em}@media(min-width:761px) and (max-width:1180px){.bmark small{display:none}}@media(max-width:760px){.bmark small{margin-left:10px;padding-left:10px}}

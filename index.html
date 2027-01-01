@@ -88,7 +88,7 @@ section.pane{display:none} section.pane.on{display:block}
 .meterWrap{flex:1;min-width:280px}
 .zoneBar{position:relative;height:14px;border-radius:7px;overflow:hidden;display:flex;margin:8px 0 4px}
 .zoneBar div{height:100%}
-.zoneTicks{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.zoneTicks{position:relative;height:18px;font-size:12px;color:var(--muted)}.zoneTicks span{position:absolute;top:0}
 .marker{position:absolute;top:-4px;width:3px;height:22px;background:var(--ink-1);border-radius:2px;box-shadow:0 0 0 2px var(--surface-1)}
 /* dimension rows */
 .dimRow{display:grid;grid-template-columns:150px 1fr 44px;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--grid)}
@@ -573,7 +573,7 @@ function zoneBarHTML(score){
 function zoneTicksHTML(){
   const segs = zoneSegs();
   if (!segs.length) return "";
-  return [`<span>${segs[0].a}</span>`].concat(segs.map(s => `<span>${s.b}</span>`)).join("");
+  return [segs[0].a].concat(segs.map(s => s.b)).map(v => `<span style="left:${v}%;transform:translateX(${v <= 0 ? 0 : v >= 100 ? -100 : -50}%)">${v}</span>`).join("");   // 刻度放在真正的位置，不平均分配
 }
 function meterHTML(score){
   if (score == null) return `<div class="meter"><div class="track" style="background:var(--grid)"></div></div>`;
@@ -864,7 +864,9 @@ const tiles = [
   sp.ccc && {lb:"CCC 級利差", v:sp.ccc.now+"%", d:joinSeg(seg("3個月", dl(bp(sp.ccc.now,sp.ccc.m3),"bp")))},
   sp.orclbond && {lb:"Oracle 2055 長債殖利率", v:sp.orclbond.now+"%", d:"AI 信用金絲雀（弱資質單點另見 L2 卡片）"},
 ].filter(Boolean);
-$("creditTiles").innerHTML = tiles.map(t => `<div class="tile"><div class="lb">${t.lb}</div><div class="v">${t.v}</div><div class="d">${t.d}</div></div>`).join("");
+/* 每格標資料日：利差與 VIX 來自 FRED，會比其他網站的收盤價晚一到兩天；聯邦基金利率是月平均 */
+[["HY OAS","hy"],["IG OAS","ig"],["美債 10 年","us10y"],["VIX","vix"],["聯邦基金","fedfunds"],["美資訊業","usinfo"],["CCC","ccc"],["Oracle","orclbond"]].forEach(([k, id]) => { const t = tiles.find(x => x.lb.includes(k)), a = sp[id] && sp[id].asof; if (t && a) t.a = /-01$/.test(a) ? a.slice(0,4) + " 年 " + (+a.slice(5,7)) + " 月" + (id === "fedfunds" ? "平均" : "") : "資料日 " + a.slice(5); });
+$("creditTiles").innerHTML = tiles.map(t => `<div class="tile"><div class="lb">${t.lb}</div><div class="v">${t.v}</div><div class="d">${t.d}${t.a?`<br><span class="mut">${t.a}</span>`:""}</div></div>`).join("");
 
 /* ---------- generic charts ---------- */
 const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
@@ -1391,9 +1393,20 @@ function hbarChart(hostId, rows, opts={}){
   /* 退路快照不只擋「fetch 失敗」，也要擋「抓到的 data.json 是合法 JSON 但結構壞掉」——
      否則 boot 半途拋錯、頁面殘破，快照形同虛設。 */
   const snap = () => JSON.parse(document.getElementById("dashboard-data").textContent);
-  try { boot(d || snap()); }
+  /* 給維護者看的代碼換成讀者看得懂的話；過時的手寫數字改用當天資料。只改畫面，不改 data.json */
+  const words = s => s.replace(/（§[\d.]+）/g, "").replace(/錨點見 AGENT_BRIEF §[\d.]+。?/g, "").replace(/，?params\.\w+ (維持|為) true。?/g, "。").replace(/。{2,}/g, "。").replace(/^。/, "")
+    .replace(/依 §[\d.]+ /g, "依規則").replace(/上方 sub/g, "上方小字").replace(/state 都沒變/g, "判定都沒變").replace(/current 維持 ([\d.]+)/g, "階段維持 $1").replace(/\bhy80\b/g, "高收益債利差觸發器").replace(/\bccc12\b/g, "CCC 觸發器").replace(/\$(\d+(?:\.\d+)?)B\b/g, (m, v) => (v*10).toLocaleString("en-US") + " 億美元");
+  const walk = o => { if (o && typeof o === "object") for (const k in o) { const v = o[k]; if (typeof v === "string") { if (!/^(id|src|url|sub_id)$/.test(k)) o[k] = words(v); } else walk(v); } return o; };
+  const tidy = o => { try {
+    const ind = id => (o.indicators || []).find(x => x.id === id), ig = o.charts.spreads.ig, h = ind("hyoas"), r = ind("rpo");
+    if (h && ig) h.sub = `投資級利差 ${ig.now}%`;
+    if (r) r.note = "已簽約但還沒認列的收入，用來檢驗 AI 需求是不是真的。目前金額見上方。這是本輪和 2000 年最大的基本面差異。如果合約成長停下來、資本支出卻沒有減少，缺口會直接擴大。";
+    (o.stage.stages || []).forEach(s => { if (s.n !== Math.floor(o.stage.current)) s.desc = s.desc.replace("＝目前位置", ""); });
+  } catch (e) { console.warn(e); } return walk(o); };
+  if (d) d = tidy(d);
+  try { boot(d || tidy(snap())); }
   catch (e) {
-    if (d) { console.error("boot failed on fetched data.json, falling back to snapshot", e); boot(snap()); }
+    if (d) { console.error("boot failed on fetched data.json, falling back to snapshot", e); boot(tidy(snap())); }
     else throw e;
   }
 })();

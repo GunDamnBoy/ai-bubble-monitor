@@ -1,12 +1,12 @@
 {
  "meta": {
   "version": 2,
-  "built": "2027-01-01",
-  "builtTime": "2027-01-01（GitHub Actions 自動更新）",
+  "built": "2027-01-02",
+  "builtTime": "2027-01-02（GitHub Actions 自動更新）",
   "nextUpdate": "每交易日自動更新（GitHub Actions）｜質化指標每週覆核｜v2 三層架構",
   "artifactId": "ai-bubble-monitor",
   "lastAutoRun": {
-   "date": "2027-01-01",
+   "date": "2027-01-02",
    "ok": [
     "px SPY",
     "px NVDA",
@@ -41,52 +41,53 @@
     "FRED CPI",
     "FRED FEDFUNDS",
     "FRED DGS10",
-    "FRED Sahm",
-    "Google News"
+    "FRED Sahm"
    ],
    "fail": [
-    "px SOXX"
+    "px SOXX",
+    "Google News"
    ],
    "streak": {
     "px SOXX": 0,
-    "px SPY": 171,
-    "px NVDA": 171,
-    "px 2330": 171,
-    "calc nvdape": 171,
-    "Shiller CAPE": 12,
-    "slickcharts Mag7": 171,
-    "CBOE putcall": 171,
-    "FRED VIX": 171,
-    "CNN FearGreed": 163,
-    "calc senti": 171,
-    "FRED HY": 21,
-    "FRED CCC": 21,
-    "ORCL bond": 127,
-    "FRED IG": 21,
-    "FRED FEDFUNDS 磚塊": 21,
-    "FRED USINFO 磚塊": 21,
-    "EDGAR RPO": 171,
-    "Census BTOS": 44,
-    "EDGAR quarterly": 171,
-    "TW 月營收": 117,
-    "TW 官方PE": 117,
-    "calc TW 2330": 171,
-    "TW 電子指數": 171,
-    "TW 融資餘額": 171,
-    "TW 當沖比重": 117,
-    "TW 融資占市值": 69,
-    "TW 融資維持率": 109,
-    "TW 信用交易占比": 109,
-    "TW 台積電市值占比": 11,
-    "TW 海關出口": 42,
-    "FRED CPI": 21,
-    "FRED FEDFUNDS": 21,
-    "FRED DGS10": 21,
-    "FRED Sahm": 21,
-    "Google News": 86
+    "Google News": 0,
+    "px SPY": 172,
+    "px NVDA": 172,
+    "px 2330": 172,
+    "calc nvdape": 172,
+    "Shiller CAPE": 13,
+    "slickcharts Mag7": 172,
+    "CBOE putcall": 172,
+    "FRED VIX": 172,
+    "CNN FearGreed": 164,
+    "calc senti": 172,
+    "FRED HY": 22,
+    "FRED CCC": 22,
+    "ORCL bond": 128,
+    "FRED IG": 22,
+    "FRED FEDFUNDS 磚塊": 22,
+    "FRED USINFO 磚塊": 22,
+    "EDGAR RPO": 172,
+    "Census BTOS": 45,
+    "EDGAR quarterly": 172,
+    "TW 月營收": 118,
+    "TW 官方PE": 118,
+    "calc TW 2330": 172,
+    "TW 電子指數": 172,
+    "TW 融資餘額": 172,
+    "TW 當沖比重": 118,
+    "TW 融資占市值": 70,
+    "TW 融資維持率": 110,
+    "TW 信用交易占比": 110,
+    "TW 台積電市值占比": 12,
+    "TW 海關出口": 43,
+    "FRED CPI": 22,
+    "FRED FEDFUNDS": 22,
+    "FRED DGS10": 22,
+    "FRED Sahm": 22
    },
    "failrun": {
-    "px SOXX": 1
+    "px SOXX": 2,
+    "Google News": 1
    },
    "feed": []
   }
@@ -179,7 +180,7 @@
    "shiller": {
     "month": "2026-12",
     "denom": 193.209,
-    "fetched": "2027-01-01"
+    "fetched": "2027-01-02"
    },
    "since": "2026-12-26"
   },
@@ -210,7 +211,7 @@
     ]
    ],
    "dir": "越高越熱",
-   "asof": "2027-01-01",
+   "asof": "2027-01-02",
    "fresh": "ok",
    "src": "SlickCharts",
    "url": "https://www.slickcharts.com/sp500",
@@ -407,7 +408,7 @@
    "zone": "yellow",
    "anchors": null,
    "dir": "合成規則（本次：CBOE 個股 Put/Call＋VIX＋CNN F&G）",
-   "asof": "2027-01-01",
+   "asof": "2027-01-02",
    "fresh": "ok",
    "src": "CBOE 個股 Put/Call / VIX / CNN F&G",
    "url": "https://www.cboe.com/us/options/market_statistics/",
@@ -549,9 +550,9 @@
    "id": "orclbond",
    "dim": "L2",
    "name": "Oracle 2055 長債殖利率",
-   "value": 8.88,
-   "disp": "8.88%",
-   "score": 88.8,
+   "value": 8.9,
+   "disp": "8.90%",
+   "score": 89.0,
    "zone": "red",
    "anchors": [
     [
@@ -576,7 +577,7 @@
     ]
    ],
    "dir": "越高越熱",
-   "asof": "2027-01-01",
+   "asof": "2027-01-02",
    "fresh": "ok",
    "src": "Public.com 債券報價",
    "url": "https://public.com/bonds/corporate/oracle-corp/orcl-4.375-05-15-2055-68389xbg9",
@@ -2735,8 +2736,8 @@
     "asof": "2026-12-30"
    },
    "orclbond": {
-    "now": 8.88,
-    "asof": "2027-01-01"
+    "now": 8.9,
+    "asof": "2027-01-02"
    }
   }
  },
@@ -4991,6 +4992,21 @@
     66.5
    ],
    "trig": 3
+  },
+  {
+   "date": "2027-01-02",
+   "composite": 61.8,
+   "dims": {
+    "L1": 52.2,
+    "L2": 80.7,
+    "L3": 51.1
+   },
+   "tw": 26.0,
+   "quad": [
+    48.9,
+    66.5
+   ],
+   "trig": 3
   }
  ],
  "params": {
@@ -5059,7 +5075,7 @@
    "state": 1,
    "value": "已完成",
    "note": "Hartnett：大頂前的最後供給事件（每週人工覆核）",
-   "asof": "2027-01-01",
+   "asof": "2027-01-02",
    "prog": null
   },
   {
@@ -6691,7 +6707,7 @@
    ],
    "twii_on": false
   },
-  "built": "2027-01-01",
+  "built": "2027-01-02",
   "fail": []
  }
 }
